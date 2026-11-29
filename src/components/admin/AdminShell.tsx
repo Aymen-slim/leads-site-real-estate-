@@ -11,6 +11,7 @@ import {
   RouteSplitIcon,
   FunnelStepsIcon,
   UsersLeadsIcon,
+  MailAdminIcon,
   ExternalLinkIcon,
   LogOutIcon,
 } from "@/components/AdminIcons";
@@ -22,6 +23,7 @@ const NAV_ITEMS = [
   { href: "/admin/routing", label: "Form Routing", icon: RouteSplitIcon },
   { href: "/admin/funnel", label: "Funnel Drop-off", icon: FunnelStepsIcon },
   { href: "/admin/leads", label: "Leads & CSV", icon: UsersLeadsIcon },
+  { href: "/admin/contact", label: "Contact Messages", icon: MailAdminIcon },
 ];
 
 const RANGE_PRESETS = [

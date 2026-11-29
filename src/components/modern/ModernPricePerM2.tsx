@@ -218,8 +218,13 @@ export function ModernPricePerM2({
               {t.tools.tool1.daysLabel}
             </dt>
             <dd className="text-2xl font-semibold text-[#121C17] tabular-nums mt-1">
-              {currentArea.avgDaysToSell} {t.tools.tool1.daysUnit}
+              ca. {currentArea.avgDaysToSell} {t.tools.tool1.daysUnit}
             </dd>
+            <p className="text-[12px] text-[#495647] mt-0.5 leading-snug">
+              {lang === "no"
+                ? "Veiledende snitt (varierer etter boligtype og sesong)"
+                : "Indicative mean (varies by home type & season)"}
+            </p>
           </div>
           <div>
             <dt className="text-[14px] font-medium text-[#3B4D44]">
@@ -264,8 +269,8 @@ export function ModernPricePerM2({
           </p>
           <p>
             {lang === "no"
-              ? "Veiledende bydelsestimater kalibrert mot SSB boligprisstatistikk (tabell 14310), Eiendom Norge og Kartverket — ikke sanntidspriser for enkeltboliger. Boligpris/m² gjelder innvendig bruksareal (BRA-i), mens tomtepris/m² gjelder selve grunnflaten (tomteareal). Faktisk salgspris varierer typisk 15–25 % med boligtype (enebolig vs. leilighet), standard, solforhold og utsikt."
-              : "Indicative district benchmarks calibrated against SSB housing statistics (Table 14310), Eiendom Norge, and Kartverket — not live street-level quotes. House price/m² reflects interior floor area (BRA-i), whereas land price/m² reflects plot ground area (tomteareal). Actual sale prices typically vary 15–25% by property type, condition, sun, and views."}
+              ? "Veiledende bydelsestimater kalibrert mot SSB boligprisstatistikk (tabell 14310), Eiendom Norge og Kartverket — ikke sanntidspriser for enkeltboliger. Offisiell omsetningstid fra Eiendom Norge måles på by- og regionnivå; bydelstallene for salgstid er veiledende estimater som svinger med sesong og boligtype. Boligpris/m² gjelder innvendig bruksareal (BRA-i), mens tomtepris/m² gjelder selve grunnflaten (tomteareal). Faktisk salgspris varierer typisk 15–25 % med boligtype (enebolig vs. leilighet), standard, solforhold og utsikt."
+              : "Indicative district benchmarks calibrated against SSB housing statistics (Table 14310), Eiendom Norge, and Kartverket — not live street-level quotes. Official Eiendom Norge days-to-sell is reported at city/regional level; district turnover numbers are indicative estimates that vary by season and home type. House price/m² reflects interior floor area (BRA-i), whereas land price/m² reflects plot ground area (tomteareal). Actual sale prices typically vary 15–25% by property type, condition, sun, and views."}
           </p>
         </div>
 

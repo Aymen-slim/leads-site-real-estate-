@@ -50,7 +50,7 @@ export function PricePerM2Tool({
           {NORWAY_CITIES.map((c) => (
             <Link
               key={c.id}
-              href={`/boligpris/${c.id}`}
+              href={`/boligpris/${encodeURIComponent(c.id)}`}
               className={`px-3.5 py-1.5 text-[14px] font-semibold border transition-colors ${
                 c.id === activeCity.id && initialCityId
                   ? isModern
@@ -69,7 +69,7 @@ export function PricePerM2Tool({
           {activeCity.neighborhoods.map((n) => (
             <Link
               key={n.id}
-              href={`/boligpris/${activeCity.id}/${n.id}`}
+              href={`/boligpris/${encodeURIComponent(activeCity.id)}/${encodeURIComponent(n.id)}`}
               className={`px-3 py-1 text-[13px] font-medium border transition-colors ${
                 n.id === initialAreaId
                   ? isModern
@@ -284,8 +284,13 @@ function ClassicPricePerM2({
               {t.tools.tool1.daysLabel}
             </dt>
             <dd className="text-2xl font-medium text-[#000000] tabular-nums mt-1">
-              {currentArea.avgDaysToSell} {t.tools.tool1.daysUnit}
+              ca. {currentArea.avgDaysToSell} {t.tools.tool1.daysUnit}
             </dd>
+            <p className="text-[12px] text-[#5A5954] mt-0.5 leading-snug">
+              {lang === "no"
+                ? "Veiledende bydelsestimat (leiligheter ofte raskere enn enebolig)"
+                : "Indicative district estimate (apartments often sell faster than houses)"}
+            </p>
           </div>
           <div>
             <dt className="text-base font-medium text-[#292823]">
@@ -314,8 +319,8 @@ function ClassicPricePerM2({
           </p>
           <p>
             {lang === "no"
-              ? "Tallene er veiledende bydelsgjennomsnitt kalibrert mot SSB boligprisstatistikk (tabell 14310), Eiendom Norge og tinglyste salg hos Kartverket — ikke sanntidspriser for enkelteiendommer. Det finnes ingen offisiell m²-indeks kun for råtomter; tomtepris per m² er markedsestimater som varierer med regulering og infrastruktur. Enkeltboliger avviker normalt 15–25 % fra bydelssnittet basert på boligtype, solforhold, utsikt og teknisk tilstand."
-              : "Figures are indicative district averages calibrated against SSB housing statistics (Table 14310), Eiendom Norge, and Kartverket registered sales — not live street-level quotes. Official land-only m² statistics do not exist; plot prices per m² are market benchmarks that vary with zoning and utility costs. Individual homes commonly sell 15–25% above or below the district average depending on home type, sun, views, and condition."}
+              ? "Tallene er veiledende bydelsgjennomsnitt kalibrert mot SSB boligprisstatistikk (tabell 14310), Eiendom Norge og tinglyste salg hos Kartverket — ikke sanntidspriser for enkelteiendommer. Offisiell omsetningstid fra Eiendom Norge publiseres på by- og regionnivå, så bydelstall for salgstid er veiledende estimater som varierer med sesong og boligtype. Det finnes ingen offisiell m²-indeks kun for råtomter; tomtepris per m² er markedsestimater som varierer med regulering og infrastruktur. Enkeltboliger avviker normalt 15–25 % fra bydelssnittet basert på boligtype, solforhold, utsikt og teknisk tilstand."
+              : "Figures are indicative district averages calibrated against SSB housing statistics (Table 14310), Eiendom Norge, and Kartverket registered sales — not live street-level quotes. Official Eiendom Norge days-to-sell is reported at city/regional level, so district turnover figures are indicative benchmarks that vary by season and home type. Official land-only m² statistics do not exist; plot prices per m² are market benchmarks that vary with zoning and utility costs. Individual homes commonly sell 15–25% above or below the district average depending on home type, sun, views, and condition."}
           </p>
         </div>
 

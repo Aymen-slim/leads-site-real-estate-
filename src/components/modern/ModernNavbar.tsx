@@ -21,6 +21,7 @@ export function ModernNavbar() {
 
   const isHome = pathname === "/";
   const isTools = pathname.startsWith("/verktoy") || pathname.startsWith("/tools") || pathname.startsWith("/boligpris");
+  const isGuides = pathname.startsWith("/guider");
   const isAgency = pathname === "/koble-til-megler" || pathname === "/selg" || pathname === "/connect-agency" || pathname === "/sell";
 
   useEffect(() => {
@@ -175,6 +176,17 @@ export function ModernNavbar() {
                 </div>
               )}
             </div>
+
+            <Link
+              href="/guider"
+              className={`min-h-[42px] px-4 py-2 rounded-full text-[15px] font-medium flex items-center justify-center transition-colors ${
+                isGuides
+                  ? "bg-[#E7ECE0] text-[#1D281C] font-semibold"
+                  : "text-[#495647] hover:bg-[#E7ECE0]/70 hover:text-[#1D281C]"
+              }`}
+            >
+              {lang === "no" ? "Guider" : "Guides"}
+            </Link>
 
             <Link
               href="/koble-til-megler?source=nav"

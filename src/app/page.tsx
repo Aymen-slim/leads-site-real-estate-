@@ -105,6 +105,7 @@ export default function HomePage() {
                   }
                   fill
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover"
                 />
@@ -169,6 +170,7 @@ export default function HomePage() {
               }
               fill
               priority
+              fetchPriority="high"
               sizes="60vw"
               className="object-cover object-center"
             />

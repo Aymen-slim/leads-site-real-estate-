@@ -2,13 +2,141 @@ import type { Metadata } from "next";
 import {
   getMunicipalityTax,
   getToolBySlug,
+  MunicipalityTaxRule,
+  NORWAY_MUNICIPALITIES_TAX,
   ToolCatalogEntry,
 } from "@/data/norwayToolsData";
-import { CityData, NeighborhoodData, formatNok } from "@/data/norwayData";
+import {
+  CityData,
+  NORWAY_CITIES,
+  NeighborhoodData,
+  formatNok,
+} from "@/data/norwayData";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://vurderboligen.no"
 ).replace(/\/$/, "");
+
+export const OG_IMAGE_URL = `${SITE_URL}/images/og-vurderboligen.jpg`;
+
+export const DEFAULT_OG_IMAGES = [
+  {
+    url: OG_IMAGE_URL,
+    width: 1200,
+    height: 630,
+    alt: "VurderBoligen — Gratis norske boligkalkulatorer og lokal verdivurdering",
+  },
+];
+
+export function decodeRouteSlug(raw: string): string {
+  try {
+    return decodeURIComponent(raw).trim().toLowerCase();
+  } catch {
+    return raw.trim().toLowerCase();
+  }
+}
+
+function normalizeAsciiSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/å/g, "a");
+}
+
+export function findCityBySlug(rawCitySlug: string): CityData | undefined {
+  const decoded = decodeRouteSlug(rawCitySlug);
+  const ascii = normalizeAsciiSlug(decoded);
+  return NORWAY_CITIES.find(
+    (c) => c.id.toLowerCase() === decoded || normalizeAsciiSlug(c.id) === ascii
+  );
+}
+
+export function findAreaBySlug(
+  city: CityData,
+  rawAreaSlug: string
+): NeighborhoodData | undefined {
+  const decoded = decodeRouteSlug(rawAreaSlug);
+  const ascii = normalizeAsciiSlug(decoded);
+  return city.neighborhoods.find(
+    (n) => n.id.toLowerCase() === decoded || normalizeAsciiSlug(n.id) === ascii
+  );
+}
+
+export function findMunicipalityBySlug(
+  rawSlug: string
+): MunicipalityTaxRule | undefined {
+  const decoded = decodeRouteSlug(rawSlug);
+  const ascii = normalizeAsciiSlug(decoded);
+  return (
+    getMunicipalityTax(decoded) ||
+    NORWAY_MUNICIPALITIES_TAX.find(
+      (m) =>
+        m.id.toLowerCase() === decoded || normalizeAsciiSlug(m.id) === ascii
+    )
+  );
+}
+
+function trimMeta(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return `${(lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
+export function buildSiteJsonLd() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "VurderBoligen",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/vurderboligen-logo.png`,
+      },
+      description:
+        "Uavhengig norsk plattform med 16 gratis boligkalkulatorer, lokale kvadratmeterpriser og uforpliktende verdivurdering fra lokale eiendomsmeglere i Norge.",
+      areaServed: {
+        "@type": "Country",
+        name: "Norway",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        url: `${SITE_URL}/kontakt`,
+        availableLanguage: ["Norwegian", "English"],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "VurderBoligen",
+      url: SITE_URL,
+      inLanguage: ["nb", "en"],
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    },
+  ];
+}
+
+export function buildBreadcrumbJsonLd(
+  items: { name: string; url: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
 
 export function buildToolMetadata(slug: string): Metadata {
   const tool = getToolBySlug(slug);
@@ -17,28 +145,54 @@ export function buildToolMetadata(slug: string): Metadata {
       title: "Gratis boligkalkulator | VurderBoligen",
       description:
         "Gratis norske boligkalkulatorer og lokal verdivurdering fra erfarne eiendomsmeglere.",
+      openGraph: {
+        images: DEFAULT_OG_IMAGES,
+      },
+      twitter: {
+        card: "summary_large_image",
+        images: [OG_IMAGE_URL],
+      },
     };
   }
 
   const canonical = `${SITE_URL}${tool.path}`;
+  const title =
+    tool.seoTitleNo.length <= 60
+      ? tool.seoTitleNo
+      : trimMeta(`${tool.shortTitleNo} kalkulator (2026) | VurderBoligen`, 60);
+  const description = trimMeta(tool.seoDescNo, 156);
+
   return {
-    title: tool.seoTitleNo,
-    description: tool.seoDescNo,
+    title,
+    description,
     keywords: tool.seoKeywordsNo,
     alternates: { canonical },
     openGraph: {
-      title: tool.seoTitleNo,
-      description: tool.seoDescNo,
+      title,
+      description,
       url: canonical,
       siteName: "VurderBoligen",
       locale: "nb_NO",
       type: "website",
+      images: DEFAULT_OG_IMAGES,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [OG_IMAGE_URL],
     },
   };
 }
 
 export function buildToolJsonLd(tool: ToolCatalogEntry) {
   const url = `${SITE_URL}${tool.path}`;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Forside", url: `${SITE_URL}/` },
+    { name: "Verktøy", url: `${SITE_URL}/verktoy` },
+    { name: tool.shortTitleNo, url },
+  ]);
+
   const webApp = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -54,6 +208,7 @@ export function buildToolJsonLd(tool: ToolCatalogEntry) {
       priceCurrency: "NOK",
     },
     provider: {
+      "@id": `${SITE_URL}/#organization`,
       "@type": "Organization",
       name: "VurderBoligen",
       url: SITE_URL,
@@ -76,7 +231,7 @@ export function buildToolJsonLd(tool: ToolCatalogEntry) {
         }
       : null;
 
-  return faqPage ? [webApp, faqPage] : [webApp];
+  return faqPage ? [breadcrumb, webApp, faqPage] : [breadcrumb, webApp];
 }
 
 export function buildLocalPriceMetadata(
@@ -84,15 +239,21 @@ export function buildLocalPriceMetadata(
   area?: NeighborhoodData
 ): Metadata {
   if (area) {
-    const title = `Boligpris ${area.name} (${city.name}) 2026 — ${formatNok(
-      area.housePriceM2
-    )}/m² | VurderBoligen`;
-    const description = `Oppdatert kvadratmeterpris i ${area.name}, ${city.name}: Enebolig ${formatNok(
-      area.housePriceM2
-    )}/m², byggetomt ${formatNok(area.landPriceM2)}/m², snitt salgstid ${
-      area.avgDaysToSell
-    } dager og +${area.yoyGrowthPct} % prisvekst.`;
-    const canonical = `${SITE_URL}/boligpris/${city.id}/${area.id}`;
+    const title = trimMeta(
+      `Boligpris ${area.name} (2026) — Pris/m² | VurderBoligen`,
+      60
+    );
+    const description = trimMeta(
+      `Kvadratmeterpris i ${area.name}, ${city.name}: Bolig ${formatNok(
+        area.housePriceM2
+      )}/m², tomt ${formatNok(area.landPriceM2)}/m², ${
+        area.avgDaysToSell
+      } dager salgstid og +${area.yoyGrowthPct} % prisvekst.`,
+      156
+    );
+    const canonical = `${SITE_URL}/boligpris/${encodeURIComponent(
+      city.id
+    )}/${encodeURIComponent(area.id)}`;
     return {
       title,
       description,
@@ -104,6 +265,13 @@ export function buildLocalPriceMetadata(
         siteName: "VurderBoligen",
         locale: "nb_NO",
         type: "website",
+        images: DEFAULT_OG_IMAGES,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [OG_IMAGE_URL],
       },
     };
   }
@@ -112,11 +280,17 @@ export function buildLocalPriceMetadata(
     city.neighborhoods.reduce((s, n) => s + n.housePriceM2, 0) /
       city.neighborhoods.length
   );
-  const title = `Boligpris ${city.name} (2026) — Pris per m² for enebolig og tomt | VurderBoligen`;
-  const description = `Sjekk oppdatert kvadratmeterpris per bydel i ${city.name} (${city.regionNo}). Snittpris enebolig ca. ${formatNok(
-    avgHouse
-  )}/m². Gratis oppslag og lokal verdivurdering.`;
-  const canonical = `${SITE_URL}/boligpris/${city.id}`;
+  const title = trimMeta(
+    `Boligpris ${city.name} (2026) — Pris per m² | VurderBoligen`,
+    60
+  );
+  const description = trimMeta(
+    `Sjekk oppdatert kvadratmeterpris per bydel i ${city.name} (${city.regionNo}). Snittpris bolig ca. ${formatNok(
+      avgHouse
+    )}/m². Gratis oppslag og verdivurdering.`,
+    156
+  );
+  const canonical = `${SITE_URL}/boligpris/${encodeURIComponent(city.id)}`;
   return {
     title,
     description,
@@ -128,21 +302,199 @@ export function buildLocalPriceMetadata(
       siteName: "VurderBoligen",
       locale: "nb_NO",
       type: "website",
+      images: DEFAULT_OG_IMAGES,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [OG_IMAGE_URL],
     },
   };
 }
 
+export function buildLocalPriceJsonLd(
+  city: CityData,
+  area?: NeighborhoodData
+) {
+  const cityUrl = `${SITE_URL}/boligpris/${encodeURIComponent(city.id)}`;
+  const avgHouse = Math.round(
+    city.neighborhoods.reduce((s, n) => s + n.housePriceM2, 0) /
+      city.neighborhoods.length
+  );
+  const avgDays = Math.round(
+    city.neighborhoods.reduce((s, n) => s + n.avgDaysToSell, 0) /
+      city.neighborhoods.length
+  );
+
+  if (area) {
+    const areaUrl = `${cityUrl}/${encodeURIComponent(area.id)}`;
+    const diffPct = Math.round(
+      ((area.housePriceM2 - avgHouse) / avgHouse) * 100
+    );
+    const diffLabel =
+      diffPct > 0
+        ? `${diffPct} % over snittet i ${city.name}`
+        : diffPct < 0
+        ? `${Math.abs(diffPct)} % under snittet i ${city.name}`
+        : `på nivå med snittet i ${city.name}`;
+
+    const breadcrumb = buildBreadcrumbJsonLd([
+      { name: "Forside", url: `${SITE_URL}/` },
+      { name: "Pris per m²", url: `${SITE_URL}/verktoy/pris-per-m2` },
+      { name: city.name, url: cityUrl },
+      { name: area.name, url: areaUrl },
+    ]);
+
+    const webPage = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: `Boligpris i ${area.name}, ${city.name} (2026)`,
+      url: areaUrl,
+      inLanguage: "nb",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: {
+        "@type": "Place",
+        name: `${area.name}, ${city.name}`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: city.name,
+          addressRegion: city.regionNo,
+          addressCountry: "NO",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: area.lat,
+          longitude: area.lng,
+        },
+      },
+    };
+
+    const faq = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: `Hva er gjennomsnittlig kvadratmeterpris i ${area.name} i 2026?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Veiledende kvadratmeterpris (BRA-i) for bolig i ${area.name} (${city.name}) er ca. ${formatNok(
+              area.housePriceM2
+            )}/m², som ligger ${diffLabel}. Regulert byggetomt ligger på ca. ${formatNok(
+              area.landPriceM2
+            )}/m².`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `Hvor lang tid tar det å selge bolig i ${area.name}?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Gjennomsnittlig omsetningstid i ${area.name} er ca. ${area.avgDaysToSell} dager, med en estimert årsvekst på +${area.yoyGrowthPct} % og etterspørselsscore ${area.buyerDemandScore}/100.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `Hva er en bolig på 150 m² verdt i ${area.name}?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Basert på bydelssnittet på ${formatNok(
+              area.housePriceM2
+            )}/m² har en 150 m² bolig i ${area.name} en veiledende verdi rundt ${formatNok(
+              area.housePriceM2 * 150
+            )}, før justering for standard, solforhold og beliggenhet.`,
+          },
+        },
+      ],
+    };
+
+    return [breadcrumb, webPage, faq];
+  }
+
+  const sortedByPrice = [...city.neighborhoods].sort(
+    (a, b) => b.housePriceM2 - a.housePriceM2
+  );
+  const highest = sortedByPrice[0];
+  const lowest = sortedByPrice[sortedByPrice.length - 1];
+
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Forside", url: `${SITE_URL}/` },
+    { name: "Pris per m²", url: `${SITE_URL}/verktoy/pris-per-m2` },
+    { name: city.name, url: cityUrl },
+  ]);
+
+  const webPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `Boligpris i ${city.name} (2026) — Pris per m² etter bydel`,
+    url: cityUrl,
+    inLanguage: "nb",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: {
+      "@type": "City",
+      name: city.name,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: city.name,
+        addressRegion: city.regionNo,
+        addressCountry: "NO",
+      },
+    },
+  };
+
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `Hva er gjennomsnittlig boligpris per m² i ${city.name} i 2026?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Snittprisen for bolig i ${city.name} på tvers av ${city.neighborhoods.length} bydeler er ca. ${formatNok(
+            avgHouse
+          )}/m² (BRA-i), fra ${formatNok(lowest.housePriceM2)}/m² i ${
+            lowest.name
+          } til ${formatNok(highest.housePriceM2)}/m² i ${highest.name}.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `Hvor lang tid tar et boligsalg i ${city.name}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Gjennomsnittlig salgstid i ${city.name} ligger rundt ${avgDays} dager, men varierer etter bydel, boligtype og prisnivå.`,
+        },
+      },
+    ],
+  };
+
+  return [breadcrumb, webPage, faq];
+}
+
 export function buildPropertyTaxMetadata(municipalityId: string): Metadata {
-  const rule = getMunicipalityTax(municipalityId);
+  const rule = findMunicipalityBySlug(municipalityId);
   if (!rule) return buildToolMetadata("property-tax");
 
   const title = rule.hasResidentialTax
-    ? `Eiendomsskatt ${rule.name} (2026) — ${rule.promilleHome
-        .toFixed(2)
-        .replace(".", ",")} promille kalkulator | VurderBoligen`
-    : `Eiendomsskatt ${rule.name} (2026) — 0 kr på bolig og hytte | VurderBoligen`;
-  const description = `Beregn eiendomsskatt i ${rule.name} (${rule.countyNo}) for 2026. ${rule.noteNo}`;
-  const canonical = `${SITE_URL}/verktoy/eiendomsskatt/${rule.id}`;
+    ? trimMeta(
+        `Eiendomsskatt ${rule.name} 2026 (${rule.promilleHome
+          .toFixed(1)
+          .replace(".", ",")} ‰) | VurderBoligen`,
+        60
+      )
+    : trimMeta(
+        `Eiendomsskatt ${rule.name} 2026 — 0 kr bolig | VurderBoligen`,
+        60
+      );
+  const description = trimMeta(
+    `Beregn eiendomsskatt i ${rule.name} (${rule.countyNo}) for 2026. ${rule.noteNo}`,
+    156
+  );
+  const canonical = `${SITE_URL}/verktoy/eiendomsskatt/${encodeURIComponent(
+    rule.id
+  )}`;
   return {
     title,
     description,
@@ -154,6 +506,95 @@ export function buildPropertyTaxMetadata(municipalityId: string): Metadata {
       siteName: "VurderBoligen",
       locale: "nb_NO",
       type: "website",
+      images: DEFAULT_OG_IMAGES,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [OG_IMAGE_URL],
     },
   };
+}
+
+export function buildPropertyTaxJsonLd(rule: MunicipalityTaxRule) {
+  const url = `${SITE_URL}/verktoy/eiendomsskatt/${encodeURIComponent(
+    rule.id
+  )}`;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Forside", url: `${SITE_URL}/` },
+    { name: "Verktøy", url: `${SITE_URL}/verktoy` },
+    { name: "Eiendomsskatt", url: `${SITE_URL}/verktoy/eiendomsskatt` },
+    { name: rule.name, url },
+  ]);
+
+  const webApp = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: `Eiendomsskattkalkulator for ${rule.name} (2026)`,
+    description: `Beregn eiendomsskatt for bolig og fritidsbolig i ${rule.name} kommune (${rule.countyNo}) i 2026.`,
+    url,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    inLanguage: ["nb", "en"],
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "NOK",
+    },
+    provider: {
+      "@id": `${SITE_URL}/#organization`,
+      "@type": "Organization",
+      name: "VurderBoligen",
+      url: SITE_URL,
+    },
+  };
+
+  const taxFreeThreshold =
+    rule.hasResidentialTax && rule.bunnfradragHome > 0
+      ? Math.round(rule.bunnfradragHome / (1 - rule.reductionFactor))
+      : 0;
+
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `Har ${rule.name} kommune eiendomsskatt på bolig i 2026?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: rule.hasResidentialTax
+            ? `Ja, ${rule.name} krever inn ${rule.promilleHome
+                .toFixed(2)
+                .replace(".", ",")} promille eiendomsskatt på bolig i 2026${
+                rule.bunnfradragHome > 0
+                  ? ` med et bunnfradrag på ${formatNok(
+                      rule.bunnfradragHome
+                    )} etter 30 % lovbestemt reduksjonsfaktor.`
+                  : " uten bunnfradrag etter 30 % lovbestemt reduksjonsfaktor."
+              }`
+            : `Nei, ${rule.name} kommune har ikke eiendomsskatt på bolig og fritidsbolig i 2026.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `Når må man betale eiendomsskatt på bolig i ${rule.name}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: !rule.hasResidentialTax
+            ? `Boligeiere i ${rule.name} betaler 0 kr i kommunal eiendomsskatt på bolig i 2026.`
+            : taxFreeThreshold > 0
+            ? `Med ${formatNok(
+                rule.bunnfradragHome
+              )} i bunnfradrag og 30 % reduksjonsfaktor betaler man først eiendomsskatt når boligens markedsverdi overstiger ca. ${formatNok(
+                taxFreeThreshold
+              )}.`
+            : `${rule.name} har ikke bunnfradrag på bolig, slik at eiendomsskatt beregnes fra første krone av skattegrunnlaget (70 % av markedsverdi).`,
+        },
+      },
+    ],
+  };
+
+  return [breadcrumb, webApp, faq];
 }

@@ -1,9 +1,10 @@
-// Google Analytics 4 (G-WLJRV4ECG6 / GTM-WMFLTLBQ) + Google Ads Tag (GTM-P3HSLXJH) with Consent Mode v2.
+// Google Analytics 4 (G-WLJRV4ECG6 / GTM-WMFLTLBQ) + Google Ads Tag (AW-18593489177 / GTM-P3HSLXJH) with Consent Mode v2.
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    gtag_report_conversion?: (url?: string) => boolean;
     __krGaLoaded?: string;
     __krGtmLoaded?: Record<string, boolean>;
     __krGaConsentInit?: boolean;
@@ -12,6 +13,11 @@ declare global {
 
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-WLJRV4ECG6";
+export const GOOGLE_ADS_ID =
+  process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "AW-18593489177";
+export const GOOGLE_ADS_CONVERSION_SEND_TO =
+  process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_SEND_TO?.trim() ||
+  "AW-18593489177/XO8cCK3i0sAdEJnCiKJF";
 export const GTM_TAG_ID =
   process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-WMFLTLBQ";
 export const GOOGLE_ADS_GTM_ID =
@@ -22,6 +28,10 @@ export const GTM_IDS = Array.from(
 
 export function getGaId(): string {
   return GA_MEASUREMENT_ID;
+}
+
+export function getGoogleAdsId(): string {
+  return GOOGLE_ADS_ID;
 }
 
 export function getGtmId(): string {
@@ -80,16 +90,24 @@ export function enableGoogleAnalytics(props?: {
   for (const gtmId of gtmIds) {
     if (window.__krGtmLoaded[gtmId]) continue;
     window.__krGtmLoaded[gtmId] = true;
-    if (!document.querySelector(`script[src*="gtm.js?id=${encodeURIComponent(gtmId)}"]`)) {
-      if (!pushedGtmStart) {
-        window.dataLayer?.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        pushedGtmStart = true;
+    const alreadyLoaded = Boolean(
+      document.querySelector(`script[src*="id=${encodeURIComponent(gtmId)}"]`)
+    );
+    if (!alreadyLoaded) {
+      const isGoogleAdsTag = gtmId === GOOGLE_ADS_GTM_ID;
+      const tagScript = document.createElement("script");
+      tagScript.async = true;
+      if (isGoogleAdsTag) {
+        tagScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gtmId)}`;
+      } else {
+        if (!pushedGtmStart) {
+          window.dataLayer?.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          pushedGtmStart = true;
+        }
+        tagScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
       }
-      const gtmScript = document.createElement("script");
-      gtmScript.async = true;
-      gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
-      gtmScript.dataset.krGtm = gtmId;
-      document.head.appendChild(gtmScript);
+      tagScript.dataset.krGtm = gtmId;
+      document.head.appendChild(tagScript);
     }
   }
 
@@ -122,4 +140,19 @@ export function sendGaEvent(name: string, params: Record<string, unknown> = {}) 
   const gaId = getGaId();
   if (!gaId || typeof window === "undefined" || !window.__krGaLoaded || !window.gtag) return;
   window.gtag("event", name, params);
+}
+
+export function reportGoogleAdsConversion(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (!GOOGLE_ADS_CONVERSION_SEND_TO) return false;
+    ensureGtagStub();
+    window.gtag?.("event", "conversion", {
+      send_to: GOOGLE_ADS_CONVERSION_SEND_TO,
+    });
+    return true;
+  } catch {
+    // Never let a third-party/ad-blocker gtag error interrupt lead confirmation.
+  }
+  return false;
 }

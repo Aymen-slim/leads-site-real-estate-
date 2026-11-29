@@ -2,13 +2,49 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   images: {
     unoptimized: true,
+  },
+  async headers() {
+    const securityHeaders = [
+      {
+        key: "Strict-Transport-Security",
+        value: "max-age=63072000; includeSubDomains; preload",
+      },
+      {
+        key: "X-Content-Type-Options",
+        value: "nosniff",
+      },
+      {
+        key: "X-Frame-Options",
+        value: "SAMEORIGIN",
+      },
+      {
+        key: "Referrer-Policy",
+        value: "strict-origin-when-cross-origin",
+      },
+      {
+        key: "Permissions-Policy",
+        value: "camera=(), microphone=(), geolocation=(self)",
+      },
+      {
+        key: "Content-Security-Policy",
+        value: "frame-ancestors 'self'; upgrade-insecure-requests",
+      },
+    ];
+    return [
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+    ];
   },
   async redirects() {
     return [
       { source: "/connect-agency", destination: "/koble-til-megler", permanent: true },
       { source: "/sell", destination: "/selg", permanent: true },
+      { source: "/contact", destination: "/kontakt", permanent: true },
       { source: "/privacy-policy", destination: "/personvern", permanent: true },
       { source: "/tools", destination: "/verktoy", permanent: true },
       { source: "/tools/price-per-m2", destination: "/verktoy/pris-per-m2", permanent: true },

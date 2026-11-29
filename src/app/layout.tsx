@@ -11,7 +11,13 @@ import { Tracker } from "@/components/Tracker";
 import { CookieBanner } from "@/components/CookieBanner";
 import { isFunnelVariant, isLandingVariant } from "@/lib/ab";
 import { Language } from "@/data/translations";
-import { GA_MEASUREMENT_ID, GTM_IDS } from "@/lib/ga";
+import {
+  GA_MEASUREMENT_ID,
+  GOOGLE_ADS_CONVERSION_SEND_TO,
+  GOOGLE_ADS_GTM_ID,
+  GOOGLE_ADS_ID,
+  GTM_TAG_ID,
+} from "@/lib/ga";
 
 const albertSans = localFont({
   src: "../fonts/AlbertSans-latin.woff2",
@@ -45,16 +51,24 @@ const manrope = localFont({
   display: "swap",
 });
 
-import { SITE_URL } from "@/lib/seo";
+import {
+  buildSiteJsonLd,
+  DEFAULT_OG_IMAGES,
+  OG_IMAGE_URL,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "VurderBoligen — Gratis boligkalkulatorer og lokal verdivurdering i Norge",
+    default: "VurderBoligen — Boligkalkulatorer og verdivurdering",
     template: "%s",
   },
   description:
-    "16 gratis norske kalkulatorer for boligselgere: pris per m², netto utbetalt, gevinstskatt, meglerkostnad, utkjøp av samboer, eiendomsskatt, solforhold og gratis lokal verdivurdering.",
+    "16 gratis norske boligkalkulatorer: pris per m², netto utbetalt, gevinstskatt, meglerkostnad og eiendomsskatt. Få gratis lokal verdivurdering.",
+  alternates: {
+    canonical: SITE_URL,
+  },
   keywords: [
     "verdivurdering bolig",
     "boligkalkulator norge",
@@ -67,10 +81,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "nb_NO",
+    url: SITE_URL,
     siteName: "VurderBoligen",
-    title: "VurderBoligen — Gratis boligkalkulatorer og lokal verdivurdering i Norge",
+    title: "VurderBoligen — Boligkalkulatorer og verdivurdering",
     description:
       "Gratis norske boligkalkulatorer og direkte kobling til lokale eiendomsmeglere for beste salgspris.",
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VurderBoligen — Boligkalkulatorer og verdivurdering",
+    description:
+      "16 gratis norske boligkalkulatorer og gratis lokal verdivurdering i Norge.",
+    images: [OG_IMAGE_URL],
   },
 };
 
@@ -96,7 +119,14 @@ export default async function RootLayout({
   const isPreview = hdrs.get("x-kr-preview") === "1";
   const isModern = initialLandingVariant === "M";
 
-  const gaBootstrap = `
+  const currentPath = hdrs.get("x-kr-pathname") || "";
+  const isConversionPage = currentPath === "/takk";
+  const hasAnalyticsConsent = !isPreview && cks.get("kr_consent")?.value === "all";
+  const googleAdsTagScriptId = GOOGLE_ADS_GTM_ID || GOOGLE_ADS_ID;
+  const analyticsGtmId =
+    GTM_TAG_ID && GTM_TAG_ID !== googleAdsTagScriptId ? GTM_TAG_ID : "";
+
+  const gaConsentDefault = `
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     window.__krGaConsentInit = true;
@@ -107,26 +137,65 @@ export default async function RootLayout({
       ad_personalization: 'denied',
       wait_for_update: 500
     });
-    gtag('js', new Date());
-    gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });
-    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    ${
+      hasAnalyticsConsent
+        ? `if (!window.location.pathname.startsWith('/admin')) {
+      gtag('consent', 'update', {
+        analytics_storage: 'granted',
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+    }`
+        : ""
+    }
   `;
+
+  const gaBootstrap = `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    ${googleAdsTagScriptId ? `gtag('config', '${googleAdsTagScriptId}');` : ""}
+    ${GA_MEASUREMENT_ID ? `gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });` : ""}
+    ${analyticsGtmId ? `window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });` : ""}
+  `;
+
+  const googleAdsConversionSnippet =
+    isConversionPage && !isPreview && GOOGLE_ADS_CONVERSION_SEND_TO
+      ? `gtag('event', 'conversion', {'send_to': '${GOOGLE_ADS_CONVERSION_SEND_TO}'});`
+      : "";
+
+  const siteJsonLd = buildSiteJsonLd();
 
   return (
     <html
-      lang={initialLang}
+      lang={initialLang === "no" ? "nb" : "en"}
       data-theme={isModern ? "modern" : "classic"}
+      suppressHydrationWarning
       className={`${albertSans.variable} ${sourceSerif.variable} ${bricolage.variable} ${manrope.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: gaBootstrap }} />
-        {GTM_IDS.map((gtmId) => (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
+        <script dangerouslySetInnerHTML={{ __html: gaConsentDefault }} />
+        {googleAdsTagScriptId && (
           <script
-            key={gtmId}
             async
-            src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAdsTagScriptId)}`}
           />
-        ))}
+        )}
+        <script dangerouslySetInnerHTML={{ __html: gaBootstrap }} />
+        {googleAdsConversionSnippet && (
+          <script dangerouslySetInnerHTML={{ __html: googleAdsConversionSnippet }} />
+        )}
+        {analyticsGtmId && (
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(analyticsGtmId)}`}
+          />
+        )}
       </head>
       <body
         className={`min-h-screen flex flex-col antialiased font-normal pb-[84px] md:pb-0 ${

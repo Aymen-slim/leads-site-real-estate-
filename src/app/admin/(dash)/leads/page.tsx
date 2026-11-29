@@ -1,10 +1,10 @@
 "use client";
 
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { KNOWN_SOURCES, VARIANT_META } from "@/lib/ab";
 import type { LeadRow, LeadStatus } from "@/lib/leadsQuery";
-import { DownloadCsvIcon, RefreshIcon } from "@/components/AdminIcons";
+import { DownloadCsvIcon, RefreshIcon, TrashIcon } from "@/components/AdminIcons";
 
 interface LeadsApiResponse {
   configured: boolean;
@@ -53,12 +53,17 @@ function LeadsInner() {
   const [data, setData] = useState<LeadsApiResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [statusNotice, setStatusNotice] = useState("");
   const [activeLead, setActiveLead] = useState<LeadRow | null>(null);
   const [notesDraft, setNotesDraft] = useState("");
   const [savingNote, setSavingNote] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<LeadRow | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const deleteDialogRef = useRef<HTMLDialogElement>(null);
 
   const filterQs = useMemo(() => {
     const p = new URLSearchParams();
+    p.set("kind", "leads");
     p.set("range", useAllDates ? "all" : range);
     if (!useAllDates && range === "custom" && rangeFrom && rangeTo) {
       p.set("from", rangeFrom);
@@ -115,10 +120,10 @@ function LeadsInner() {
   const allSourceOptions = useMemo(() => {
     const map = new Map<string, { source: string; group: string; label: string }>();
     for (const k of KNOWN_SOURCES) {
-      if (k.source !== "*") map.set(k.source, k);
+      if (k.source !== "*" && k.source !== "contact") map.set(k.source, k);
     }
     for (const s of data?.facets.sources ?? []) {
-      if (!map.has(s)) map.set(s, { source: s, group: "Campaign", label: s });
+      if (s !== "contact" && !map.has(s)) map.set(s, { source: s, group: "Campaign", label: s });
     }
     return Array.from(map.values());
   }, [data?.facets.sources]);
@@ -190,6 +195,73 @@ function LeadsInner() {
       setSavingNote(false);
     }
   };
+
+  const requestDeleteLead = (lead: LeadRow) => {
+    setError("");
+    setPendingDelete(lead);
+    const dialog = deleteDialogRef.current;
+    if (dialog && !dialog.open) {
+      dialog.returnValue = "";
+      dialog.showModal();
+    }
+  };
+
+  const executeDeleteLead = async (lead: LeadRow) => {
+    setDeletingId(lead.id);
+    setError("");
+    setStatusNotice("");
+    try {
+      const res = await fetch(`/api/admin/leads?id=${encodeURIComponent(lead.id)}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        const errBody = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(errBody.error || `Error ${res.status}`);
+      }
+
+      let remainingOnPage = 0;
+      setData((prev) => {
+        if (!prev) return prev;
+        const nextLeads = prev.leads.filter((item) => item.id !== lead.id);
+        remainingOnPage = nextLeads.length;
+        return {
+          ...prev,
+          leads: nextLeads,
+          total: Math.max(0, prev.total - 1),
+        };
+      });
+      if (activeLead?.id === lead.id) {
+        setActiveLead(null);
+      }
+      setStatusNotice(`Deleted lead "${lead.name}".`);
+      if (remainingOnPage === 0 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to delete lead");
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleDeleteDialogClose = () => {
+    const dialog = deleteDialogRef.current;
+    const choice = dialog?.returnValue ?? "";
+    if (dialog) dialog.returnValue = "";
+    const target = pendingDelete;
+    setPendingDelete(null);
+    if (choice === "delete" && target) {
+      void executeDeleteLead(target);
+    }
+  };
+
+  const leadDetailStr = (l: LeadRow, key: string): string => {
+    const val = l.details?.[key];
+    return typeof val === "string" ? val : "";
+  };
+
+  const isContactLead = (l: LeadRow): boolean =>
+    l.source === "contact" || l.form_variant === "contact" || Boolean(l.details?.contactForm);
 
   const formatTs = (iso: string) =>
     new Intl.DateTimeFormat("en-GB", {
@@ -506,6 +578,19 @@ function LeadsInner() {
         </div>
       )}
 
+      {statusNotice && (
+        <div role="status" aria-live="polite" className="p-3.5 px-4 rounded-2xl bg-[#EAF4EF] border border-[#B6DCC8] text-[#14533C] text-[14px] font-medium flex items-center justify-between gap-3">
+          <span>{statusNotice}</span>
+          <button
+            type="button"
+            onClick={() => setStatusNotice("")}
+            className="text-[12px] font-semibold underline cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {/* Leads Table */}
       <div className="bg-[#FFFFFF] border border-[#E2E8E4] rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(15,41,30,0.03),0_8px_24px_rgba(15,41,30,0.03)]">
         <div className="overflow-x-auto">
@@ -513,12 +598,12 @@ function LeadsInner() {
             <thead>
               <tr className="bg-[#F7FAF8] border-b border-[#E6ECE8] text-[#5B7065] text-[12px] uppercase tracking-wider">
                 <th className="py-3.5 px-5 font-semibold">Date</th>
-                <th className="py-3.5 px-3 font-semibold">Seller</th>
-                <th className="py-3.5 px-3 font-semibold">Property &amp; Location</th>
+                <th className="py-3.5 px-3 font-semibold">Contact / Seller</th>
+                <th className="py-3.5 px-3 font-semibold">Property / Message</th>
                 <th className="py-3.5 px-3 font-semibold">Came From</th>
                 <th className="py-3.5 px-3 font-semibold">Site / Form</th>
                 <th className="py-3.5 px-3 font-semibold">Status</th>
-                <th className="py-3.5 px-5 text-right font-semibold">Details</th>
+                <th className="py-3.5 px-5 text-right font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -529,34 +614,65 @@ function LeadsInner() {
                   </td>
                 </tr>
               ) : (
-                data?.leads.map((l) => (
+                data?.leads.map((l) => {
+                  const contactLead = isContactLead(l);
+                  const email = leadDetailStr(l, "email");
+                  const subject = leadDetailStr(l, "subject");
+                  const message = leadDetailStr(l, "message");
+                  const isDeleting = deletingId === l.id;
+                  return (
                   <tr
                     key={l.id}
-                    className="border-b border-[#F1F5F2] last:border-0 hover:bg-[#F7FAF8] transition-colors"
+                    className={`border-b border-[#F1F5F2] last:border-0 hover:bg-[#F7FAF8] transition-colors ${
+                      isDeleting ? "opacity-50" : ""
+                    }`}
                   >
                     <td className="py-3.5 px-5 whitespace-nowrap text-[13px] tabular-nums text-[#63786D]">
                       {formatTs(l.created_at)}
                     </td>
                     <td className="py-3.5 px-3">
                       <span className="block font-semibold text-[#0F291E]">{l.name}</span>
-                      <a
-                        href={`tel:${l.phone.replace(/\s+/g, "")}`}
-                        className="text-[13px] tabular-nums text-[#147A53] hover:underline font-medium"
-                      >
-                        {l.phone}
-                      </a>
+                      {l.phone && (
+                        <a
+                          href={`tel:${l.phone.replace(/\s+/g, "")}`}
+                          className="block text-[13px] tabular-nums text-[#147A53] hover:underline font-medium"
+                        >
+                          {l.phone}
+                        </a>
+                      )}
+                      {email && (
+                        <a
+                          href={`mailto:${email}`}
+                          className="block text-[12px] text-[#147A53] hover:underline break-all"
+                        >
+                          {email}
+                        </a>
+                      )}
                     </td>
-                    <td className="py-3.5 px-3 text-[13px]">
-                      <span className="block text-[#0F291E] font-medium">
-                        {l.property_text ||
-                          [l.property_type, l.size].filter(Boolean).join(" · ") ||
-                          "—"}
-                      </span>
-                      <span className="block text-[#63786D]">
-                        {l.location_text ||
-                          [l.city, l.area].filter(Boolean).join(" — ") ||
-                          "—"}
-                      </span>
+                    <td className="py-3.5 px-3 text-[13px] max-w-[260px]">
+                      {contactLead ? (
+                        <>
+                          <span className="block text-[#0F291E] font-medium truncate">
+                            {subject || l.property_text || "Contact message"}
+                          </span>
+                          <span className="block text-[#63786D] truncate">
+                            {message || "—"}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="block text-[#0F291E] font-medium">
+                            {l.property_text ||
+                              [l.property_type, l.size].filter(Boolean).join(" · ") ||
+                              "—"}
+                          </span>
+                          <span className="block text-[#63786D]">
+                            {l.location_text ||
+                              [l.city, l.area].filter(Boolean).join(" — ") ||
+                              "—"}
+                          </span>
+                        </>
+                      )}
                     </td>
                     <td className="py-3.5 px-3 text-[13px]">
                       <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EAF4EF] text-[#14533C] font-mono text-[11px] font-semibold">
@@ -573,10 +689,17 @@ function LeadsInner() {
                     </td>
                     <td className="py-3.5 px-3 text-[12px]">
                       <span className="block font-semibold text-[#0F291E]">
-                        {siteLabel(l.landing_variant)} · Form {l.form_variant || "?"}
+                        {siteLabel(l.landing_variant)} ·{" "}
+                        {l.form_variant === "contact"
+                          ? "Contact Form"
+                          : `Form ${l.form_variant || "?"}`}
                       </span>
                       <span className="block text-[#63786D]">
-                        {l.routed ? "Forced route" : "A/B split"}
+                        {contactLead
+                          ? "Direct inquiry"
+                          : l.routed
+                          ? "Forced route"
+                          : "A/B split"}
                         {l.utm_source ? ` · ${l.utm_source}` : ""}
                       </span>
                     </td>
@@ -597,20 +720,36 @@ function LeadsInner() {
                         <option value="lost">Lost</option>
                       </select>
                     </td>
-                    <td className="py-3.5 px-5 text-right">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveLead(l);
-                          setNotesDraft(l.notes || "");
-                        }}
-                        className="px-3 py-1 rounded-full bg-[#F4F7F5] hover:bg-[#EAF4EF] border border-[#D8E2DC] text-[12px] font-semibold text-[#0F291E] cursor-pointer transition-colors"
-                      >
-                        Inspect
-                      </button>
+                    <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveLead(l);
+                            setNotesDraft(l.notes || "");
+                          }}
+                          className="px-3 py-1.5 rounded-full bg-[#F4F7F5] hover:bg-[#EAF4EF] border border-[#D8E2DC] text-[12px] font-semibold text-[#0F291E] cursor-pointer transition-colors"
+                        >
+                          Inspect
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isDeleting}
+                          onClick={() => requestDeleteLead(l)}
+                          aria-label={`Delete lead ${l.name}`}
+                          title="Delete this lead"
+                          className="p-1.5 px-2.5 rounded-full bg-[#FFFFFF] hover:bg-[#FEF2F0] border border-[#E6DCD9] hover:border-[#F0C2B9] text-[#B8422C] text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors disabled:opacity-40"
+                        >
+                          <TrashIcon className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">
+                            {isDeleting ? "Deleting..." : "Delete"}
+                          </span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
-                ))
+                  );
+                })
               )}
             </tbody>
           </table>
@@ -665,7 +804,9 @@ function LeadsInner() {
                   {activeLead.name}
                 </h2>
                 <p className="text-[14px] tabular-nums text-[#147A53] font-semibold mt-0.5">
-                  {activeLead.phone} · {formatTs(activeLead.created_at)}
+                  {[activeLead.phone, leadDetailStr(activeLead, "email"), formatTs(activeLead.created_at)]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
               </div>
               <button
@@ -676,6 +817,32 @@ function LeadsInner() {
                 Close
               </button>
             </div>
+
+            {leadDetailStr(activeLead, "message") && (
+              <div className="space-y-2 rounded-2xl bg-[#F7FAF8] p-4 border border-[#E4ECE7]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#5B7065]">
+                    Contact Message
+                  </h3>
+                  {leadDetailStr(activeLead, "subject") && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EAF4EF] text-[#14533C] text-[12px] font-semibold">
+                      {leadDetailStr(activeLead, "subject")}
+                    </span>
+                  )}
+                </div>
+                <p className="text-[14px] leading-relaxed text-[#0F291E] whitespace-pre-wrap break-words">
+                  {leadDetailStr(activeLead, "message")}
+                </p>
+                {leadDetailStr(activeLead, "email") && (
+                  <a
+                    href={`mailto:${leadDetailStr(activeLead, "email")}`}
+                    className="inline-block text-[13px] font-semibold text-[#147A53] hover:underline"
+                  >
+                    Reply to {leadDetailStr(activeLead, "email")}
+                  </a>
+                )}
+              </div>
+            )}
 
             <dl className="grid grid-cols-2 gap-3.5 text-[14px] rounded-2xl bg-[#F7FAF8] p-4 border border-[#E4ECE7]">
               <div>
@@ -707,7 +874,9 @@ function LeadsInner() {
                   Form Shown
                 </dt>
                 <dd className="font-semibold text-[#0F291E] mt-0.5">
-                  Funnel {activeLead.form_variant} ({activeLead.routed ? "Forced" : "Split"})
+                  {activeLead.form_variant === "contact"
+                    ? "Contact Us Form"
+                    : `Funnel ${activeLead.form_variant || "?"} (${activeLead.routed ? "Forced" : "Split"})`}
                 </dd>
               </div>
               <div>
@@ -773,7 +942,16 @@ function LeadsInner() {
                 placeholder="Call outcome, broker assigned, follow-up date..."
                 className="w-full p-3.5 rounded-xl bg-[#F7FAF8] border border-[#CFDAD3] focus:border-[#147A53] outline-none text-[14px]"
               />
-              <div className="flex justify-end">
+              <div className="flex items-center justify-between gap-3 pt-2">
+                <button
+                  type="button"
+                  disabled={deletingId === activeLead.id}
+                  onClick={() => requestDeleteLead(activeLead)}
+                  className="h-10 px-4 rounded-full bg-[#FEF2F0] hover:bg-[#FDE4DF] border border-[#F0C2B9] text-[#B8422C] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+                >
+                  <TrashIcon className="w-4 h-4" />
+                  <span>Delete lead</span>
+                </button>
                 <button
                   type="button"
                   disabled={savingNote}
@@ -787,6 +965,58 @@ function LeadsInner() {
           </div>
         </div>
       )}
+
+      {/* Native Modal Dialog for One-by-One Lead Deletion */}
+      <dialog
+        ref={deleteDialogRef}
+        aria-labelledby="delete-lead-title"
+        onClose={handleDeleteDialogClose}
+        className="m-auto w-[min(440px,calc(100vw-2rem))] rounded-2xl bg-[#FFFFFF] border border-[#DCE5DF] p-6 shadow-2xl backdrop:bg-[#0F291E]/45 backdrop:backdrop-blur-[2px]"
+      >
+        <div className="space-y-4">
+          <div className="space-y-1.5">
+            <h1
+              id="delete-lead-title"
+              className="font-display text-[22px] font-semibold text-[#0F291E]"
+            >
+              Delete this lead?
+            </h1>
+            <p className="text-[14px] text-[#5B7065] leading-relaxed">
+              This permanently removes the lead from the database and cannot be undone.
+            </p>
+          </div>
+
+          {pendingDelete && (
+            <div className="rounded-xl bg-[#F7FAF8] border border-[#E4ECE7] p-3.5 text-[14px] space-y-0.5">
+              <div className="font-semibold text-[#0F291E]">{pendingDelete.name}</div>
+              <div className="text-[13px] text-[#5B7065] tabular-nums">
+                {[pendingDelete.phone, leadDetailStr(pendingDelete, "email")]
+                  .filter(Boolean)
+                  .join(" · ") || "No phone/email"}
+              </div>
+            </div>
+          )}
+
+          <form method="dialog" className="flex items-center justify-end gap-2.5 pt-2">
+            <button
+              type="submit"
+              value="cancel"
+              autoFocus
+              className="h-10 px-4 rounded-full bg-[#F4F7F5] hover:bg-[#EAF4EF] border border-[#D8E2DC] text-[13px] font-semibold text-[#0F291E] cursor-pointer transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              value="delete"
+              className="h-10 px-5 rounded-full bg-[#B8422C] hover:bg-[#993320] text-[#FFFFFF] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <TrashIcon className="w-3.5 h-3.5" />
+              <span>Delete lead</span>
+            </button>
+          </form>
+        </div>
+      </dialog>
     </div>
   );
 }

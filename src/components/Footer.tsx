@@ -73,6 +73,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/guider"
+                  className="inline-flex items-center min-h-[40px] text-[#292823] hover:text-[#000000] underline decoration-[#5D726A] underline-offset-4"
+                >
+                  {lang === "no" ? "Guider" : "Guides"}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/koble-til-megler?source=nav"
                   onClick={() => trackClick("nav")}
                   className="inline-flex items-center min-h-[40px] text-[#292823] hover:text-[#000000] underline decoration-[#5D726A] underline-offset-4"
@@ -195,6 +203,12 @@ export function Footer() {
             >
               {lang === "no" ? "Cookie-innstillinger" : "Cookie Settings"}
             </button>
+            <Link
+              href="/kontakt"
+              className="text-[13px] text-[#5A5954] hover:text-[#000000] underline underline-offset-4"
+            >
+              {lang === "no" ? "Kontakt" : "Contact"}
+            </Link>
             <Link
               href="/koble-til-megler?source=nav"
               onClick={() => trackClick("nav")}

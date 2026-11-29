@@ -33,6 +33,7 @@ export interface LeadRow {
 }
 
 export interface LeadFilterParams {
+  kind: "all" | "leads" | "contact";
   sources: string[];
   landingPage: string;
   formVariant: string;
@@ -53,7 +54,10 @@ export function parseLeadFilters(sp: URLSearchParams): LeadFilterParams {
   const sources = Array.from(
     new Set(rawSources.map((s) => normalizeSource(s)).filter((s): s is string => Boolean(s)))
   );
+  const rawKind = sp.get("kind")?.trim();
+  const kind = rawKind === "leads" || rawKind === "contact" ? rawKind : "all";
   return {
+    kind,
     sources,
     landingPage: sp.get("landingPage")?.trim() ?? "",
     formVariant: sp.get("formVariant")?.trim() ?? "",
@@ -74,6 +78,12 @@ export function parseLeadFilters(sp: URLSearchParams): LeadFilterParams {
 export function buildLeadPostgrestFilter(f: LeadFilterParams): string[] {
   const parts: string[] = [];
 
+  if (f.kind === "contact") {
+    parts.push("source=eq.contact");
+  } else if (f.kind === "leads") {
+    parts.push("and=(or(source.is.null,source.neq.contact))");
+  }
+
   if (f.range !== "all") {
     const { from, to } = resolveDateRange(f.range, f.from, f.to);
     parts.push(`created_at=gte.${encodeURIComponent(from)}`);
@@ -87,7 +97,9 @@ export function buildLeadPostgrestFilter(f: LeadFilterParams): string[] {
   }
 
   if (f.landingPage) parts.push(`landing_page=eq.${encodeURIComponent(f.landingPage)}`);
-  if (f.formVariant === "A" || f.formVariant === "B") parts.push(`form_variant=eq.${f.formVariant}`);
+  if (f.formVariant === "A" || f.formVariant === "B" || f.formVariant === "contact") {
+    parts.push(`form_variant=eq.${f.formVariant}`);
+  }
   if (f.landingVariant === "A" || f.landingVariant === "B" || f.landingVariant === "M") {
     parts.push(`landing_variant=eq.${f.landingVariant}`);
   }

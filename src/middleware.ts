@@ -19,6 +19,16 @@ import { ADMIN_COOKIE, authConfigured, verifySessionToken } from "@/lib/auth";
 
 const PUBLIC_ADMIN_PATHS = ["/admin/login", "/api/admin/login"];
 
+// Known search, social preview, and AI-search crawlers. Pinning these to a single
+// deterministic canonical variant prevents A/B H1/content churn across crawls and
+// avoids setting unnecessary tracking cookies on crawler responses.
+const CRAWLER_UA_RE =
+  /googlebot|bingbot|applebot|duckduckbot|yandex|baiduspider|oai-searchbot|chatgpt-user|gptbot|claudebot|claude-searchbot|perplexitybot|facebookexternalhit|linkedinbot|twitterbot|slackbot|whatsapp|ahrefsbot|semrushbot/i;
+
+function isCrawlerUserAgent(ua: string | null): boolean {
+  return Boolean(ua && CRAWLER_UA_RE.test(ua));
+}
+
 export async function middleware(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl;
 
@@ -40,11 +50,32 @@ export async function middleware(req: NextRequest) {
   // Public API routes need no assignment.
   if (pathname.startsWith("/api/")) return NextResponse.next();
 
-  // ---------- 2. Sticky weighted A/B assignment (before render => no flicker) ----------
+  // ---------- 2. Sticky weighted A/B assignment (deterministic for crawlers) ----------
   const config = await getSiteConfig();
+  const isCrawler = isCrawlerUserAgent(req.headers.get("user-agent"));
   const current = parseAbCookie(req.cookies.get(AB_COOKIE)?.value);
-  const landing = resolveAssignment(config.experiments.landing, current.landing);
-  const funnel = resolveAssignment(config.experiments.funnel, current.funnel);
+  const landing = isCrawler
+    ? {
+        assignment: {
+          v: config.experiments.landing.winner ?? "A",
+          ver: config.experiments.landing.version,
+        },
+        changed: false,
+      }
+    : resolveAssignment(config.experiments.landing, current.landing);
+  const funnel = isCrawler
+    ? {
+        assignment: {
+          v:
+            config.experiments.funnel.winner &&
+            isFunnelVariant(config.experiments.funnel.winner)
+              ? config.experiments.funnel.winner
+              : "A",
+          ver: config.experiments.funnel.version,
+        },
+        changed: false,
+      }
+    : resolveAssignment(config.experiments.funnel, current.funnel);
 
   // ---------- 3. Admin preview override (logged-in admin, or open preview when auth unset) ----------
   const isAdmin = authConfigured()
@@ -85,6 +116,7 @@ export async function middleware(req: NextRequest) {
   // Strip forged internal headers, then set authoritative server decisions.
   const requestHeaders = new Headers(req.headers);
   for (const h of [
+    "x-kr-pathname",
     "x-kr-landing",
     "x-kr-funnel",
     "x-kr-form",
@@ -95,6 +127,7 @@ export async function middleware(req: NextRequest) {
   ]) {
     requestHeaders.delete(h);
   }
+  requestHeaders.set("x-kr-pathname", pathname);
   requestHeaders.set("x-kr-landing", effectiveLanding);
   requestHeaders.set("x-kr-funnel", effectiveFunnel);
   if (isAdmin) requestHeaders.set("x-kr-admin", "1");
@@ -107,7 +140,11 @@ export async function middleware(req: NextRequest) {
 
   const res = NextResponse.next({ request: { headers: requestHeaders } });
 
-  if (!isPreviewActive && (landing.changed || funnel.changed)) {
+  // Allow browser bfcache on public pages while still revalidating A/B/language state.
+  // Next.js force-dynamic defaults to `no-store`, which disqualifies bfcache.
+  res.headers.set("Cache-Control", "private, no-cache, max-age=0, must-revalidate");
+
+  if (!isCrawler && !isPreviewActive && (landing.changed || funnel.changed)) {
     res.cookies.set(
       AB_COOKIE,
       serializeAbCookie({ landing: landing.assignment, funnel: funnel.assignment }),

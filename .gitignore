@@ -29,3 +29,6 @@ Thumbs.db
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/build/
+
+# Local claude-seo audit snapshots
+/seo-audits/

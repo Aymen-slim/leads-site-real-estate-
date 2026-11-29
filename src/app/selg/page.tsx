@@ -1,14 +1,36 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { isFunnelVariant, NAV_SOURCE } from "@/lib/ab";
-import { SITE_URL } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  DEFAULT_OG_IMAGES,
+  OG_IMAGE_URL,
+  SITE_URL,
+} from "@/lib/seo";
 import { SellerFunnel } from "@/components/SellerFunnel";
 
 export const metadata: Metadata = {
-  title: "Selge bolig eller hytte i Norge — Gratis verdivurdering | VurderBoligen",
+  title: "Selge bolig eller hytte i Norge — Gratis | VurderBoligen",
   description:
-    "Start gratis og uforpliktende verdivurdering av din bolig i Norge. Rask matching med lokale meglere.",
+    "Start gratis og uforpliktende verdivurdering av din bolig eller hytte i Norge. Rask matching med lokale meglere.",
   alternates: { canonical: `${SITE_URL}/selg` },
+  openGraph: {
+    title: "Selge bolig eller hytte i Norge — Gratis | VurderBoligen",
+    description:
+      "Start gratis og uforpliktende verdivurdering av din bolig i Norge.",
+    url: `${SITE_URL}/selg`,
+    siteName: "VurderBoligen",
+    locale: "nb_NO",
+    type: "website",
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Selge bolig eller hytte i Norge — Gratis | VurderBoligen",
+    description:
+      "Start gratis og uforpliktende verdivurdering av din bolig i Norge.",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export const dynamic = "force-dynamic";
@@ -24,12 +46,22 @@ export default async function SelgPage() {
     : "A";
   const initialRouted = h.get("x-kr-routed") === "1";
   const initialSource = h.get("x-kr-source") || NAV_SOURCE;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Forside", url: `${SITE_URL}/` },
+    { name: "Selge bolig", url: `${SITE_URL}/selg` },
+  ]);
 
   return (
-    <SellerFunnel
-      initialFormVariant={initialFormVariant}
-      initialRouted={initialRouted}
-      initialSource={initialSource}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <SellerFunnel
+        initialFormVariant={initialFormVariant}
+        initialRouted={initialRouted}
+        initialSource={initialSource}
+      />
+    </>
   );
 }

@@ -444,7 +444,7 @@ export function ModernNetCash() {
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-[#0F3D2E]" />
               <span>
-                {lang === "no" ? "Salgskostnader & takst" : "Sale & Report Fees"} (
+                {lang === "no" ? "Salgskostnader & tilstandsrapport" : "Sale & Report Fees"} (
                 {feeSharePct}%)
               </span>
             </div>

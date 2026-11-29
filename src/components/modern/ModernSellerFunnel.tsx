@@ -458,7 +458,31 @@ function ModernSellerFunnelInner({
           city: payload.city || payload.locationText || "",
         });
       }
-      setSubmitted(true);
+      if (isPreview) {
+        setSubmitted(true);
+        return;
+      }
+      try {
+        sessionStorage.setItem(
+          "kr_last_lead",
+          JSON.stringify({
+            name: fullName.trim(),
+            phone: phone.trim(),
+            location:
+              activeFormVariant === "B" && payload.locationText
+                ? payload.locationText
+                : `${currentCity.name} — ${currentArea.name}`,
+            property:
+              activeFormVariant === "B" && payload.propertyText
+                ? payload.propertyText
+                : "",
+            returnTo: pathname,
+          })
+        );
+      } catch {
+        // Ignore storage errors in private browsing.
+      }
+      window.location.assign("/takk");
     } catch {
       setSubmitError(
         lang === "no"

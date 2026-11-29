@@ -99,9 +99,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Select City and Neighborhood from two large menus",
     sampleMetricNo: "108 200 kr / m²",
     sampleMetricEn: "108 200 kr / m²",
-    seoTitleNo: "Pris per m² i ditt nabolag (2026) — Bolig- og tomtepriser i Norge | VurderBoligen",
+    seoTitleNo: "Pris per m² i ditt nabolag (2026) | VurderBoligen",
     seoDescNo:
-      "Sjekk oppdatert kvadratmeterpris (BRA-i) for bolig og regulert byggetomt i Oslo, Bærum, Bergen, Stavanger, Trondheim, Drammen, Kristiansand og Tromsø.",
+      "Sjekk oppdatert kvadratmeterpris (BRA-i) for bolig og regulert tomt i 2026. Sammenlign bydeler, salgstid og prisvekst før du bestiller verdivurdering.",
     seoKeywordsNo: [
       "pris per m2",
       "kvadratmeterpris bolig",
@@ -111,7 +111,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Slik leser du kvadratmeterpris (BRA-i) og tomtepris i ditt område",
     guideBodyNo:
-      "Kvadratmeterprisen for bolig måles per m² internt bruksareal (BRA-i), mens tomteprisen måles per m² tomteareal. Bydelssnittet er et veiledende utgangspunkt basert på SSB og Eiendom Norge — enkeltboliger selges ofte 15–25 % over eller under snittet avhengig av boligtype, solforhold, utsikt, standard og tilstandsgrader (TG). Bruk tallene som orientering før du ber om en lokal E-takst.",
+      "Kvadratmeterprisen for bolig i Norge måles per m² internt bruksareal (BRA-i), mens tomtepris måles per m² regulert grunnareal (ofte 5 000–28 000 kr/m² i 2026). Bydelssnittet fra SSB og Eiendom Norge er et veiledende utgangspunkt, men enkeltboliger selges jevnlig 15–25 % over eller under snittet. Årsaken er lokale forskjeller i boligtype, solforhold, utsikt, planløsning og tilstandsgrader (TG2/TG3). Bruk tallene som en realistisk prisramme før du innhenter en uforpliktende lokal verdivurdering fra eiendomsmeglere som kjenner de siste salgene i din gate.",
     guideHeadingEn: "How to interpret neighborhood price per m² (BRA-i vs. plot area)",
     guideBodyEn:
       "Residential price per m² is measured per m² of internal floor area (BRA-i), while land pricing is measured per m² of total plot area. District averages from SSB and Eiendom Norge are indicative baselines — individual properties routinely sell 15–25% higher or lower depending on property type, sun exposure, condition grades (TG), and street micro-location.",
@@ -119,13 +119,13 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     dataSourceEn: "Indicative district averages based on SSB (Table 14310), Eiendom Norge (2025/2026), and registered sales.",
     referenceYear: "2026",
     methodologyNo:
-      "Viser veiledende gjennomsnittlig m²-pris (BRA-i) for boliger og indikativ m²-pris for regulert boligtomt per bydel, samt estimert omsetningstid og 12-måneders prisutvikling forankret i SSB og Eiendom Norge.",
+      "Viser veiledende gjennomsnittlig m²-pris (BRA-i) for boliger og indikativ m²-pris for regulert boligtomt per bydel, samt estimert omsetningstid (kalibrert mot Eiendom Norges by- og regiontall) og 12-måneders prisutvikling forankret i SSB og Eiendom Norge.",
     methodologyEn:
-      "Displays indicative district averages per m² internal floor area (BRA-i) for homes and per m² plot area for regulated residential land, alongside typical days-to-sell and 12-month price trends anchored to SSB and Eiendom Norge.",
+      "Displays indicative district averages per m² internal floor area (BRA-i) for homes and per m² plot area for regulated residential land, alongside indicative days-to-sell (calibrated to Eiendom Norge city/regional benchmarks) and 12-month price trends anchored to SSB and Eiendom Norge.",
     disclaimerNo:
-      "Bydelssnittene er veiledende og erstatter ikke en konkret verdivurdering. Boligtype (enebolig vs. leilighet), størrelse, beliggenhet i gaten, oppussingsbehov og solforhold kan gi betydelige avvik fra snittet.",
+      "Bydelssnittene er veiledende og erstatter ikke en konkret verdivurdering. Offisiell omsetningstid fra Eiendom Norge måles på by- og regionnivå; bydelstallene er veiledende estimater som varierer med sesong og boligtype (leiligheter selges ofte raskere enn eneboliger).",
     disclaimerEn:
-      "District averages are indicative only and do not replace an on-site valuation. Property type (detached vs. apartment), size, micro-location, technical condition, and sunlight can shift actual sale prices significantly.",
+      "District averages are indicative only and do not replace an on-site valuation. Official Eiendom Norge days-to-sell is reported at city/regional level; district figures are indicative benchmarks that vary by season and property type (apartments often sell faster than detached homes).",
     sources: [
       {
         name: "SSB (Boligprisindeksen)",
@@ -160,10 +160,10 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         aEn: "Yes. Sunny plots, views, upgraded finishes, or an approved rental unit frequently achieve 15–25% above the district average.",
       },
       {
-        qNo: "Hvordan får jeg en eksakt E-takst på min adresse?",
-        aNo: "En lokal eiendomsmegler befarer eiendommen og sammenligner med nylige salg i samme gate. Du kan bestille en gratis og uforpliktende vurdering direkte her.",
-        qEn: "How do I get an official E-takst for my address?",
-        aEn: "A local licensed agent inspects your property and benchmarks recent street-level sales. You can request a free, non-binding valuation directly from this page.",
+        qNo: "Hvorfor skiller en lokal verdivurdering seg ofte fra automatiske m²-estimater?",
+        aNo: "Automatiske snittpriser fanger ikke opp solforhold, innsyn, teknisk tilstand eller etterspørselen i akkurat din gate. En lokal eiendomsmegler befarer boligen og sammenligner med nylige salg i nærområdet — du kan bestille en gratis og uforpliktende verdivurdering direkte her.",
+        qEn: "Why does a local broker valuation often differ from automated m² estimates?",
+        aEn: "Automated district averages cannot see sunlight, privacy, technical condition, or street-level buyer demand. A local licensed agent inspects your property and benchmarks recent street sales — you can request a free, non-binding valuation directly here.",
       },
     ],
     relatedSlugs: ["net-cash", "broker-fee", "capital-gains-tax"],
@@ -186,9 +186,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Adjust sale price, mortgage, commission (0.8%–2.5%) & tax status",
     sampleMetricNo: "3 881 950 kr",
     sampleMetricEn: "3 881 950 kr",
-    seoTitleNo: "Netto utbetalt ved boligsalg (2026) — Kalkulator etter megler, lån og skatt | VurderBoligen",
+    seoTitleNo: "Netto utbetalt ved boligsalg (2026) | VurderBoligen",
     seoDescNo:
-      "Regn ut estimert egenkapital på konto etter boligsalg i Norge, inkludert justerbar meglerprovisjon, tilstandsrapport, innfrielse av lån og eventuell gevinstskatt.",
+      "Beregn hva du sitter igjen med på konto etter boligsalg i 2026. Trekk fra meglerprovisjon, tilstandsrapport, lån og eventuell 22 % gevinstskatt gratis.",
     seoKeywordsNo: [
       "netto utbetalt boligsalg",
       "kalkulator selge bolig",
@@ -197,7 +197,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Hva trekkes fra før pengene kommer på konto?",
     guideBodyNo:
-      "Når oppgjørsavdelingen gjennomfører boligoppgjøret i Norge, innfris først eventuelle pantelån i banken. Deretter trekkes avtalt meglerprovisjon (vanligvis 1,0 %–2,25 % eller fastpris), tilrettelegging, annonsering, oppgjør, tilstandsrapport og eventuelt valgfri boligselgerforsikring. Restbeløpet utbetales til din konto — som regel skattefritt dersom du oppfyller kravet til bo- og eiertid (12 av 24 mnd.).",
+      "Ved boligsalg i Norge i 2026 trekkes pantelån, meglerprovisjon (typisk 1,0–3,6 % eller fastpris), tilrettelegging, annonsering, tilstandsrapport (10 000–18 000 kr) og eventuell valgfri boligselgerforsikring før oppgjøret utbetales. Kjøper betaler alltid 2,5 % dokumentavgift, og salget er skattefritt hvis du oppfyller 12 av 24 måneders botid. Eventuell 22 % gevinstskatt gjelder kun ved manglende botid, sekundærbolig eller ubebygd tomt. Fordi selv små utslag i salgspris slår rett ut i fri egenkapital, lønner det seg å hente inn en lokal verdivurdering og sammenligne 2–3 meglertilbud før du planlegger neste boligkjøp.",
     guideHeadingEn: "What is deducted before sale proceeds reach your bank?",
     guideBodyEn:
       "During Norwegian property settlement (oppgjør), existing registered mortgages are paid off first, followed by negotiated broker commission (typically 1.0%–2.25% or fixed fee), onboarding, marketing, settlement, technical inspection report, and optional seller insurance. The remaining balance is paid out — normally tax-free if you meet the 12-of-24-month residency rule.",
@@ -247,15 +247,15 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       },
       {
         qNo: "Hvor mye varierer meglerkostnader mellom ulike kontorer?",
-        aNo: "Provisjonen ligger vanligvis mellom 1,0 % og 2,25 % (ofte med minsteprovisjon 40 000–55 000 kr), og markedspakker varierer fra ca. 12 000 til 30 000+ kr. Boligselgerforsikring er valgfri og varierer etter boligtype og forsikringsselskap.",
+        aNo: "Provisjonen i Norge ligger typisk mellom 1,0 % og 3,6 % (oftest 1,0–2,25 % med minsteprovisjon 40 000–55 000 kr), og markedspakker varierer fra ca. 12 000 til 30 000+ kr. Ved å bestille uforpliktende befaring og verdivurdering fra 2–3 lokale meglere kan du sammenligne både totalpris og salgsstrategi.",
         qEn: "How much do broker fees vary between offices?",
-        aEn: "Commission typically ranges from 1.0% to 2.25% (often with a 40,000–55,000 kr minimum), and marketing packages range from ~12,000 to 30,000+ kr. Seller insurance is optional and varies by insurer and property type.",
+        aEn: "Commission in Norway typically ranges from 1.0% to 3.6% (most commonly 1.0%–2.25% with a 40,000–55,000 kr minimum), and marketing packages range from ~12,000 to 30,000+ kr. Requesting free valuations from 2–3 local brokers lets you compare total fees and strategy.",
       },
       {
-        qNo: "Når får jeg pengene på konto etter overtakelse?",
-        aNo: "Når kjøper og selger har signert overtakelsesprotokollen og skjøtet er tinglyst hos Kartverket, utbetales nettobeløpet normalt innen 5–10 virkedager.",
-        qEn: "When do I receive the money after handover?",
-        aEn: "Once handover is signed and the deed is registered with Kartverket, net proceeds are typically paid out within 5–10 business days.",
+        qNo: "Når får jeg pengene på konto — og hvordan sikrer jeg riktig egenkapitalbudsjett?",
+        aNo: "Når overtakelsesprotokollen er signert og skjøtet er tinglyst hos Kartverket, utbetales nettobeløpet normalt innen 5–10 virkedager. For at egenkapitalbudsjettet til neste bolig skal holde, bør du starte med en fersk lokal E-takst som banken aksepterer.",
+        qEn: "When do I receive the money, and how do I lock in an accurate equity budget?",
+        aEn: "Once handover is signed and the deed is registered with Kartverket, net proceeds are typically paid out within 5–10 business days. To ensure your equity budget for your next purchase holds up, start with a fresh local E-takst accepted by your bank.",
       },
     ],
     relatedSlugs: ["broker-fee", "capital-gains-tax", "bridge-loan"],
@@ -278,9 +278,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Select plot size, zoning class (Small-house / Townhouse / Low-rise) & city",
     sampleMetricNo: "+15 % – +50 %",
     sampleMetricEn: "+15% – +50%",
-    seoTitleNo: "Tomtedeling og utbyggingspotensial kalkulator (BYA / BRA) | VurderBoligen",
+    seoTitleNo: "Tomtedeling og BYA/BRA kalkulator 2026 | VurderBoligen",
     seoDescNo:
-      "Beregn veiledende antall tomteparseller, utbyggbar BRA og tomteverdi etter norske reguleringsregler (småhusplan, %-BYA, rekkehus og lavblokk).",
+      "Sjekk om tomten din kan fradeles eller selges til utbygger i 2026. Beregn parseller, utbyggbar BRA og tomteverdi etter norske BYA-regler.",
     seoKeywordsNo: [
       "tomtedeling kalkulator",
       "selge tomt til utbygger",
@@ -290,7 +290,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Hva avgjør utbyggingspotensialet på en norsk boligtomt?",
     guideBodyNo:
-      "En eldre enebolig på stor tomt (ofte over 1 000–1 200 m²) kan ha betydelig verdi ved fradeling eller salg til utbygger. I Norge styres utbyggingen av Plan- og bygningsloven og kommunens reguleringsplan — blant annet tillatt bebygd areal (%-BYA), bruksareal (BRA), etasjeantall og krav til uteoppholdsareal. Eksempelvis strammet Oslo inn sin reviderte småhusplan (S-4220) til maks 18 % BYA og krav om 60 % grøntareal, som påvirker hvor tett det kan bygges.",
+      "Har du en enebolig på stor tomt (over 1 000–1 200 m²), kan fradeling eller salg til utbygger ofte gi 15–50 % høyere samlet pris enn ved et vanlig boligsalg i 2026. Utbyggingspotensialet styres av Plan- og bygningsloven og kommunens reguleringsplan, inkludert tillatt %-BYA (f.eks. 18 % BYA og 60 % grøntareal i Oslos småhusplan S-4220) og typisk 600–800 m² per parsell. Husk at eventuell gevinst ved salg av ubebygd, fradelt tomt alltid beskattes med 22 %, mens salg av hele boligeiendommen kan være skattefritt ved oppfylt botid. Få alltid en lokal megler eller tomtespesialist til å vurdere netto gevinst etter skatt før du søker om fradeling.",
     guideHeadingEn: "What determines development potential on a Norwegian residential plot?",
     guideBodyEn:
       "An older detached home on a large plot (typically over 1,000–1,200 m²) may hold significant subdivision or developer value. Under Norway's Planning and Building Act, local zoning plans govern permitted footprint (%-BYA), floor area (BRA), height, and outdoor space. For example, Oslo's revised Small-House Plan limits footprint to 18% BYA with 60% green space.",
@@ -338,6 +338,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "Is selling a subdivided land plot taxed?",
         aEn: "Yes, selling an unbuilt land parcel generally triggers 22% capital gains tax. Always compare net after-tax proceeds against selling the entire primary home tax-free.",
       },
+      {
+        qNo: "Lønner det seg å fradele selv eller selge hele eiendommen samlet?",
+        aNo: "Å selge hele boligeiendommen samlet kan være 100 % skattefritt hvis du oppfyller 12 av 24 måneders botid, mens en fradelt tomt utløser 22 % gevinstskatt og saksbehandlingstid. En lokal megler med erfaring fra tomtesalg kan gi deg en uforpliktende verdivurdering av begge alternativene før du bestemmer deg.",
+        qEn: "Should I subdivide the plot myself or sell the entire property together?",
+        aEn: "Selling the entire property together can be 100% tax-free if you meet the 12-of-24-month residency rule, whereas a subdivided plot triggers 22% tax and municipal processing time. A local broker experienced in development plots can give you a free valuation of both options before you decide.",
+      },
     ],
     relatedSlugs: ["capital-gains-tax", "price-per-m2", "ground-lease"],
   },
@@ -352,16 +358,16 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     titleNo: "Kalkulator for arvet bolig og familieoppgjør",
     titleEn: "Inherited / Family Property Share Calculator",
     descNo:
-      "Beregn estimert utbetaling per arving eller søsken etter salgsomkostninger, takst og tinglysing (0 kr arveavgift).",
+      "Beregn estimert utbetaling per arving eller søsken etter meglerkostnader, tilstandsrapport og tinglysing (0 kr arveavgift).",
     descEn:
       "Estimate each sibling or heir's cash payout from an inherited home after realistic selling, appraisal, and registration fees (0% inheritance tax).",
     controlHintNo: "Velg boligverdi og antall arvinger",
     controlHintEn: "Select estimated value and number of heirs",
     sampleMetricNo: "~2 452 000 kr / arving",
     sampleMetricEn: "~2 452 000 kr / heir",
-    seoTitleNo: "Arvet bolig kalkulator (2026) — Beregn arveoppgjør og utbetaling per arving | VurderBoligen",
+    seoTitleNo: "Arvet bolig kalkulator 2026 — Arveoppgjør | VurderBoligen",
     seoDescNo:
-      "Regn ut estimert utbetaling per søsken ved salg av arvet bolig i Norge. Se regler for arveavgift (0 kr), privat skifte (0 kr rettsgebyr), inngangsverdi og gevinstskatt.",
+      "Beregn utbetaling per søsken ved salg av arvet bolig i 2026. Sjekk regler for 0 kr arveavgift, 545 kr tinglysing, inngangsverdi og gevinstskatt.",
     seoKeywordsNo: [
       "selge arvet bolig kalkulator",
       "arveoppgjør bolig kalkulator",
@@ -370,7 +376,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Skatte- og kostnadsregler når søsken selger arvet bolig i Norge",
     guideBodyNo:
-      "Norge har 0 kr i arveavgift og 0 kr i tingrettsgebyr ved privat skifte. Tinglysing av hjemmelserklæring hos Kartverket koster 545 kr (2026). Etter Skatteloven § 9-7 gjelder kontinuitetsprinsippet, med det viktige unntaket at dersom avdøde selv kunne solgt boligen skattefritt (bodd der minst 12 av de siste 24 månedene), settes arvingenes inngangsverdi til markedsverdien på dødsfallstidspunktet — slik at et raskt arvesalg normalt blir skattefritt.",
+      "I Norge i 2026 er det 0 kr i arveavgift og 0 kr i rettsgebyr ved privat skifte, mens tinglysing av hjemmelserklæring hos Kartverket koster 545 kr. Kunne avdøde solgt boligen skattefritt (12 av 24 måneders botid), oppjusteres arvingenes inngangsverdi til markedsverdien på dødsfallstidspunktet etter Skatteloven § 9-7 — slik at et raskt salg normalt er skattefritt. For å unngå uenighet mellom søsken og dokumentere riktig inngangsverdi overfor Skatteetaten bør dødsboet alltid innhente en skriftlig, nøytral E-takst rett etter arvefallet. Sammenlign også salgsomkostninger og meglere som har erfaring med dødsbo.",
     guideHeadingEn: "Tax and fee rules when heirs sell an inherited home in Norway",
     guideBodyEn:
       "Norway has 0% inheritance tax and 0 kr court fee for private probate (privat skifte); deed transfer via Kartverket costs 545 kr (2026). Under Tax Act § 9-7, if the deceased qualified for a tax-free sale (12 of last 24 months residency), heirs inherit a stepped-up tax basis equal to market value at death — making an immediate sale normally tax-free.",
@@ -378,7 +384,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     dataSourceEn: "Aligned with Norwegian Inheritance Act, Tax Act § 9-7, Kartverket (545 kr filing), and 2025/2026 brokerage benchmarks.",
     referenceYear: "2026",
     methodologyNo:
-      "Trekker estimerte megler-, takst- og oppgjørsomkostninger (~1,25 % provisjon + standard salgspakke og tinglysing 545 kr; varierer per kontor) fra antatt salgsverdi og fordeler nettobeløpet likt på antall arvinger.",
+      "Trekker estimerte kostnader til megler, tilstandsrapport og oppgjør (~1,25 % provisjon + standard salgspakke og tinglysing 545 kr; varierer per kontor) fra antatt salgsverdi og fordeler nettobeløpet likt på antall arvinger.",
     methodologyEn:
       "Deducts estimated brokerage, appraisal, and transfer costs (~1.25% commission + standard sale package and 545 kr deed filing; varies by agency) from market value and divides net estate equally among heirs.",
     disclaimerNo:
@@ -418,6 +424,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "What if one sibling wants to buy out the others?",
         aEn: "Obtain a neutral E-takst valuation agreed upon by all heirs. Your own inherited share is exempt from 2.5% stamp duty, while the shares purchased from co-heirs normally attract 2.5% stamp duty.",
       },
+      {
+        qNo: "Hvorfor trenger dødsboet en skriftlig E-takst rett etter dødsfallet?",
+        aNo: "En skriftlig E-takst fra lokal megler dokumenterer markedsverdien på dødsfallstidspunktet, som fastsetter arvingenes skattemessige inngangsverdi etter Skatteloven § 9-7. Den skaper også full åpenhet mellom søsken enten én vil overta eller boligen skal legges ut for salg.",
+        qEn: "Why should the estate obtain a written E-takst right after the passing?",
+        aEn: "A written E-takst from a local broker documents market value at the date of death, establishing the heirs' stepped-up tax basis under Tax Act § 9-7. It also creates full transparency among siblings whether one buys out the others or the home is sold.",
+      },
     ],
     relatedSlugs: ["sell-as-is", "capital-gains-tax", "partner-buyout"],
   },
@@ -439,9 +451,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap what needs work (paint, kitchen, bath, roof, windows)",
     sampleMetricNo: "0 kr utlegg",
     sampleMetricEn: "0 kr outlay",
-    seoTitleNo: "Pusse opp før salg eller selge som den er? Kalkulator (2026) | VurderBoligen",
+    seoTitleNo: "Pusse opp før salg? Kalkulator (2026) | VurderBoligen",
     seoDescNo:
-      "Lønner det seg å pusse opp bad, kjøkken, maling eller tak før boligsalg i Norge? Regn ut håndverkerkostnad mot forventet prisøkning med 2025/2026-priser.",
+      "Lønner det seg å pusse opp bad, kjøkken eller overflater før boligsalg i 2026? Sammenlign håndverkerpriser mot forventet prisøkning gratis.",
     seoKeywordsNo: [
       "pusse opp før salg kalkulator",
       "lønner det seg å pusse opp før salg",
@@ -450,7 +462,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Når lønner oppussing seg før salg — og når taper du penger?",
     guideBodyNo:
-      "Enkel kosmetisk oppfriskning som maling, sparkling og rydding gir ofte positiv netto effekt fordi boligen oppleves innflyttingsklar for et lite beløp. Større fagprosjekter som nytt bad (TG3), nytt kjøkken eller nytt tak koster derimot ofte mer hos håndverkere enn kjøpere er villige til å by ekstra i budrunden — både fordi kjøpere ønsker å velge stil selv, og fordi prosjekter medfører byggetid og risiko for uforutsette funn.",
+      "Før boligsalg i 2026 lønner lett kosmetisk oppfriskning som maling og rydding seg ofte, mens tunge fagprosjekter sjelden gir full avkastning. Et totalrenovert bad (TG3) koster typisk 220 000–340 000 kr (Byggstart/Mittanbud), men løfter ofte budrunden med 160 000–240 000 kr. Kjøpere vil gjerne velge stil selv, og store prosjekter gir byggetid og risiko for uforutsette funn. Be en lokal eiendomsmegler om uforpliktende befaring og verdivurdering før du bestiller håndverkere — da får du konkrete råd om hvilke små grep som faktisk betaler seg i ditt nabolag.",
     guideHeadingEn: "When pre-sale renovations pay off — and when they lose money",
     guideBodyEn:
       "Light cosmetic refreshes like painting and decluttering frequently pay back because buyers reward move-in-ready presentation. Major contractor projects such as full wet-room rebuilds (TG3), new kitchens, or roofs typically cost more than the extra bidding lift because buyers prefer choosing their own finishes.",
@@ -504,6 +516,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "Can you still sell 'as-is' under Norway's Avhendingsloven?",
         aEn: "Blanket 'as-is' disclaimers no longer protect against undisclosed defects, but you can smoothly sell an older home without renovating as long as all issues are documented in an approved technical report (tilstandsrapport).",
       },
+      {
+        qNo: "Hvilke enkle tiltak gir best avkastning før visning uten dyr oppussing?",
+        aNo: "Grundig rydding, nedvask, enkel maling av slitte flater i lyse toner og utbedring av små TG2-avvik som løse lister eller dryppende kraner gir mest igjen per krone. En lokal megler på gratis befaring kan peke ut nøyaktig hva kjøperne i ditt område er villige til å betale ekstra for.",
+        qEn: "Which simple pre-sale steps give the highest return without major renovations?",
+        aEn: "Thorough decluttering, deep cleaning, fresh light paint on worn walls, and fixing minor TG2 items like loose trim or dripping taps deliver the strongest return per krone. A local broker on a free inspection can pinpoint exactly what buyers in your area pay extra for.",
+      },
     ],
     relatedSlugs: ["broker-fee", "energy-rating", "net-cash"],
   },
@@ -528,9 +546,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap property type, residency rule & adjust price sliders",
     sampleMetricNo: "0 kr skatt",
     sampleMetricEn: "0 kr tax",
-    seoTitleNo: "Gevinstskatt bolig kalkulator (2026) — Sjekk bo- og eiertid skattefritt salg | VurderBoligen",
+    seoTitleNo: "Gevinstskatt bolig kalkulator (2026) | VurderBoligen",
     seoDescNo:
-      "Gratis norsk kalkulator for gevinstskatt ved salg av bolig, sekundærbolig, hytte og tomt. Sjekk krav til bo- og eiertid (12 av 24 mnd / 5 av 8 år) og beregn 22 % skatt.",
+      "Beregn 22 % gevinstskatt eller sjekk om bolig, sekundærbolig, hytte eller tomt kan selges skattefritt i 2026. Test 12/24 mnd og 5/8 år regler.",
     seoKeywordsNo: [
       "skatt ved salg av bolig kalkulator",
       "bo- og eiertid kalkulator",
@@ -540,7 +558,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Reglene for skattefritt salg av bolig og hytte i Norge",
     guideBodyNo:
-      "For å selge en primærbolig helt skattefritt må du ha eid den i over 12 måneder OG brukt den som egen bolig i minst 12 av de siste 24 månedene før avtale om salg (aksept av bud). For hytte/fritidsbolig er kravet eie og bruk i minst 5 av de siste 8 årene. Sekundærbolig og ubebygd tomt beskattes med 22 % på netto gevinst etter fradrag for kjøpsomkostninger, salgsomkostninger og dokumenterte påkostninger.",
+      "I Norge i 2026 er salg av egen bolig 100 % skattefritt dersom du har eid den over 12 måneder og bodd der minst 12 av de siste 24 månedene før budaksept (Skatteloven § 9-3). For fritidsbolig er kravet 5 av de siste 8 årene. Uten oppfylt botid, eller ved sekundærbolig og tomt, betaler du 22 % skatt på netto gevinst. Husk at meglerhonorar, tilstandsrapport, tidligere dokumentavgift (2,5 %) og dokumenterte påkostninger reduserer skattegrunnlaget direkte. Innhent gjerne en uforpliktende lokal verdivurdering tidlig så du kjenner forventet salgspris og skatteregning før du velger salgstidspunkt.",
     guideHeadingEn: "Rules for tax-free home and cabin sales in Norway",
     guideBodyEn:
       "Primary residences sell 100% tax-free if you owned the home for >12 months AND lived in it for at least 12 of the last 24 months prior to accepting a bid. Cabins require ownership and personal use in 5 of the last 8 years. Secondary homes and plots incur 22% tax on net gain after purchase costs, sale fees, and documented upgrades (påkostninger).",
@@ -583,10 +601,10 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         aEn: "It is measured backward from the date the bid is accepted (realization), not the handover date. Be careful if you have rented out the home for nearly 12 months.",
       },
       {
-        qNo: "Får jeg skattefradrag dersom jeg selger med tap?",
-        aNo: "Ja. Dersom salget er skattepliktig (f.eks. sekundærbolig eller under 12 mnd. botid) og du selger med tap, gir tapet 22 % skattefradrag i alminnelig inntekt.",
-        qEn: "Can I deduct a capital loss if I sell below purchase price?",
-        aEn: "Yes. If the sale would have been taxable, a net loss gives a corresponding 22% tax deduction against ordinary income.",
+        qNo: "Får jeg skattefradrag ved tap — og hvorfor bør jeg sjekke verdien før jeg velger salgsdato?",
+        aNo: "Ja, ved skattepliktig salg (f.eks. sekundærbolig eller under 12 mnd. botid) gir et dokumentert nettotap 22 % skattefradrag i alminnelig inntekt (Skatteloven § 9-4). En gratis lokal verdivurdering viser raskt om du ligger an til gevinst eller tap, slik at du kan time salget optimalt opp mot botidsreglene.",
+        qEn: "Can I deduct a capital loss — and why check value before choosing a sale date?",
+        aEn: "Yes, on a taxable sale (such as a secondary home or under 12 months residency), a net loss gives a 22% tax deduction against ordinary income (Tax Act § 9-4). A free local valuation quickly shows whether you face a gain or loss so you can time the sale around residency rules.",
       },
     ],
     relatedSlugs: ["rent-or-sell", "net-cash", "cabin-cost"],
@@ -610,9 +628,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap ownership split & slide home value, loan, and equity",
     sampleMetricNo: "1 600 000 kr utkjøp",
     sampleMetricEn: "1 600 000 kr buyout",
-    seoTitleNo: "Kjøpe ut samboer kalkulator (2026) — Beregn utkjøpssum og boliglån | VurderBoligen",
+    seoTitleNo: "Kjøpe ut samboer kalkulator (2026) | VurderBoligen",
     seoDescNo:
-      "Skal du kjøpe ut samboer eller ektefelle fra felles bolig? Beregn riktig utkjøpssum, nytt lån, dokumentavgift og inntektskrav (5× inntekt) på sekunder.",
+      "Regn ut riktig utkjøpssum, nytt boliglån, 5× inntektskrav og fritak for 2,5 % dokumentavgift ved samlivsbrudd i 2026. Gratis norsk kalkulator.",
     seoKeywordsNo: [
       "kjøpe ut samboer kalkulator",
       "utkjøp bolig kalkulator",
@@ -622,7 +640,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Slik regner du ut rettferdig utkjøp av felles bolig",
     guideBodyNo:
-      "Ved samlivsbrudd starter alltid oppgjøret med en nøytral verdivurdering (E-takst) som begge parter er enige om. Nettomassen (markedsverdi minus felles gjeld og eventuell dokumentert særskilt egenkapital) deles etter eierbrøken. Merk at etter Dokumentavgiftsloven § 8 slipper ektefeller samt samboere med minst 2 års felles folkeregistrert adresse (eller felles barn) 2,5 % dokumentavgift ved overføring av felles bolig — ellers påløper 2,5 % kun på den overførte selveierandelen (borettslag er alltid 0 kr).",
+      "Ved utkjøp av samboer eller ektefelle i 2026 beregnes utkjøpssummen fra nøytral E-takst minus felles gjeld og dokumentert særskilt egenkapital, delt etter eierbrøk. Ektefeller og samboere med 2+ års felles adresse eller felles barn slipper 2,5 % dokumentavgift (§ 8), og borettslag har alltid 0 kr. Banken vurderer deretter nytt lånebehov mot Utlånsforskriftens grenser (maks 5× brutto inntekt og 10 % egenkapital). Start alltid oppgjøret med to uavhengige lokale verdivurderinger slik at begge parter stoler på tallgrunnlaget og banken kan behandle lånesøknaden raskt.",
     guideHeadingEn: "How to calculate a fair home buyout in Norway",
     guideBodyEn:
       "A fair separation buyout begins with a neutral E-takst market valuation agreed by both parties. Net equity (market value minus shared mortgage and documented separate down-payment) is divided by ownership share. Under Stamp Duty Act § 8, married spouses and cohabitants with 2+ years registered together or shared children are exempt from the 2.5% document fee on a shared home (borettslag is always 0 kr).",
@@ -666,15 +684,15 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       },
       {
         qNo: "Trekkes meglerkostnader fra ved utkjøp?",
-        aNo: "Det finnes ingen lovregel om dette for samboere, men mange velger å ikke trekke fiktive meglerkostnader fordi boligen ikke faktisk selges i markedet. Dere må bli enige skriftlig.",
+        aNo: "Det finnes ingen lovregel om dette for samboere, men mange velger å ikke trekke fiktive meglerkostnader fordi boligen ikke faktisk selges i markedet. Dere bør avtale dette skriftlig basert på en nøytral E-takst begge godkjenner.",
         qEn: "Are theoretical broker fees deducted in a buyout?",
-        aEn: "There is no automatic deduction in Norwegian law when no market sale occurs, though parties may negotiate mutually.",
+        aEn: "There is no automatic deduction in Norwegian law when no market sale occurs, so many couples exclude hypothetical broker fees. Put your agreement in writing based on a neutral E-takst both parties accept.",
       },
       {
         qNo: "Hva hvis ingen av oss har inntekt nok til å sitte alene med lånet?",
-        aNo: "Da er felles salg i det åpne markedet den ryddigste løsningen. Dere får begge frigjort full egenkapital til å kjøpe hvert deres nye hjem.",
+        aNo: "Da er felles salg i det åpne markedet den ryddigste løsningen, slik at begge får frigjort full egenkapital til hvert sitt nye hjem. En uforpliktende E-takst fra en lokal megler gir både banken og dere et nøytralt beslutningsgrunnlag.",
         qEn: "What if neither partner qualifies for the full loan alone?",
-        aEn: "Selling together on the open market releases full equity for both parties cleanly and fairly.",
+        aEn: "Selling together on the open market is the cleanest solution, releasing full equity for both parties. A non-binding E-takst from a local broker gives both you and the bank a neutral basis for the decision.",
       },
     ],
     relatedSlugs: ["net-cash", "inherited-property", "broker-fee"],
@@ -698,9 +716,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Pick property type, sale price, commission (0.8%–2.5%), marketing & optional insurance",
     sampleMetricNo: "111 800 kr totalt",
     sampleMetricEn: "111 800 kr total",
-    seoTitleNo: "Hva koster eiendomsmegler? Meglerprovisjon & selge selv kalkulator (2026) | VurderBoligen",
+    seoTitleNo: "Hva koster eiendomsmegler? Kalkulator 2026 | VurderBoligen",
     seoDescNo:
-      "Regn ut realistisk meglerkostnad, provisjon, valgfri boligselgerforsikring og tilstandsrapport i Norge. Sammenlign tydelig hva det koster å selge selv (Propr) vs. med megler.",
+      "Beregn total meglerkostnad, provisjon (1–3,6 %), tilstandsrapport og boligselgerforsikring i 2026. Sammenlign megler mot å selge bolig selv.",
     seoKeywordsNo: [
       "hva koster eiendomsmegler kalkulator",
       "meglerprovisjon kalkulator",
@@ -710,7 +728,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Hva inngår i meglerregningen — og hva varierer fra kontor til kontor?",
     guideBodyNo:
-      "Salgskostnader faller i tre tydelige deler: (1) Faste kostnader du normalt har uansett om du selger selv eller med megler (tilstandsrapport fra takstmann ca. 10 000–18 000 kr, kommunale opplysninger og oppgjør), (2) Meglerspesifikke kostnader — provisjon (typisk 1,0 %–2,25 % eller fastpris), tilrettelegging og markedspakke — som varierer betydelig fra meglerkontor til meglerkontor, og (3) Valgfri boligselgerforsikring, der prisen (oppgitt i promille med minste-/makspris) varierer både etter boligtype og hvilket forsikringsselskap megleren samarbeider med.",
+      "En eiendomsmegler i Norge koster typisk 85 000–145 000 kr totalt i 2026 på en vanlig bolig, avhengig av salgspris og provisjon (typisk 1,0–3,6 %, oftest 1,0–2,25 % eller fastpris med minsteprovisjon 40 000–55 000 kr). I tillegg kommer felles grunnkostnader som tilstandsrapport (10 000–18 000 kr), oppgjør og eventuell valgfri boligselgerforsikring. Sammenlignet med å selge selv koster megler ofte 50 000–70 000 kr mer i direkte honorar — som tilsvarer ca. 1,2 % i budrunden på en 5 mill. kr bolig. Be alltid 2–3 lokale meglere om gratis befaring, verdivurdering og skriftlig pristilbud for å presse provisjonen og sikre høyest mulig sluttpris.",
     guideHeadingEn: "What makes up a Norwegian broker invoice — and what varies by office?",
     guideBodyEn:
       "Selling costs fall into three clear buckets: (1) Shared baseline costs whether you sell DIY or with an agent (technical inspection report ~10,000–18,000 kr, municipal info, settlement), (2) Broker-specific fees — commission (typically 1.0%–2.25% or fixed fee), onboarding, and marketing package — which vary considerably from office to office, and (3) Optional seller liability insurance (boligselgerforsikring), whose promille rate and min/max cap vary by insurer and property type.",
@@ -753,10 +771,10 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     faqs: [
       {
-        qNo: "Hva er vanlig meglerprovisjon i Norge?",
-        aNo: "De fleste meglerkontorer ligger mellom 1,0 % og 2,25 % i provisjon (ofte med minsteprovisjon 40 000–55 000 kr) eller fastpris. Både provisjon og markedsføringspakke varierer fra kontor til kontor, så sammenlign alltid tilbud fra 2–3 lokale meglere.",
-        qEn: "What is typical real estate broker commission in Norway?",
-        aEn: "Most brokerage offices charge 1.0%–2.25% (often with a 40,000–55,000 kr minimum) or a fixed fee. Both commission and marketing rates vary from office to office, so always compare 2–3 local quotes.",
+        qNo: "Hva er vanlig meglerprovisjon i Norge i 2026?",
+        aNo: "Meglerprovisjon i Norge ligger vanligvis mellom 1,0 % og 3,6 % — der de fleste kontorer på ordinære boliger lander på 1,0–2,25 % (ofte med minsteprovisjon 40 000–55 000 kr) eller fastpris. Innhent alltid befaring, verdivurdering og skriftlige tilbud fra 2–3 lokale meglere for å forhandle best mulig vilkår.",
+        qEn: "What is typical real estate broker commission in Norway in 2026?",
+        aEn: "Broker commission in Norway typically ranges from 1.0% to 3.6%, with most agencies charging 1.0%–2.25% (often with a 40,000–55,000 kr minimum) or a fixed fee. Always request valuations and written quotes from 2–3 local brokers to negotiate better terms.",
       },
       {
         qNo: "Hva koster valgfri boligselgerforsikring?",
@@ -766,9 +784,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       },
       {
         qNo: "Lønner det seg å selge bolig selv eller bruke megler?",
-        aNo: "Selger du selv (f.eks. via Propr til ca. 25 000–36 000 kr + tilstandsrapport) sparer du typisk 50 000–70 000 kr i direkte honorar sammenlignet med megler på en 5 mill. kr bolig. Det tilsvarer ca. +1,2 % i salgspris: oppnår en lokal megler mer enn ca. 1,2 % høyere budrunde (over 60 000 kr), har megleren betalt seg selv.",
+        aNo: "Selger du selv (f.eks. via Propr til ca. 25 000–36 000 kr + tilstandsrapport) sparer du typisk 50 000–70 000 kr i direkte honorar sammenlignet med megler på en 5 mill. kr bolig. Det tilsvarer ca. +1,2 % i salgspris: oppnår en lokal megler mer enn 1,2 % høyere budrunde, har megleren betalt seg selv. En gratis verdivurdering lar deg vurdere meglerens lokalkunnskap helt uforpliktende før du velger.",
         qEn: "Is it better to sell DIY or hire a broker?",
-        aEn: "Selling DIY (e.g., via Propr at ~25,000–36,000 kr + inspection report) typically saves 50,000–70,000 kr in direct fees on a 5M kr home — roughly a +1.2% break-even. If a local broker achieves more than ~1.2% higher bidding, the agency pays for itself.",
+        aEn: "Selling DIY (e.g., via Propr at ~25,000–36,000 kr + inspection report) typically saves 50,000–70,000 kr in direct fees on a 5M kr home — roughly a +1.2% break-even. If a local broker achieves more than ~1.2% higher bidding, the agency pays for itself. A free valuation lets you evaluate a broker's local track record with zero obligation.",
       },
     ],
     relatedSlugs: ["net-cash", "sell-as-is", "price-per-m2"],
@@ -792,9 +810,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Adjust home value, remaining loan, rate, housing costs & overlap (1–6 mo)",
     sampleMetricNo: "28 369 kr / mnd totalt",
     sampleMetricEn: "28 369 kr / mo total",
-    seoTitleNo: "Mellomfinansiering kalkulator (2026) — Kjøpe eller selge først? | VurderBoligen",
+    seoTitleNo: "Mellomfinansiering kalkulator (2026) | VurderBoligen",
     seoDescNo:
-      "Regn ut hva mellomfinansiering koster per måned etter 22 % rentefradrag i Norge. Se bankens rentepåslag, sikkerhetsmargin og om du bør kjøpe eller selge først.",
+      "Beregn hva mellomfinansiering koster per måned etter 22 % rentefradrag i 2026. Sjekk bankens 10–15 % sikkerhetsmargin og om du bør selge først.",
     seoKeywordsNo: [
       "mellomfinansiering kalkulator",
       "hva koster mellomfinansiering",
@@ -803,7 +821,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Kjøpe først eller selge først — slik regner banken",
     guideBodyNo:
-      "Når du kjøper ny bolig før den gamle er solgt, gir banken mellomfinansiering på egenkapitalen som er bundet opp (normalt inntil 6 måneder, avdragsfritt med typisk 6,0–7,8 % rente mot ~5,3 % vanlig boliglånsrente i 2026). I tillegg løper rentene på ditt eksisterende boliglån samt doble bokostnader (felleskostnader, strøm, forsikring) i overlappperioden. Banken trekker vanligvis 10–15 % sikkerhetsmargin fra antatt salgspris, og du får 22 % skattefradrag på betalte gjeldsrenter.",
+      "Mellomfinansiering i Norge i 2026 gis normalt avdragsfritt i inntil 6 måneder med rente rundt 6,0–7,8 % (mot ca. 5,3 % på vanlig boliglån), og gir 22 % skattefradrag på betalte renter. Banken trekker vanligvis 10–15 % sikkerhetsmargin fra antatt salgspris på boligen du skal selge, samtidig som doble faste bokostnader løper i overlappperioden. For å innvilge finansieringsbevis krever banken nesten alltid en fersk E-takst fra lokal eiendomsmegler. Hent inn verdivurdering tidlig slik at du vet om økonomien tåler å kjøpe først eller om du bør selge før du legger inn bud.",
     guideHeadingEn: "Buy first vs. sell first — how Norwegian banks evaluate risk",
     guideBodyEn:
       "When buying before selling, banks grant an interest-only bridge loan (mellomfinansiering) for up to 6 months covering trapped equity (typically 6.0%–7.8% vs. ~5.3% regular mortgage in 2026), while your existing mortgage interest and extra housing costs also run during overlap. Banks stress-test your unsold home with a 10–15% haircut, and interest qualifies for 22% tax relief.",
@@ -851,6 +869,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "What extra costs occur during a 3-month overlap?",
         aEn: "Beyond bridge loan interest, factor in double HOA fees, utilities, insurance, and municipal fees until handover.",
       },
+      {
+        qNo: "Krever banken E-takst før de innvilger mellomfinansiering?",
+        aNo: "Ja, norske banker krever som regel en fersk E-takst fra en lokal eiendomsmegler for å fastsette forventet salgspris og beregne 10–15 % sikkerhetsmargin. Bestiller du en uforpliktende verdivurdering i god tid, får du raskere finansieringsbevis og unngår dyre overraskelser.",
+        qEn: "Does the bank require an E-takst before approving bridge financing?",
+        aEn: "Yes, Norwegian banks normally require a recent E-takst from a local broker to set expected resale value and apply their 10–15% buffer. Requesting a free valuation early speeds up mortgage pre-approval and prevents costly surprises.",
+      },
     ],
     relatedSlugs: ["document-fee", "net-cash", "price-per-m2"],
   },
@@ -873,9 +897,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Adjust value, monthly rent, mortgage & residency tax status",
     sampleMetricNo: "2,4 % netto yield",
     sampleMetricEn: "2.4% net yield",
-    seoTitleNo: "Leie ut eller selge bolig? Utleiekalkulator med skatt og botid (2026) | VurderBoligen",
+    seoTitleNo: "Leie ut eller selge bolig? Kalkulator 2026 | VurderBoligen",
     seoDescNo:
-      "Lønner det seg å leie ut boligen eller selge skattefritt nå? Beregn netto kontantstrøm, 22 % utleieskatt, formuesskatt på sekundærbolig og tapt botid.",
+      "Regn ut om utleie eller skattefritt salg lønner seg i 2026. Beregn netto kontantstrøm, 22 % utleieskatt, formuesskatt og 12-måneders botidsfelle.",
     seoKeywordsNo: [
       "leie ut eller selge bolig kalkulator",
       "utleiekalkulator bolig norge",
@@ -884,7 +908,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Botidsfellen mange norske boligeiere glemmer",
     guideBodyNo:
-      "Flytter du ut og leier ut en tidligere primærbolig i mer enn 12 måneder, mister du retten til skattefritt salg — og må betale 22 % skatt på hele den historiske gevinsten siden du opprinnelig kjøpte boligen! I tillegg øker formuesverdien fra 25 % (primærbolig) til 100 % (sekundærbolig, bunnfradrag 1,9 mill. kr for enslige i 2026). Regn alltid på begge alternativene før du bestemmer deg.",
+      "Leier du ut din tidligere primærbolig i mer enn 12 måneder i 2026, mister du skattefritaket (12 av 24 måneders botid) og må betale 22 % gevinstskatt på hele verdistigningen siden opprinnelig kjøp. Samtidig øker formuesverdien fra 25 % til 100 % som sekundærbolig (bunnfradrag 1,9 mill. kr for enslige), og netto leieoverskudd beskattes med 22 %. Med boliglånsrenter rundt 5,3 % ender mange utleiere med negativ kontantstrøm etter skatt og vedlikehold. Bestill en uforpliktende lokal verdivurdering før utleieperioden passerer 12 måneder, så du ser eksakt hvor mye skattefri egenkapital som står på spill.",
     guideHeadingEn: "The 12-month residency trap many Norwegian owners overlook",
     guideBodyEn:
       "If you move out and rent your former primary residence for more than 12 months, you lose Norway's tax-free sale exemption and owe 22% tax on the ENTIRE historical gain since original purchase — while wealth-tax valuation jumps from 25% to 100% (1.9M kr single threshold in 2026). Always compare both options first.",
@@ -938,6 +962,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "How is rental income taxed — and when is renting tax-free?",
         aEn: "When renting out the entire property without living there, net profit is taxed at 22%. However, if you live in at least 50% of the home measured by rental value (Tax Act § 7-2), long-term rental of the smaller part is tax-free, as is rental income up to 20,000 kr/year.",
       },
+      {
+        qNo: "Når bør jeg innhente verdivurdering hvis jeg vurderer å leie ut i stedet for å selge?",
+        aNo: "Helst før du flytter ut — eller senest 3–4 måneder før 12-månedersfristen for botid løper ut. En lokal E-takst viser nøyaktig hvor stor skattefri gevinst du risikerer å gjøre skattepliktig med 22 %, slik at du kan sammenligne trygt mot realistisk leieinntekt.",
+        qEn: "When should I get a valuation if I am considering renting instead of selling?",
+        aEn: "Ideally before moving out — or at least 3–4 months before your 12-month residency window expires. A local E-takst shows the exact tax-free gain you risk exposing to 22% tax so you can compare safely against realistic rental income.",
+      },
     ],
     relatedSlugs: ["capital-gains-tax", "net-cash", "property-tax"],
   },
@@ -962,9 +992,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Pick municipality, property type & slide market value",
     sampleMetricNo: "1 785 kr / år",
     sampleMetricEn: "1 785 kr / yr",
-    seoTitleNo: "Eiendomsskatt kalkulator (2026) — Beregn eiendomsskatt i Oslo, Bergen, Trondheim m.fl. | VurderBoligen",
+    seoTitleNo: "Eiendomsskatt kalkulator (2026) — 20 byer | VurderBoligen",
     seoDescNo:
-      "Gratis norsk eiendomsskatt-kalkulator oppdatert med 2026-satser for Oslo (1,7 ‰), Bergen, Trondheim, Stavanger, Tromsø m.fl. Se bunnfradrag og 30 % reduksjon.",
+      "Beregn 2026-eiendomsskatt i Oslo (1,7 ‰), Bergen, Trondheim, Stavanger m.fl. Sjekk 30 % reduksjonsfaktor, bunnfradrag og kommuner med 0 kr.",
     seoKeywordsNo: [
       "eiendomsskatt kalkulator",
       "eiendomsskatt oslo kalkulator",
@@ -974,7 +1004,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Slik beregnes eiendomsskatt i norske kommuner i 2026",
     guideBodyNo:
-      "Alle norske kommuner som krever inn eiendomsskatt på bolig og fritidsbolig må gi minst 30 % obligatorisk reduksjonsfaktor på markedsverdien/taksten (skattegrunnlaget blir maks 70 %). Deretter trekkes kommunens eventuelle bunnfradrag fra, før den kommunale promillesatsen (maks 4 promille for bolig og fritidsbolig) multipliseres på restbeløpet.",
+      "I 2026 må norske kommuner med eiendomsskatt på bolig gi minst 30 % lovbestemt reduksjonsfaktor (maks 70 % skattegrunnlag) og maks 4 promille etter Eigedomsskattelova. Deretter trekkes kommunalt bunnfradrag — for eksempel 4,9 mill. kr i Oslo (1,7 ‰), som fritar boliger under 7,0 mill. kr. Flere store kommuner som Bærum, Asker, Drammen og Sandnes krever 0 kr på bolig. Dersom skattegrunnlaget er satt for høyt, eller du vurderer å selge, gir en oppdatert E-takst fra lokal megler solid dokumentasjon både ved klage og prissetting.",
     guideHeadingEn: "How municipal property tax is calculated in Norway (2026)",
     guideBodyEn:
       "Norwegian municipalities levying residential property tax must apply at least a 30% statutory reduction (tax base max 70% of market value/assessment), deduct any local threshold (bunnfradrag), and multiply by the municipal promille rate (capped at 4‰ for homes and cabins).",
@@ -986,7 +1016,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     methodologyEn:
       "Annual property tax = max(0, market value × 0.70 − municipal threshold) × local promille rate / 1,000. Municipalities without residential property tax return 0 kr.",
     disclaimerNo:
-      "Veiledende beregning basert på kommunenes vedtatte 2026-satser. Noen kommuner benytter kommunal takst fremfor Skatteetatens beregnede boligverdi, og skatt under minstegrensen (typisk 300 kr) blir ikke utskrevet. Kontroller alltid egen eiendomsskatteseddel.",
+      "Veiledende beregning basert på kommunenes vedtatte 2026-satser. Noen kommuner benytter kommunal verdisetting fremfor Skatteetatens beregnede boligverdi, og skatt under minstegrensen (typisk 300 kr) blir ikke utskrevet. Kontroller alltid egen eiendomsskatteseddel.",
     disclaimerEn:
       "Indicative estimate based on official 2026 municipal rates. Some municipalities use local assessments rather than Skatteetaten values, and bills under the statutory minimum (typically 300 kr) are waived. Always check your municipal tax notice.",
     sources: [
@@ -1024,9 +1054,15 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       },
       {
         qNo: "Kan eiendomsskatt klages på hvis boligverdien er satt for høyt?",
-        aNo: "Ja. Hvis kommunens takst eller Skatteetatens boligverdi ligger høyere enn reell markedsverdi, kan du bruke en fersk verdivurdering fra eiendomsmegler som dokumentasjon ved klage.",
+        aNo: "Ja. Hvis kommunens verdigrunnlag eller Skatteetatens boligverdi ligger høyere enn reell markedsverdi, kan du bruke en fersk verdivurdering eller E-takst fra eiendomsmegler som dokumentasjon ved klage.",
         qEn: "Can I appeal if my property tax valuation is too high?",
         aEn: "Yes. If the assessed value exceeds real market value, you can submit an updated E-takst from a licensed broker to request a downward adjustment.",
+      },
+      {
+        qNo: "Hvordan påvirker eiendomsskatt boligverdien når jeg skal selge?",
+        aNo: "Eiendomsskatt inngår i kjøperens faste bokostnader på linje med kommunale avgifter, men beliggenhet, solforhold og standard betyr langt mer for salgsprisen. En uforpliktende verdivurdering fra lokal megler viser reell markedsverdi og hvordan boligen din står seg mot nylige salg i kommunen.",
+        qEn: "How does property tax affect resale value when I sell?",
+        aEn: "Property tax is part of a buyer's recurring housing costs alongside municipal fees, but location, sunlight, and condition matter far more for the final price. A free broker valuation shows real market value against recent sales in your municipality.",
       },
     ],
     relatedSlugs: ["price-per-m2", "cabin-cost", "rent-or-sell"],
@@ -1050,9 +1086,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap ownership type (freehold / co-op / new-build) & slide price",
     sampleMetricNo: "151 350 kr omk.",
     sampleMetricEn: "151 350 kr fees",
-    seoTitleNo: "Dokumentavgift kalkulator (2026) — Beregn 2,5 % avgift og 545 kr tinglysing | VurderBoligen",
+    seoTitleNo: "Dokumentavgift kalkulator (2026) — 2,5 % | VurderBoligen",
     seoDescNo:
-      "Regn ut eksakt dokumentavgift (2,5 %) og Kartverkets 2026-tinglysingsgebyrer (545 kr + 260 kr pantattest) ved kjøp av selveierbolig, nybygg eller tomt i Norge. Sammenlign mot borettslag (0 kr).",
+      "Beregn 2,5 % dokumentavgift og Kartverkets 2026-tinglysingsgebyr (545 kr + 260 kr pantattest) for selveier, nybygg og borettslag (0 kr).",
     seoKeywordsNo: [
       "dokumentavgift kalkulator",
       "omkostninger kjøp av bolig kalkulator",
@@ -1061,7 +1097,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Slik sparer du på dokumentavgift ved boligbytte",
     guideBodyNo:
-      "Ved kjøp av brukt selveierbolig betaler kjøper 2,5 % dokumentavgift til staten på hele kjøpesummen. Kjøper du derimot en borettslagsleilighet er dokumentavgiften 0 kr — og ved kjøp av helt ny bolig under oppføring beregnes 2,5 % kun på tomteverdien, ikke bygningsmassen. Tinglysingsgebyret hos Kartverket er 545 kr per dokument i 2026 (lik sats for elektronisk og papir, fast eiendom og borettslag), pluss 260 kr for pantattest.",
+      "Ved kjøp av brukt selveierbolig eller tomt i Norge i 2026 betaler kjøper 2,5 % dokumentavgift til staten på hele kjøpesummen, pluss Kartverkets tinglysingsgebyr på 545 kr per dokument og 260 kr for pantattest (1 350 kr med lån). Borettslag har 0 kr i dokumentavgift, og for nybygg beregnes 2,5 % kun på tomteverdien. Selger betaler aldri dokumentavgift, men må dekke eierskiftegebyr i borettslag etter burettslagslova § 4-6. Planlegger du boligbytte, bør du få en gratis lokal verdivurdering av nåværende bolig samtidig som du regner på kjøpsomkostningene på den nye.",
     guideHeadingEn: "How stamp duty differs across Norwegian property types",
     guideBodyEn:
       "Resale freehold homes carry a 2.5% state document fee on the full purchase price. Co-op homes (borettslag) carry 0 kr stamp duty, and newly constructed homes only charge 2.5% on the underlying land share. Kartverket's unified 2026 registration fee is 545 kr per document (electronic & paper, freehold & borettslag), plus 260 kr for the mortgage certificate (pantattest).",
@@ -1109,6 +1145,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "Is stamp duty charged on shared debt (fellesgjeld)?",
         aEn: "No. Co-ops have 0 kr stamp duty, and in freehold condominiums the 2.5% fee applies only to the purchase price, not shared debt.",
       },
+      {
+        qNo: "Hva bør boligbyttere sjekke før de regner på dokumentavgift ved nytt kjøp?",
+        aNo: "Dokumentavgiften på 2,5 % må dekkes kontant eller av egenkapitalen ved kjøp av ny selveierbolig — ofte 125 000–200 000 kr. Innhent derfor en gratis lokal verdivurdering på din nåværende bolig først, så du vet nøyaktig hvor mye netto egenkapital du har etter både salgskostnader og ny dokumentavgift.",
+        qEn: "What should home movers check before budgeting stamp duty on a new purchase?",
+        aEn: "The 2.5% stamp duty must be covered from equity when buying a freehold home — often 125,000–200,000 kr. Obtain a free local broker valuation on your current home first so you know your exact remaining equity after both selling costs and new stamp duty.",
+      },
     ],
     relatedSlugs: ["bridge-loan", "net-cash", "broker-fee"],
   },
@@ -1131,9 +1173,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Slide cabin value, tap nights used per year & 5/8-yr rule",
     sampleMetricNo: "4 126 kr / døgn",
     sampleMetricEn: "4 126 kr / night",
-    seoTitleNo: "Hyttekostnad kalkulator (2026) — Hva koster hytta per døgn og skatt ved salg? | VurderBoligen",
+    seoTitleNo: "Hyttekostnad kalkulator (2026) — Pris/døgn | VurderBoligen",
     seoDescNo:
-      "Regn ut hva det faktisk koster å eie hytte i Norge per år og per overnatting (strøm/Norgespris, rente, vedlikehold). Sjekk 5-av-8-års regelen for skattefritt salg.",
+      "Beregn hva hytta faktisk koster per år og per overnatting i 2026 (rente, Norgespris, feste, skatt). Sjekk 5-av-8-års regelen for skattefritt salg.",
     seoKeywordsNo: [
       "hyttekostnad kalkulator",
       "hva koster det å eie hytte",
@@ -1142,7 +1184,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Hva koster egentlig en norsk hytte per bruksdøgn?",
     guideBodyNo:
-      "Mange hytteeiere blir overrasket når rentekostnad (ca. 5,35 % snittrente i 2026 etter 22 % skattefradrag), strøm og nettleie (merk Norgespris for hytter: 50 øre/kWh inkl. mva opptil 1 000 kWh/mnd + nettleie), kommunale avgifter, brøyting, festeavgift, forsikring, eiendomsskatt og nøkternt vedlikehold (ca. 0,5 %/år) summeres og deles på 20–35 overnattinger i året. Har du eid og brukt hytta som egen fritidsbolig i minst 5 av de siste 8 årene (Skatteloven § 9-3 (4)), kan den selges 100 % skattefritt.",
+      "En gjennomsnittlig norsk hytte til 3–4 mill. kr koster ofte 90 000–160 000 kr i året — eller 3 000–5 000 kr per bruksdøgn — i 2026 når lånerente (ca. 5,35 % etter 22 % skattefradrag), strøm (Norgespris 50 øre/kWh opptil 1 000 kWh/mnd + nettleie), kommunale avgifter, brøyting, feste og 0,5 % vedlikehold regnes med. Etter Skatteloven § 9-3 (4) kan hytta selges 100 % skattefritt når du har eid og brukt den i minst 5 av de siste 8 årene. Brukes hytta under 25 døgn i året, kan en uforpliktende verdivurdering fra en lokal hyttemegler vise hvor mye kapital du kan frigjøre.",
     guideHeadingEn: "What does a Norwegian cabin really cost per night used?",
     guideBodyEn:
       "Dividing mortgage interest (~5.35% 2026 average after 22% tax relief), power & grid fees (including Norway's Norgespris cabin scheme at 50 øre/kWh incl. VAT up to 1,000 kWh/mo + grid fee), municipal charges, snow plowing, ground lease, insurance, and realistic upkeep (~0.5%/yr) by 20–35 nights reveals the true per-night cost. Under Tax Act § 9-3 (4), cabins owned and used 5 of the last 8 years sell 100% tax-free.",
@@ -1190,6 +1232,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "Does occasional short-term cabin rental ruin tax-free sale status?",
         aEn: "No. As long as you regularly use the cabin yourself throughout the year, moderate seasonal rentals do not disqualify the 5-of-8-year exemption.",
       },
+      {
+        qNo: "Hvorfor bør jeg få en lokal verdivurdering før jeg vurderer å selge hytta?",
+        aNo: "Hyttepriser varierer kraftig mellom ulike fjell- og kystområder, der solforhold, helårsvei, avstand til løyper eller sjø og festetomt gir store utslag. En gratis verdivurdering fra en lokal megler viser reell salgsverdi slik at du kan veie årlige eierkostnader mot frigjort kapital.",
+        qEn: "Why get a local valuation before deciding whether to sell a cabin?",
+        aEn: "Cabin values vary sharply across mountain and coastal regions depending on sunlight, year-round road access, trails or shoreline, and leasehold terms. A free valuation from a local broker shows real market value so you can weigh annual upkeep against unlocked equity.",
+      },
     ],
     relatedSlugs: ["capital-gains-tax", "ground-lease", "property-tax"],
   },
@@ -1212,9 +1260,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap build decade, heating system & insulation upgrades",
     sampleMetricNo: "Karakter C · 22 080 kWh",
     sampleMetricEn: "Grade C · 22 080 kWh",
-    seoTitleNo: "Energimerking kalkulator (A–G, 2026) — Sjekk energiattest og Enova-støtte | VurderBoligen",
+    seoTitleNo: "Energimerking kalkulator (A–G, 2026) | VurderBoligen",
     seoDescNo:
-      "Beregn estimert energikarakter (A–G etter ny 2026-ordning uten fargeskala) og strømkostnad i Norge. Se oppdaterte Enova-satser og krav til energiattest ved salg.",
+      "Estimer boligens nye samlede energikarakter (A–G etter 2026-regler) og strømforbruk. Sjekk oppdaterte Enova-satser og krav til energiattest.",
     seoKeywordsNo: [
       "energimerking kalkulator",
       "energiattest bolig salg",
@@ -1223,7 +1271,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Ny norsk energimerkeordning fra 1. januar 2026 — dette må du vite",
     guideBodyNo:
-      "Ved salg av bolig i Norge er det lovpålagt å fremlegge en gyldig energiattest (A–G). Fra 1. januar 2026 innførte Enova en ny beregningsmodell (NS 3031:2025) som fjernet den gamle rød–grønne oppvarmingskarakteren: nå får boligen én samlet bokstavkarakter A–G basert på vektet levert energi (strøm 1,0, fjernvarme/bio 0,45, eksportert solstrøm 0; der karakter B tilsvarer TEK17-nivå og A ligger 15 % under TEK17). Mange banker tilbyr lavere rente på grønt boliglån for karakter A og B.",
+      "Alle boliger som selges i Norge må ha gyldig energiattest, og fra 1. januar 2026 bruker Enova én samlet bokstavkarakter A–G (NS 3031:2025) uten den gamle fargeskalaen. Karakteren bygger på vektet levert energi (strøm 1,0, fjernvarme/bio 0,45, eksportert solstrøm 0), der karakter B tilsvarer TEK17-nivå og ofte gir kjøper lavere rente på grønt boliglån. Skal du søke Enova-støtte (inntil 25 % per tiltak og maks 100 000 kr totalt), må tilsagn være godkjent før arbeidet bestilles. Spør gjerne en lokal megler under en uforpliktende verdivurdering om energitiltak faktisk løfter salgsprisen i ditt område før du investerer.",
     guideHeadingEn: "Norway's updated 2026 energy labeling rules — what changed",
     guideBodyEn:
       "An official energy certificate (energiattest, A–G) is legally required when selling in Norway. From January 1, 2026, Enova replaced the legacy red–green heating color scale with one unified A–G grade under NS 3031:2025 based on weighted delivered energy (electricity 1.0, district heating/bio 0.45, exported solar 0; Grade B aligns with TEK17 and Grade A is 15% below TEK17). Grade A & B homes often unlock green mortgage discounts.",
@@ -1271,6 +1319,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "Which upgrades qualify for Enova grants in 2025/2026?",
         aEn: "You must apply and get approval BEFORE ordering/starting work (max 25% per measure, 100,000 kr cap). Air-to-air heat pumps get 0 kr, while grants cover geothermal (up to 40k kr), air-to-water (20k kr), solar (2,500 kr/kW, max 37.5k kr), plus windows (max 20k kr) and roof/wall insulation (max 22.5k/37.5k kr) for pre-1997 homes, and up to 5,000 kr for energy advisory.",
       },
+      {
+        qNo: "Lønner det seg å oppgradere energikarakteren før boligsalg?",
+        aNo: "Store tiltak som etterisolering, nye vinduer eller bergvarme tar ofte mange år å tjene inn og lønner seg sjelden rett før et salg. Riktig dokumentasjon av tidligere oppgraderinger kan derimot forbedre energikarakteren — ta en prat med en lokal megler på gratis verdivurdering før du bruker penger på tiltak.",
+        qEn: "Does it pay off to upgrade the energy grade right before selling?",
+        aEn: "Major projects like wall insulation, window replacements, or geothermal take years to pay back and rarely return full cost right before a sale. Proper documentation of past upgrades can still improve your label — ask a local broker during a free valuation before spending.",
+      },
     ],
     relatedSlugs: ["sell-as-is", "cabin-cost", "price-per-m2"],
   },
@@ -1293,9 +1347,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Slide annual ground rent, raw plot value & buyout rule",
     sampleMetricNo: "375 000 kr innløsning",
     sampleMetricEn: "375 000 kr buyout",
-    seoTitleNo: "Tomtefeste kalkulator (2026) — Beregn innløsning av festetomt og festeavgift | VurderBoligen",
+    seoTitleNo: "Tomtefeste & innløsning kalkulator 2026 | VurderBoligen",
     seoDescNo:
-      "Har du bolig eller hytte på festetomt? Regn ut innløsningssum (25× festeavgift eller 40 % av råtomtverdi), 2026-høyestebeløp (16 060 kr/dekar) og om du bør innløse før salg.",
+      "Beregn lovfestet innløsningssum for festetomt (25× festeavgift eller 40 % råtomt) og 2026-høyestebeløp (16 060 kr/daa). Sjekk om du bør innløse.",
     seoKeywordsNo: [
       "tomtefeste kalkulator",
       "innløsning av festetomt kalkulator",
@@ -1304,7 +1358,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Reglene for innløsning av festetomt før bolig- eller hyttesalg",
     guideBodyNo:
-      "Etter Tomtefesteloven § 32 kan fester av bolig- eller fritidstomt kreve innløsning når det har gått 30 år av festetiden — og deretter hvert 2. år for boligtomt og hvert 10. år for fritidstomt (skriftlig varsel minst 1 år i forkant etter § 36). Hovedregelen etter § 37 er 25× oppregulert årlig festeavgift (høyestebeløp ved engangsløft etter § 15 er ca. 16 060 kr per dekar i 2026, gjelder også tomter under 1 dekar). For tidsbegrensede avtaler kan bortfester i stedet velge 40 % av råtomtverdien, mens tidsubegrensede avtaler uten oppsigelsesrett alltid følger 25×-regelen.",
+      "Etter Tomtefesteloven §§ 32 og 37 kan du kreve innløsning av festetomt etter 30 år — deretter hvert 2. år for bolig og hvert 10. år for hytte — med 1 års skriftlig varsel (§ 36). Hovedregelen er 25× KPI-regulert festeavgift (maks 16 060 kr/daa i 2026) eller 40 % råtomtverdi på tidsbegrensede avtaler. I tillegg kommer 2,5 % dokumentavgift og 545 kr i tinglysingsgebyr per dokument. Siden eiertomt ofte utvider kjøpergruppen og reduserer prisavslag i budrunden, bør du be en lokal megler vurdere verdiøkningen av innløsning mot kostnaden før salg.",
     guideHeadingEn: "Statutory rules for buying out a Norwegian leased plot before selling",
     guideBodyEn:
       "Under Norway's Ground Lease Act § 32, lessees may demand buyout after 30 years — and subsequently every 2 years for homes or every 10 years for cabins (with 1-year written notice under § 36). The default formula (§ 37) is 25× regulated annual rent (subject to the § 15 engangsløft cap of ~16,060 kr/dekar in 2026, applying even under 1 dekar). Landlords on fixed-term leases may instead demand 40% of raw unimproved plot value, while indefinite non-terminable leases are strictly 25×.",
@@ -1352,6 +1406,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         qEn: "When can I buy out a leased plot, and what is the notice deadline?",
         aEn: "You can claim buyout after 30 years, then every 2 years for homes or every 10 years for cabins (§ 32). Written notice must generally be delivered at least 1 year before the milestone (§ 36).",
       },
+      {
+        qNo: "Lønner det seg å innløse festetomten før jeg selger boligen eller hytta?",
+        aNo: "Ofte ja, særlig når 25× festeavgift gir en lavere innløsningssum enn verdiøkningen en selveiertomt gir i budrunden. Husk 1 års varslingsfrist (§ 36), og be en lokal megler om en uforpliktende verdivurdering med og uten festetomt før du sender krav til bortfester.",
+        qEn: "Does it pay off to buy out a leased plot before selling a home or cabin?",
+        aEn: "Often yes, especially when 25× ground rent yields a buyout cost lower than the resale premium of a freehold plot. Remember the 1-year notice deadline (§ 36), and ask a local broker for a free valuation with and without the lease before filing.",
+      },
     ],
     relatedSlugs: ["land-buildability", "cabin-cost", "price-per-m2"],
   },
@@ -1374,9 +1434,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Pick city (or GPS/address), compass direction & horizon",
     sampleMetricNo: "9,0 t sommersol",
     sampleMetricEn: "9.0h summer sun",
-    seoTitleNo: "Solforhold kalkulator (2026) — Sjekk sol på terrasse og hage i Norge | VurderBoligen",
+    seoTitleNo: "Solforhold kalkulator terrasse & hage 2026 | VurderBoligen",
     seoDescNo:
-      "Beregn astronomiske soltimer og solnedgang på balkong, terrasse og hage for vår, sommer, høst og vinter i hele Norge. Med gratis adresseoppslag fra Kartverket.",
+      "Beregn soltimer og solnedgang på balkong, terrasse og hage i hele Norge (2026) med gratis adresseoppslag. Se hvordan kveldssol påvirker boligverdi.",
     seoKeywordsNo: [
       "solforhold kalkulator",
       "når går solen ned på terrassen",
@@ -1386,7 +1446,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Hvor mye betyr ettermiddags- og kveldssol ved boligsalg?",
     guideBodyNo:
-      "I Norge er gode solforhold blant de viktigste egenskapene boligkjøpere ser etter på visning. Terrasser og hager vendt mot sørvest eller vest får ettertraktet ettermiddags- og kveldssol etter arbeidstid. Som et veiledende markedsintervall gir gode kveldssolforhold ofte 5–10 % høyere betalingsvilje sammenlignet med tilsvarende nordvendte enheter (og ca. 5 % i sammenlignbare mangelssaker hos Finansklagenemnda), men utslaget er aldri en garanti og varierer kraftig med boligtype og nabolag.",
+      "Gode solforhold er blant de viktigste verdidriverne i det norske boligmarkedet i 2026, der sørvest- og vestvendte uteplasser gir flest ettermiddags- og kveldssoltimer fra april til september. Som et veiledende markedsintervall gir dokumentert kveldssol ofte 5–10 % høyere betalingsvilje enn tilsvarende nordvendte boliger (rundt 5 % i praksis fra Finansklagenemnda), avhengig av boligtype og beliggenhet. Skal du selge, bør visning og boligfoto planlegges når solen står best på terrassen eller i hagen. En lokal eiendomsmegler på uforpliktende befaring kan vurdere nøyaktig hvor mye solforholdene løfter prisen i din gate.",
     guideHeadingEn: "How much does afternoon and evening sun affect home demand?",
     guideBodyEn:
       "In Norway, sun exposure ranks among buyers' top priorities at viewings. Southwest- and west-facing terraces capture prized after-work sun. As an indicative market range, strong evening sun often supports 5–10% higher buyer willingness compared to north-facing equivalents (~5% in comparable Finansklagenemnda defect cases), though actual price impact is never guaranteed and varies by building and district.",
@@ -1433,6 +1493,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         aNo: "Nei. Et indikativt intervall på 5–10 % (ca. 5 % i praksis fra Finansklagenemnda) beskriver typiske forskjeller i kjøpernes betalingsvilje mellom ellers like boliger, men beliggenhet, planløsning og lokal etterspørsel veier alltid tyngst.",
         qEn: "Is the evening-sun price uplift guaranteed?",
         aEn: "No. An indicative 5–10% range (~5% in Finansklagenemnda cases) reflects typical buyer preference between otherwise identical homes, but micro-location, floor plan, and local demand always dominate.",
+      },
+      {
+        qNo: "Hvordan bruker jeg gode solforhold til å oppnå høyere salgspris?",
+        aNo: "Planlegg boligfotograferingen og visningen når solen treffer uteplassen best, og dokumenter konkrete soltimer i salgsoppgaven. En lokal megler kan gi deg en uforpliktende verdivurdering og anslå hvor mye kveldssolen betyr for kjøperne i ditt nabolag.",
+        qEn: "How can I leverage strong sun conditions to achieve a higher sale price?",
+        aEn: "Schedule photography and viewings when direct sun hits the terrace or garden, and highlight concrete sun hours in the sales brochure. A local broker can provide a free valuation and estimate what evening sun is worth to buyers in your neighborhood.",
       },
     ],
     relatedSlugs: ["price-per-m2", "broker-fee", "energy-rating"],
@@ -1535,7 +1601,7 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     bunnfradragHome: 700_000,
     bunnfradragCabin: 0,
     reductionFactor: 0.3,
-    noteNo: "2026-sats: 2,65 promille, 30 % reduksjon (kommunal takst) og 700 000 kr bunnfradrag per selvstendig boenhet.",
+    noteNo: "2026-sats: 2,65 promille, 30 % reduksjon (kommunal verdisetting) og 700 000 kr bunnfradrag per selvstendig boenhet.",
     noteEn: "2026 rate: 2.65‰, 30% reduction (municipal assessment), and 700,000 kr home threshold.",
   },
   {
@@ -1595,7 +1661,7 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     bunnfradragHome: 0,
     bunnfradragCabin: 0,
     reductionFactor: 0.3,
-    noteNo: "2026-sats: 4,0 promille på bolig og fritidsbolig etter 30 % reduksjon (kommunal takst, 0 kr bunnfradrag).",
+    noteNo: "2026-sats: 4,0 promille på bolig og fritidsbolig etter 30 % reduksjon (kommunal verdisetting, 0 kr bunnfradrag).",
     noteEn: "2026 rate: 4.0‰ on homes and cabins after 30% reduction (municipal assessment, no threshold).",
   },
   {

@@ -65,6 +65,14 @@ export function ModernFooter() {
               </li>
               <li>
                 <Link
+                  href="/guider"
+                  className="inline-flex items-center min-h-[40px] text-[#495647] hover:text-[#1D281C] transition-colors"
+                >
+                  {lang === "no" ? "Guider" : "Guides"}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/koble-til-megler?source=nav"
                   onClick={() => trackClick("nav")}
                   className="inline-flex items-center min-h-[40px] text-[#495647] hover:text-[#1D281C] transition-colors"
@@ -183,6 +191,12 @@ export function ModernFooter() {
             >
               {lang === "no" ? "Cookie-innstillinger" : "Cookie Settings"}
             </button>
+            <Link
+              href="/kontakt"
+              className="text-[12px] sm:text-[13px] text-[#6B7869] hover:text-[#1D281C] underline underline-offset-4 transition-colors"
+            >
+              {lang === "no" ? "Kontakt" : "Contact"}
+            </Link>
             <Link
               href="/koble-til-megler?source=nav"
               onClick={() => trackClick("nav")}

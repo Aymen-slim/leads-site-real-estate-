@@ -17,6 +17,7 @@ export function Navbar() {
 
   const isHome = pathname === "/";
   const isTools = pathname.startsWith("/verktoy") || pathname.startsWith("/tools") || pathname.startsWith("/boligpris");
+  const isGuides = pathname.startsWith("/guider");
   const isAgency = pathname === "/koble-til-megler" || pathname === "/selg" || pathname === "/connect-agency" || pathname === "/sell";
 
   return (
@@ -64,6 +65,16 @@ export function Navbar() {
               </Link>
 
               <Link
+                href="/guider"
+                className={`min-h-[48px] px-4 py-2.5 rounded-none text-[16px] sm:text-[17px] font-medium flex items-center justify-center transition-colors active:scale-[0.985] ${isGuides
+                  ? "bg-[#FFFFFF] text-[#000000] border border-[#5D726A]"
+                  : "bg-[#FFFFFF]/60 sm:bg-transparent text-[#292823] hover:bg-[#DCE2CF]"
+                  }`}
+              >
+                {lang === "no" ? "Guider" : "Guides"}
+              </Link>
+
+              <Link
                 href="/koble-til-megler?source=nav"
                 onClick={() => trackClick("nav")}
                 className={`col-span-2 sm:col-span-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-none text-[16px] sm:text-[17px] font-medium transition-colors active:scale-[0.985] ${isAgency
@@ -73,8 +84,8 @@ export function Navbar() {
               >
                 <span>
                   {lang === "no"
-                    ? "Få gratis verdivurdering og e-takst"
-                    : "Get free valuation and e-appraisal"}
+                    ? "Få gratis verdivurdering"
+                    : "Get free valuation"}
                 </span>
                 <ArrowRightIcon className="w-4 h-4 shrink-0" />
               </Link>

@@ -263,3 +263,17 @@ export async function sbUpdate(
     retries: opts.retries,
   });
 }
+
+/** DELETE rows matching `filter`, e.g. `id=eq.123`. */
+export async function sbDelete(
+  table: string,
+  filter: string,
+  opts: RequestOptions = {}
+): Promise<void> {
+  await request(`${table}?${filter}`, {
+    method: "DELETE",
+    prefer: "return=minimal",
+    timeoutMs: opts.timeoutMs,
+    retries: opts.retries,
+  });
+}

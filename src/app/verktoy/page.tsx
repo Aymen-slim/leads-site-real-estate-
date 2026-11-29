@@ -1,26 +1,42 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  DEFAULT_OG_IMAGES,
+  OG_IMAGE_URL,
+  SITE_URL,
+} from "@/lib/seo";
 import { TOOL_CATALOG } from "@/data/norwayToolsData";
 import { ToolsHubClient } from "@/components/tools/ToolsHubClient";
 
 export const metadata: Metadata = {
-  title:
-    "16 Gratis boligkalkulatorer for selgere i Norge (2026) | VurderBoligen",
+  title: "16 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
   description:
-    "Alle gratis norske kalkulatorer for bolig: Pris per m², netto utbetalt, meglerkostnad, gevinstskatt, utkjøp av samboer, mellomfinansiering, leie ut vs selge, eiendomsskatt, dokumentavgift, hyttekostnad, energimerking, tomtefeste og solforhold.",
+    "Gratis norske boligkalkulatorer: pris per m², netto utbetalt, meglerkostnad, gevinstskatt, utkjøp av samboer, eiendomsskatt, hytte og solforhold.",
   alternates: { canonical: `${SITE_URL}/verktoy` },
   openGraph: {
-    title: "16 Gratis boligkalkulatorer for selgere i Norge | VurderBoligen",
+    title: "16 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
     description:
       "Beregn boligverdi, skatt, meglerkostnader, eiendomsskatt, utkjøp av samboer og solforhold gratis på sekunder.",
     url: `${SITE_URL}/verktoy`,
     siteName: "VurderBoligen",
     locale: "nb_NO",
     type: "website",
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "16 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
+    description:
+      "Beregn boligverdi, skatt, meglerkostnader og eiendomsskatt gratis på sekunder.",
+    images: [OG_IMAGE_URL],
   },
 };
 
 export default function FreeToolsHubPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Forside", url: `${SITE_URL}/` },
+    { name: "Verktøy", url: `${SITE_URL}/verktoy` },
+  ]);
   const itemListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -38,7 +54,9 @@ export default function FreeToolsHubPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([breadcrumb, itemListJsonLd]),
+        }}
       />
       <ToolsHubClient />
     </>

@@ -6,7 +6,14 @@ import {
   buildLeadPostgrestFilter,
   parseLeadFilters,
 } from "@/lib/leadsQuery";
-import { sbRpc, sbSelect, sbUpdate, supabaseConfigured, supabaseErrorResponse } from "@/lib/supabase";
+import {
+  sbDelete,
+  sbRpc,
+  sbSelect,
+  sbUpdate,
+  supabaseConfigured,
+  supabaseErrorResponse,
+} from "@/lib/supabase";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const VALID_STATUSES = new Set<LeadStatus>(["new", "contacted", "won", "lost"]);
@@ -103,6 +110,36 @@ export async function PATCH(req: NextRequest) {
   } catch (err) {
     console.error("[api/admin/leads] PATCH failed:", err);
     const { status, error } = supabaseErrorResponse(err, "Failed to update lead");
+    return NextResponse.json({ error }, { status });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  if (!isSameOrigin(req)) return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
+  if (!supabaseConfigured()) {
+    return NextResponse.json({ error: "Supabase not configured" }, { status: 503 });
+  }
+
+  let id: unknown = req.nextUrl.searchParams.get("id");
+  if (!id) {
+    try {
+      const body = (await req.json()) as { id?: unknown };
+      id = body.id;
+    } catch {
+      return NextResponse.json({ error: "Missing lead id" }, { status: 400 });
+    }
+  }
+
+  if (typeof id !== "string" || !UUID_RE.test(id)) {
+    return NextResponse.json({ error: "Invalid lead id" }, { status: 400 });
+  }
+
+  try {
+    await sbDelete("leads", `id=eq.${id}`);
+    return NextResponse.json({ ok: true, id });
+  } catch (err) {
+    console.error("[api/admin/leads] DELETE failed:", err);
+    const { status, error } = supabaseErrorResponse(err, "Failed to delete lead");
     return NextResponse.json({ error }, { status });
   }
 }

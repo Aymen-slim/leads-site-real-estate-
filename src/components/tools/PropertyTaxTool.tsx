@@ -174,7 +174,7 @@ export function PropertyTaxTool({
               }`}
             >
               {lang === "no"
-                ? "3. Boligverdi (Skatteetaten) eller kommunal takst"
+                ? "3. Boligverdi (Skatteetaten) eller kommunal verdisetting"
                 : "3. Assessed Market Value (Skatteetaten / Municipal Valuation)"}
             </label>
             <output
@@ -418,7 +418,7 @@ export function PropertyTaxTool({
           </li>
           <li>
             {lang === "no"
-              ? "Skattegrunnlag: Kommuner som bruker Skatteetatens boligverdi (f.eks. Oslo, Bergen, Lillestrøm) benytter beregnet markedsverdi fra to år tilbake (2024-grunnlaget for skatteåret 2026). Fritidsboliger og kommuner med egen taksering (f.eks. Trondheim, Stavanger, Fredrikstad) bruker kommunal skattetakst som kan avvike fra dagens salgsverdi."
+              ? "Skattegrunnlag: Kommuner som bruker Skatteetatens boligverdi (f.eks. Oslo, Bergen, Lillestrøm) benytter beregnet markedsverdi fra to år tilbake (2024-grunnlaget for skatteåret 2026). Fritidsboliger og kommuner med egen taksering (f.eks. Trondheim, Stavanger, Fredrikstad) bruker kommunal verdisetting som kan avvike fra dagens salgsverdi."
               : "Tax base: Municipalities using Skatteetaten's residential value (e.g., Oslo, Bergen, Lillestrøm) apply the assessed value from two years prior (2024 basis for 2026 tax). Cabins and locally assessed municipalities (e.g., Trondheim, Stavanger, Fredrikstad) use municipal valuations that may differ from current market price."}
           </li>
           <li>

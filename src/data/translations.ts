@@ -108,7 +108,7 @@ export const TRANSLATIONS = {
         heirsHeading: "2. Trykk på antall arvinger / søsken som deler salget",
         heirsUnit: "arvinger",
         grossEstateLabel: "Brutto markedsverdi for eiendommen",
-        legalSettlementLabel: "Estimert megler-, oppgjørs- og takstkostnad (0 kr arveavgift)",
+        legalSettlementLabel: "Estimert kostnad til megler, oppgjør og tilstandsrapport (0 kr arveavgift)",
         netEstateLabel: "Netto beløp til fordeling i familien",
         perHeirTitle: "Estimert utbetaling per arving",
         ctaButton:
@@ -173,7 +173,7 @@ export const TRANSLATIONS = {
       phoneLabel: "Mobilnummer (kun siffer — stort talltastatur åpnes)",
       phonePlaceholder: "900 00 000",
       phoneError: "Vennligst skriv inn et gyldig norsk telefonnummer (minst 8 siffer).",
-      submitBtn: "Få gratis verdivurdering og e-takst",
+      submitBtn: "Få gratis verdivurdering",
       successTitle: "Takk! Din forespørsel er registrert.",
       successSub:
         "En erfaren lokal eiendomsrådgiver gjennomgår tallene for ditt område og ringer deg innen kort tid.",
@@ -285,7 +285,7 @@ export const TRANSLATIONS = {
         heirsHeading: "2. Tap the Number of Heirs / Siblings Sharing the Sale",
         heirsUnit: "heirs",
         grossEstateLabel: "Estimated Gross Property Value",
-        legalSettlementLabel: "Estimated brokerage, settlement & appraisal costs (0% inheritance tax)",
+        legalSettlementLabel: "Estimated brokerage, settlement & inspection report costs (0% inheritance tax)",
         netEstateLabel: "Net Distributable Family Estate",
         perHeirTitle: "Estimated payout per heir",
         ctaButton:
@@ -350,7 +350,7 @@ export const TRANSLATIONS = {
       phoneLabel: "Phone Number (0–9 numeric keypad only)",
       phonePlaceholder: "900 00 000",
       phoneError: "Please enter a valid Norwegian phone number (at least 8 digits).",
-      submitBtn: "Get free valuation and e-appraisal",
+      submitBtn: "Get free valuation",
       successTitle: "Thank you! Your valuation request is confirmed.",
       successSub:
         "A senior local property specialist is reviewing your neighborhood comparables and will call you shortly.",

@@ -18,6 +18,8 @@ function cleanStr(v: unknown, max = 200): string | null {
   return s ? s.slice(0, max) : null;
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
   try {
@@ -26,10 +28,43 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
+  // Silent honeypot trap for spam bots
+  if (typeof body.website === "string" && body.website.trim().length > 0) {
+    return NextResponse.json({ ok: true }, { status: 201 });
+  }
+
+  const rawSource = normalizeSource(typeof body.source === "string" ? body.source : null);
+  const isContactForm = rawSource === "contact";
+
   const name = cleanStr(body.name, 160);
   const phone = cleanStr(body.phone, 40);
   const digits = phone ? phone.replace(/\D/g, "") : "";
-  if (!name || digits.length < 8) {
+  const email = cleanStr(body.email, 160);
+  const subject = cleanStr(body.subject, 120);
+  const message = cleanStr(body.message, 2500);
+
+  if (isContactForm) {
+    const hasValidEmail = Boolean(email && EMAIL_RE.test(email));
+    const hasValidPhone = digits.length >= 8;
+    if (!name) {
+      return NextResponse.json({ error: "Name is required." }, { status: 400 });
+    }
+    if (!hasValidEmail) {
+      return NextResponse.json({ error: "A valid email address is required." }, { status: 400 });
+    }
+    if (phone && !hasValidPhone) {
+      return NextResponse.json(
+        { error: "Phone number must contain at least 8 digits if provided." },
+        { status: 400 }
+      );
+    }
+    if (!message || message.length < 5) {
+      return NextResponse.json(
+        { error: "Please write a short message (at least 5 characters)." },
+        { status: 400 }
+      );
+    }
+  } else if (!name || digits.length < 8) {
     return NextResponse.json(
       { error: "Name and a valid phone number (at least 8 digits) are required." },
       { status: 400 }
@@ -62,28 +97,44 @@ export async function POST(req: NextRequest) {
   );
 
   // Respect UI-rendered variant if cookie was blocked, otherwise use authoritative server decision.
-  const formVariant: FunnelVariant = isFunnelVariant(body.formVariant)
+  const formVariant: string = isContactForm
+    ? "contact"
+    : isFunnelVariant(body.formVariant)
     ? body.formVariant
     : resolved.variant;
-  const routed = typeof body.routed === "boolean" ? body.routed : resolved.routed;
-  const source = normalizeSource(typeof body.source === "string" ? body.source : null) ?? NAV_SOURCE;
+  // Mark general contact inquiries as routed so they do not skew Seller Funnel A/B conversion rates.
+  const routed = isContactForm
+    ? true
+    : typeof body.routed === "boolean"
+    ? body.routed
+    : resolved.routed;
+  const source = rawSource ?? NAV_SOURCE;
   const consent = req.cookies.get("kr_consent")?.value === "all";
 
-  const detailsObj =
+  const baseDetails =
     body.details && typeof body.details === "object" && !Array.isArray(body.details)
-      ? body.details
+      ? (body.details as Record<string, unknown>)
       : {};
+  const detailsObj: Record<string, unknown> = isContactForm
+    ? {
+        ...baseDetails,
+        contactForm: true,
+        ...(email ? { email } : {}),
+        ...(subject ? { subject } : {}),
+        ...(message ? { message } : {}),
+      }
+    : baseDetails;
 
   const row = {
     name,
-    phone,
+    phone: phone ?? "",
     property_type: cleanStr(body.propertyType, 40),
     size: cleanStr(body.size, 60),
     city: cleanStr(body.city, 80),
     area: cleanStr(body.area, 120),
     timeline: cleanStr(body.timeline, 80),
-    property_text: cleanStr(body.propertyText, 240),
-    location_text: cleanStr(body.locationText, 240),
+    property_text: isContactForm ? subject : cleanStr(body.propertyText, 240),
+    location_text: isContactForm ? email : cleanStr(body.locationText, 240),
     source,
     landing_page: cleanStr(body.landingPage, 160),
     landing_variant: landingVariant,
@@ -102,7 +153,7 @@ export async function POST(req: NextRequest) {
 
   try {
     await sbInsert("leads", row);
-    if (source !== NAV_SOURCE) {
+    if (source !== NAV_SOURCE && !isContactForm) {
       await sbInsert(
         "route_rules",
         { source, destination: "split" },

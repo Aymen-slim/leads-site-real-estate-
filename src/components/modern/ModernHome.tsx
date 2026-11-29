@@ -116,6 +116,7 @@ export function ModernHome() {
             }
             fill
             priority
+            fetchPriority="high"
             sizes="65vw"
             className="object-cover object-center"
           />
@@ -185,6 +186,7 @@ export function ModernHome() {
                 }
                 fill
                 priority
+                fetchPriority="high"
                 sizes="100vw"
                 className="object-cover"
               />

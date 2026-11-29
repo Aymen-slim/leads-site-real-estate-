@@ -277,9 +277,32 @@ a {
   outline-offset: 3px;
 }
 
-input:not([type="range"]):user-invalid {
+:is(input:not([type="range"]):not([type="radio"]):not([type="checkbox"]), textarea, select):is(:user-invalid, .user-invalid-fallback) {
   border-color: var(--kr-terracotta);
   background-color: var(--kr-terracotta-bg);
+}
+
+/* Native modal dialog scroll containment (prevents page scroll chaining) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Canonical visually-hidden utility (keeps content in accessibility tree) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 /* Native accessible range slider themed with Krogsveen.no sage & deep pine */

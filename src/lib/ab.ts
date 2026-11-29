@@ -84,6 +84,7 @@ export const VARIANT_META: Record<
 export const KNOWN_SOURCES: { source: string; group: string; label: string }[] = [
   { source: "*", group: "System", label: "Fallback (unknown / no source)" },
   { source: "nav", group: "Navigation", label: "Menu / navigation links" },
+  { source: "contact", group: "Contact", label: "Contact Us page (normal form)" },
   { source: "hero-a", group: "Home", label: "Home A / Modern — hero button" },
   { source: "landing-b", group: "Home", label: "Home B — hero button" },
   { source: "growth-calc", group: "Home", label: "Home — price growth calculator" },
@@ -135,6 +136,7 @@ export const KNOWN_PAGES: { path: string; title: string }[] = [
   { path: "/verktoy/solforhold", title: "Tool 16: Sun Conditions (Solforhold)" },
   { path: "/koble-til-megler", title: "Connect Agency (Seller Funnel)" },
   { path: "/selg", title: "Sell (Seller Funnel Alias)" },
+  { path: "/kontakt", title: "Contact Us (Normal Form)" },
   { path: "/personvern", title: "Privacy Policy" },
 ];
 
