@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   buildLocalPriceJsonLd,
   buildLocalPriceMetadata,
+  decodeRouteSlug,
   findAreaBySlug,
   findCityBySlug,
 } from "@/lib/seo";
@@ -26,6 +27,14 @@ export default async function LocalAreaPricePage({ params }: PageProps) {
   const city = findCityBySlug(citySlug);
   const area = city ? findAreaBySlug(city, areaSlug) : undefined;
   if (!city || !area) notFound();
+  if (
+    decodeRouteSlug(citySlug) !== city.id.toLowerCase() ||
+    decodeRouteSlug(areaSlug) !== area.id.toLowerCase()
+  ) {
+    permanentRedirect(
+      `/boligpris/${encodeURIComponent(city.id)}/${encodeURIComponent(area.id)}`
+    );
+  }
 
   const jsonLd = buildLocalPriceJsonLd(city, area);
 

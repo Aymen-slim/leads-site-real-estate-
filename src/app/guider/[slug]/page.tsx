@@ -65,7 +65,7 @@ export async function generateMetadata({
     return {
       title: "Guide ikke funnet | VurderBoligen",
       description:
-        "Les oppdaterte norske guider for boligselgere om verdivurdering, meglerkostnader, skatt, arv og tomtedeling.",
+        "Les oppdaterte norske guider for boligselgere om verdivurdering, meglerkostnader, skatt, arv og hyttesalg.",
       openGraph: { images: DEFAULT_OG_IMAGES },
       twitter: { card: "summary_large_image", images: [OG_IMAGE_URL] },
     };
@@ -401,6 +401,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href={ctaHref}
+                rel="nofollow"
                 className="min-h-[52px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#B8C49E] hover:bg-[#C5D0AF] text-[#000000] text-[17px] font-medium transition-colors"
               >
                 <span>{guide.ctaButtonNo}</span>
@@ -426,14 +427,14 @@ export default async function GuideDetailPage({ params }: PageProps) {
                   </h2>
                   <p className="text-[15px] text-[#292823]">
                     Bruk disse norske kalkulatorene for å teste tallene direkte
-                    på din bolig eller tomt.
+                    på din bolig eller hytte.
                   </p>
                 </div>
                 <Link
                   href="/verktoy"
                   className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#000000] underline decoration-[#5D726A] underline-offset-4"
                 >
-                  <span>Se alle 16 kalkulatorer</span>
+                  <span>Se alle 14 kalkulatorer</span>
                   <ArrowRightIcon className="w-4 h-4" />
                 </Link>
               </div>

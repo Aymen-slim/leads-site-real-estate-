@@ -53,7 +53,7 @@ export function MobileBottomNav() {
         </Link>
 
         <Link
-          href="/koble-til-megler?source=nav"
+          href="/koble-til-megler"
           onClick={() => trackClick("nav")}
           className={`min-h-[52px] px-2.5 py-1.5 rounded-none flex flex-col items-center justify-center gap-0.5 text-[12px] font-medium transition-colors active:scale-[0.97] ${
             isAgency

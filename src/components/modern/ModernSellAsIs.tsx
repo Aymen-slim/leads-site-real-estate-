@@ -605,6 +605,7 @@ export function ModernSellAsIs() {
           href={`/koble-til-megler?source=as-is&type=house&repairs=${selectedRepairs.join(
             ","
           )}&price=${baseHouseValue}`}
+          rel="nofollow"
           onClick={() => trackClick("as-is")}
           className="nm-btn-primary w-full min-h-[72px] sm:min-h-[82px] px-5 sm:px-7 py-4 sm:py-5 text-[18px] sm:text-2xl justify-between text-left"
         >

@@ -17,6 +17,7 @@ import {
   GOOGLE_ADS_GTM_ID,
   GOOGLE_ADS_ID,
   GTM_TAG_ID,
+  getGoogleTagScriptSrc,
 } from "@/lib/ga";
 
 const albertSans = localFont({
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "16 gratis norske boligkalkulatorer: pris per m², netto utbetalt, gevinstskatt, meglerkostnad og eiendomsskatt. Få gratis lokal verdivurdering.",
+    "14 gratis norske boligkalkulatorer: pris per m², netto utbetalt, gevinstskatt, meglerkostnad og eiendomsskatt. Få gratis lokal verdivurdering.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -92,7 +93,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "VurderBoligen — Boligkalkulatorer og verdivurdering",
     description:
-      "16 gratis norske boligkalkulatorer og gratis lokal verdivurdering i Norge.",
+      "14 gratis norske boligkalkulatorer og gratis lokal verdivurdering i Norge.",
     images: [OG_IMAGE_URL],
   },
 };
@@ -123,6 +124,12 @@ export default async function RootLayout({
   const isConversionPage = currentPath === "/takk";
   const hasAnalyticsConsent = !isPreview && cks.get("kr_consent")?.value === "all";
   const googleAdsTagScriptId = GOOGLE_ADS_GTM_ID || GOOGLE_ADS_ID;
+  const googleAdsTagScriptSrc = googleAdsTagScriptId
+    ? getGoogleTagScriptSrc(googleAdsTagScriptId)
+    : "";
+  const googleAdsConfigId =
+    GOOGLE_ADS_ID ||
+    (!googleAdsTagScriptId.startsWith("GTM-") ? googleAdsTagScriptId : "");
   const analyticsGtmId =
     GTM_TAG_ID && GTM_TAG_ID !== googleAdsTagScriptId ? GTM_TAG_ID : "";
 
@@ -151,14 +158,23 @@ export default async function RootLayout({
     }
   `;
 
-  const gaBootstrap = `
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    ${googleAdsTagScriptId ? `gtag('config', '${googleAdsTagScriptId}');` : ""}
-    ${GA_MEASUREMENT_ID ? `gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });` : ""}
-    ${analyticsGtmId ? `window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });` : ""}
-  `;
+  const gtagInit = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
+
+  const gaConfig = [
+    googleAdsConfigId ? `gtag('config', '${googleAdsConfigId}');` : "",
+    GA_MEASUREMENT_ID
+      ? `gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });`
+      : "",
+    analyticsGtmId
+      ? `window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n    ");
 
   const googleAdsConversionSnippet =
     isConversionPage && !isPreview && GOOGLE_ADS_CONVERSION_SEND_TO
@@ -180,21 +196,14 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         <script dangerouslySetInnerHTML={{ __html: gaConsentDefault }} />
-        {googleAdsTagScriptId && (
-          <script
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAdsTagScriptId)}`}
-          />
-        )}
-        <script dangerouslySetInnerHTML={{ __html: gaBootstrap }} />
+        {googleAdsTagScriptSrc && <script async src={googleAdsTagScriptSrc} />}
+        <script dangerouslySetInnerHTML={{ __html: gtagInit }} />
+        {gaConfig && <script dangerouslySetInnerHTML={{ __html: gaConfig }} />}
         {googleAdsConversionSnippet && (
           <script dangerouslySetInnerHTML={{ __html: googleAdsConversionSnippet }} />
         )}
         {analyticsGtmId && (
-          <script
-            async
-            src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(analyticsGtmId)}`}
-          />
+          <script async src={getGoogleTagScriptSrc(analyticsGtmId)} />
         )}
       </head>
       <body

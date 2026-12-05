@@ -97,7 +97,7 @@ export function buildSiteJsonLd() {
         url: `${SITE_URL}/images/vurderboligen-logo.png`,
       },
       description:
-        "Uavhengig norsk plattform med 16 gratis boligkalkulatorer, lokale kvadratmeterpriser og uforpliktende verdivurdering fra lokale eiendomsmeglere i Norge.",
+        "Uavhengig norsk plattform med 14 gratis boligkalkulatorer, lokale kvadratmeterpriser og uforpliktende verdivurdering fra lokale eiendomsmeglere i Norge.",
       areaServed: {
         "@type": "Country",
         name: "Norway",
@@ -246,7 +246,7 @@ export function buildLocalPriceMetadata(
     const description = trimMeta(
       `Kvadratmeterpris i ${area.name}, ${city.name}: Bolig ${formatNok(
         area.housePriceM2
-      )}/m², tomt ${formatNok(area.landPriceM2)}/m², ${
+      )}/m², ${
         area.avgDaysToSell
       } dager salgstid og +${area.yoyGrowthPct} % prisvekst.`,
       156
@@ -381,9 +381,7 @@ export function buildLocalPriceJsonLd(
             "@type": "Answer",
             text: `Veiledende kvadratmeterpris (BRA-i) for bolig i ${area.name} (${city.name}) er ca. ${formatNok(
               area.housePriceM2
-            )}/m², som ligger ${diffLabel}. Regulert byggetomt ligger på ca. ${formatNok(
-              area.landPriceM2
-            )}/m².`,
+            )}/m², som ligger ${diffLabel}.`,
           },
         },
         {

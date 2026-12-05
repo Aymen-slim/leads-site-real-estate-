@@ -922,6 +922,7 @@ export function ContactFormClient() {
         </p>
         <Link
           href="/koble-til-megler?source=contact"
+          rel="nofollow"
           onClick={() => trackClick("contact")}
           className={
             isModern

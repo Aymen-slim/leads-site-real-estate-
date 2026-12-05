@@ -75,7 +75,7 @@ export function Navbar() {
               </Link>
 
               <Link
-                href="/koble-til-megler?source=nav"
+                href="/koble-til-megler"
                 onClick={() => trackClick("nav")}
                 className={`col-span-2 sm:col-span-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-none text-[16px] sm:text-[17px] font-medium transition-colors active:scale-[0.985] ${isAgency
                   ? "bg-[#5D726A] text-[#FFFFFF]"

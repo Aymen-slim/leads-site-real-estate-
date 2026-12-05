@@ -42,6 +42,13 @@ export function getGtmIds(): string[] {
   return GTM_IDS;
 }
 
+export function getGoogleTagScriptSrc(id: string): string {
+  const encodedId = encodeURIComponent(id);
+  return id.startsWith("GTM-")
+    ? `https://www.googletagmanager.com/gtm.js?id=${encodedId}`
+    : `https://www.googletagmanager.com/gtag/js?id=${encodedId}`;
+}
+
 function ensureGtagStub() {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
@@ -94,18 +101,13 @@ export function enableGoogleAnalytics(props?: {
       document.querySelector(`script[src*="id=${encodeURIComponent(gtmId)}"]`)
     );
     if (!alreadyLoaded) {
-      const isGoogleAdsTag = gtmId === GOOGLE_ADS_GTM_ID;
       const tagScript = document.createElement("script");
       tagScript.async = true;
-      if (isGoogleAdsTag) {
-        tagScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gtmId)}`;
-      } else {
-        if (!pushedGtmStart) {
-          window.dataLayer?.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-          pushedGtmStart = true;
-        }
-        tagScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
+      if (gtmId.startsWith("GTM-") && !pushedGtmStart) {
+        window.dataLayer?.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        pushedGtmStart = true;
       }
+      tagScript.src = getGoogleTagScriptSrc(gtmId);
       tagScript.dataset.krGtm = gtmId;
       document.head.appendChild(tagScript);
     }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   buildPropertyTaxJsonLd,
   buildPropertyTaxMetadata,
+  decodeRouteSlug,
   findMunicipalityBySlug,
 } from "@/lib/seo";
 import { PropertyTaxTool } from "@/components/tools/PropertyTaxTool";
@@ -21,6 +22,9 @@ export default async function MunicipalityPropertyTaxPage({ params }: PageProps)
   const { municipality } = await params;
   const rule = findMunicipalityBySlug(municipality);
   if (!rule) notFound();
+  if (decodeRouteSlug(municipality) !== rule.id.toLowerCase()) {
+    permanentRedirect(`/verktoy/eiendomsskatt/${encodeURIComponent(rule.id)}`);
+  }
 
   const jsonLd = buildPropertyTaxJsonLd(rule);
 

@@ -6,7 +6,7 @@ import { useApp } from "@/context/AppContext";
 import { NORWAY_CITIES, formatNok } from "@/data/norwayData";
 import {
   HouseIcon,
-  LandPlotIcon,
+  CabinMountainIcon,
   ArrowRightIcon,
   ScaleMeasureIcon,
 } from "@/components/Icons";
@@ -80,7 +80,7 @@ export function PricePerM2Tool({
                   : "rounded-none bg-[#FFFFFF] border-[#DFDFDF] hover:border-[#5D726A] text-[#292823]"
               }`}
             >
-              {n.name} ({formatNok(n.housePriceM2)}/m²)
+              {`${n.name} (${formatNok(n.housePriceM2)}/m²)`}
             </Link>
           ))}
         </div>
@@ -246,34 +246,34 @@ function ClassicPricePerM2({
             </div>
             <p className="text-[15px] font-normal text-[#292823] mt-3 pt-3 border-t border-[#949391]/50 leading-relaxed">
               {lang === "no"
-                ? "Gjelder per m² innvendig bruksareal (BRA-i) inkl. bygning og tomt. Merk at leiligheter ofte har høyere m²-pris enn store eneboliger i samme bydel."
-                : "Measured per m² interior living area (BRA-i), including building and land. Note that apartments typically trade at a higher kr/m² than large detached houses in the same district."}
+                ? "Gjelder per m² innvendig bruksareal (BRA-i). Merk at leiligheter ofte har høyere m²-pris enn store eneboliger i samme bydel."
+                : "Measured per m² interior living area (BRA-i). Note that apartments typically trade at a higher kr/m² than large detached houses in the same district."}
             </p>
           </div>
 
           <div className="bg-[#EDF0E7] border-2 border-[#BFBFBD] rounded-none p-5 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 text-[#000000] font-medium text-[18px] sm:text-xl">
-                <LandPlotIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#5D726A] shrink-0" />
-                <h2>{t.tools.tool1.landCardTitle}</h2>
+                <CabinMountainIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#5D726A] shrink-0" />
+                <h2>{t.tools.tool1.cabinCardTitle}</h2>
               </div>
               <div className="text-[30px] sm:text-[42px] font-medium text-[#000000] tabular-nums mt-3 sm:mt-4 whitespace-nowrap">
-                {formatNok(currentArea.landPriceM2)}
+                {formatNok(currentCity.cabinRegionPriceM2)}
                 <span className="text-[17px] sm:text-xl font-normal text-[#292823]">
                   {" "}
-                  / {lang === "no" ? "m² tomt" : "m² plot"}
+                  / m² BRA-i
                 </span>
               </div>
               <p className="text-[14px] font-medium text-[#292823] mt-1">
                 {lang === "no"
-                  ? "Målt per m² grunnflate (tomteareal) — ikke boligareal"
-                  : "Measured per m² plot ground area — not floor area"}
+                  ? `Region: ${currentCity.regionNo} (fritidsbolig / hytte)`
+                  : `Region: ${currentCity.regionEn} (cabin / holiday home)`}
               </p>
             </div>
             <p className="text-[15px] font-normal text-[#292823] mt-3 pt-3 border-t border-[#BFBFBD] leading-relaxed">
               {lang === "no"
-                ? "Veiledende estimat for regulert boligtomt. Faktisk tomtepris varierer sterkt med utnyttelsesgrad (%-BYA), grunnforhold og vei/vann/avløp."
-                : "Indicative estimate for zoned residential land. Actual plot value depends heavily on permitted density (%-BYA), terrain, and road/water/sewer hookups."}
+                ? "Veiledende regionssnitt for hytte og fritidsbolig. Faktisk hyttepris varierer sterkt mellom fjell og sjø, standard og helårsvei/strøm."
+                : "Indicative regional benchmark for cabins & holiday homes. Actual cabin prices vary strongly between mountain and coastal locations, finishes, and road/power access."}
             </p>
           </div>
         </div>
@@ -319,13 +319,14 @@ function ClassicPricePerM2({
           </p>
           <p>
             {lang === "no"
-              ? "Tallene er veiledende bydelsgjennomsnitt kalibrert mot SSB boligprisstatistikk (tabell 14310), Eiendom Norge og tinglyste salg hos Kartverket — ikke sanntidspriser for enkelteiendommer. Offisiell omsetningstid fra Eiendom Norge publiseres på by- og regionnivå, så bydelstall for salgstid er veiledende estimater som varierer med sesong og boligtype. Det finnes ingen offisiell m²-indeks kun for råtomter; tomtepris per m² er markedsestimater som varierer med regulering og infrastruktur. Enkeltboliger avviker normalt 15–25 % fra bydelssnittet basert på boligtype, solforhold, utsikt og teknisk tilstand."
-              : "Figures are indicative district averages calibrated against SSB housing statistics (Table 14310), Eiendom Norge, and Kartverket registered sales — not live street-level quotes. Official Eiendom Norge days-to-sell is reported at city/regional level, so district turnover figures are indicative benchmarks that vary by season and home type. Official land-only m² statistics do not exist; plot prices per m² are market benchmarks that vary with zoning and utility costs. Individual homes commonly sell 15–25% above or below the district average depending on home type, sun, views, and condition."}
+              ? "Tallene er veiledende bydelsgjennomsnitt kalibrert mot SSB boligprisstatistikk (tabell 14310), Eiendom Norge og tinglyste salg hos Kartverket — ikke sanntidspriser for enkelteiendommer. Offisiell omsetningstid fra Eiendom Norge publiseres på by- og regionnivå, så bydelstall for salgstid er veiledende estimater som varierer med sesong og boligtype. Hyttepriser vises som veiledende regionssnitt for fritidsbolig fra Eiendom Norge og SSB. Enkeltboliger avviker normalt 15–25 % fra bydelssnittet basert på boligtype, solforhold, utsikt og teknisk tilstand."
+              : "Figures are indicative district averages calibrated against SSB housing statistics (Table 14310), Eiendom Norge, and Kartverket registered sales — not live street-level quotes. Official Eiendom Norge days-to-sell is reported at city/regional level, so district turnover figures are indicative benchmarks that vary by season and home type. Cabin prices reflect indicative regional benchmarks for fritidsbolig from Eiendom Norge & SSB. Individual homes commonly sell 15–25% above or below the district average depending on home type, sun, views, and condition."}
           </p>
         </div>
 
         <Link
           href={`/koble-til-megler?source=price-m2&city=${currentCity.id}&area=${currentArea.id}`}
+          rel="nofollow"
           onClick={() => trackClick("price-m2")}
           className="kr-btn-primary w-full min-h-[72px] sm:min-h-[84px] px-5 sm:px-7 py-4 sm:py-5 border-2 border-[#5D726A] text-[18px] sm:text-2xl justify-between text-left"
         >

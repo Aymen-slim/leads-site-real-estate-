@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/koble", destination: "/koble-til-megler", permanent: true },
       { source: "/connect-agency", destination: "/koble-til-megler", permanent: true },
       { source: "/sell", destination: "/selg", permanent: true },
       { source: "/contact", destination: "/kontakt", permanent: true },
@@ -49,7 +50,9 @@ const nextConfig: NextConfig = {
       { source: "/tools", destination: "/verktoy", permanent: true },
       { source: "/tools/price-per-m2", destination: "/verktoy/pris-per-m2", permanent: true },
       { source: "/tools/net-cash", destination: "/verktoy/netto-utbetalt", permanent: true },
-      { source: "/tools/land-buildability", destination: "/verktoy/tomtedeling", permanent: true },
+      { source: "/tools/land-buildability", destination: "/verktoy/hyttekostnad", permanent: true },
+      { source: "/verktoy/tomtedeling", destination: "/verktoy/hyttekostnad", permanent: true },
+      { source: "/guider/skille-ut-og-selge-tomt", destination: "/guider/selge-hytte-og-fritidsbolig", permanent: true },
       { source: "/tools/inherited-property", destination: "/verktoy/arvet-bolig", permanent: true },
       { source: "/tools/sell-as-is", destination: "/verktoy/selge-som-den-er", permanent: true },
       { source: "/tools/capital-gains-tax", destination: "/verktoy/gevinstskatt", permanent: true },
@@ -66,7 +69,8 @@ const nextConfig: NextConfig = {
       { source: "/tools/document-fee", destination: "/verktoy/dokumentavgift", permanent: true },
       { source: "/tools/cabin-cost", destination: "/verktoy/hyttekostnad", permanent: true },
       { source: "/tools/energy-rating", destination: "/verktoy/energimerking", permanent: true },
-      { source: "/tools/ground-lease", destination: "/verktoy/tomtefeste", permanent: true },
+      { source: "/tools/ground-lease", destination: "/verktoy/hyttekostnad", permanent: true },
+      { source: "/verktoy/tomtefeste", destination: "/verktoy/hyttekostnad", permanent: true },
       { source: "/tools/sun-conditions", destination: "/verktoy/solforhold", permanent: true },
     ];
   },

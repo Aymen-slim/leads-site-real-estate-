@@ -73,8 +73,8 @@ export function DocumentFeeTool() {
       id: "nybygg",
       no: "Nybygg under oppføring",
       en: "New-Build (Freehold)",
-      subNo: "2,5 % kun på tomteverdien",
-      subEn: "2.5% only on land share",
+      subNo: "2,5 % kun på grunnverdien",
+      subEn: "2.5% only on site value",
     },
   ];
 
@@ -205,8 +205,8 @@ export function DocumentFeeTool() {
                 }`}
               >
                 {lang === "no"
-                  ? "Andel tomteverdi (grunnlag for 2,5 %)"
-                  : "Underlying Land Share (2.5% Base)"}
+                  ? "Andel grunnverdi (grunnlag for 2,5 %)"
+                  : "Underlying Site Value (2.5% Base)"}
               </label>
               <output
                 htmlFor="docfee-land"
@@ -397,8 +397,8 @@ export function DocumentFeeTool() {
                   : "State Stamp Duty (exempt for borettslag)"
                 : ownership === "nybygg"
                 ? lang === "no"
-                  ? `Dokumentavgift (2,5 % av tomteverdi ${formatNok(clampedLandValue)})`
-                  : `State Stamp Duty (2.5% of ${formatNok(clampedLandValue)} land share)`
+                  ? `Dokumentavgift (2,5 % av grunnverdi ${formatNok(clampedLandValue)})`
+                  : `State Stamp Duty (2.5% of ${formatNok(clampedLandValue)} site value)`
                 : lang === "no"
                 ? `Dokumentavgift (2,5 % av ${formatNok(purchasePrice)})`
                 : `State Stamp Duty (2.5% of ${formatNok(purchasePrice)})`}

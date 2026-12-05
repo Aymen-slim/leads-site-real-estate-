@@ -26,8 +26,8 @@ export default function HomePage() {
       location: "Oslo / Bærum",
       title:
         lang === "no"
-          ? "Enebolig med hjørnetomt og god solgang"
-          : "Detached Family Villa with Corner Plot",
+          ? "Enebolig med solrik hage og god solgang"
+          : "Detached Family Villa with Sunny Garden",
       specs:
         lang === "no"
           ? "Ca. 210 m² · Oppgradert fasade · +15–25 % høyere m²-pris"
@@ -40,27 +40,27 @@ export default function HomePage() {
           : "Get a valuation for your home",
     },
     {
-      id: "ad-land",
-      image: "/images/ad-land-plot.jpg",
+      id: "ad-cabin",
+      image: "/images/ad-cabin-norway.jpg",
       alt:
         lang === "no"
-          ? "Eksempelannonse: Solrik byggeklar tomt med fjordutsikt i Norge"
-          : "Sample Ad: Sunlit constructible plot of land overlooking Norwegian fjord",
-      location: "Stavanger / Bergen",
+          ? "Eksempelannonse: Solrik norsk hytte med fjordutsikt og terrasse"
+          : "Sample Ad: Sunlit Norwegian wooden cabin overlooking fjord",
+      location: "Hafjell / Hemsedal / Kyst",
       title:
         lang === "no"
-          ? "Stor boligtomt klar for deling eller utbygging"
-          : "Subdividable Residential Plot",
+          ? "Hytte og fritidsbolig med helårsstandard"
+          : "Norwegian Cabin / Holiday Home",
       specs:
         lang === "no"
-          ? "1 450 m² · Plass til 2–3 enheter · Aktiv utbyggerinteresse"
-          : "1,450 m² · Room for 2–3 units · Active builder demand",
-      metricValue: "+38% tomteverdi",
-      href: "/koble-til-megler?source=ad-land&type=land",
+          ? "Ca. 95 m² · Høy etterspørsel i fjell- og kystområder · 5/8-års skatteregel"
+          : "Approx. 95 m² · Strong mountain & coastal demand · 5/8-year tax rule",
+      metricValue: "4 250 000 kr",
+      href: "/koble-til-megler?source=ad-cabin&type=cabin",
       cta:
         lang === "no"
-          ? "Få tilbud på tomt og utbygging"
-          : "Request land & builder offers",
+          ? "Få lokal verdivurdering for din hytte"
+          : "Get a valuation for your cabin",
     },
     {
       id: "ad-family",
@@ -120,6 +120,7 @@ export default function HomePage() {
                   <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
                     <Link
                       href="/koble-til-megler?source=hero-a"
+                      rel="nofollow"
                       onClick={() => trackClick("hero-a")}
                       className="min-h-[52px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-none bg-[#B8C49E] hover:bg-[#C5D0AF] active:scale-[0.985] text-[#000000] text-[17px] font-medium transition-all"
                     >
@@ -223,6 +224,7 @@ export default function HomePage() {
                 <div>
                   <Link
                     href="/koble-til-megler?source=landing-b"
+                    rel="nofollow"
                     onClick={() => trackClick("landing-b")}
                     className="min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-none bg-[#C4CBB3] hover:bg-[#B8C49E] active:scale-[0.985] border border-[#B2BA9E] text-[#1D201B] text-[15px] sm:text-[16px] font-medium transition-colors w-full sm:w-auto"
                   >
@@ -269,31 +271,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. EDITORIAL TEXT-LEFT / PHOTO-RIGHT SPLIT ("Know what your house or land is worth") */}
+      {/* 4. EDITORIAL TEXT-LEFT / PHOTO-RIGHT SPLIT ("Know what your home or cabin is worth") */}
       <section className="py-12 sm:py-14 lg:py-16 bg-[#FFFFFF]">
         <div className="kr-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5 space-y-5">
               <h2 className="kr-h2-serif">
                 {lang === "no"
-                  ? "Vit hva eiendommen eller tomten din er verdt"
-                  : "Know what your house or land is worth"}
+                  ? "Vit hva boligen eller hytten din er verdt"
+                  : "Know what your home or cabin is worth"}
               </h2>
               <p className="text-[18px] leading-[1.55] text-[#292823]">
                 {lang === "no"
-                  ? "Mange tomter og eldre familieboliger har langt høyere verdi enn eieren tror — spesielt ved utbygging, fradeling eller riktig kjøpergruppe."
-                  : "Many plots and older family homes hold more value than owners expect—especially when accounting for neighborhood m² rates, subdivision, or selling as-is."}
+                  ? "Mange boliger og hytter har langt høyere verdi enn eieren tror — spesielt ved gode solforhold, riktig timing og aktive kjøpergrupper."
+                  : "Many homes and cabins hold more value than owners expect—especially when accounting for neighborhood m² rates, sunlight, or selling as-is."}
               </p>
               <div className="pt-1">
                 <Link
-                  href="/koble-til-megler?source=land-value&type=land"
-                  onClick={() => trackClick("land-value")}
+                  href="/koble-til-megler?source=cabin-value&type=cabin"
+                  rel="nofollow"
+                  onClick={() => trackClick("cabin-value")}
                   className="inline-flex items-center gap-2 text-[17px] font-medium text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
                 >
                   <span>
                     {lang === "no"
-                      ? "Få verdivurdering av bolig eller tomt"
-                      : "Request house or land valuation"}
+                      ? "Få verdivurdering av bolig eller hytte"
+                      : "Request home or cabin valuation"}
                   </span>
                   <ArrowRightIcon className="w-5 h-5" />
                 </Link>
@@ -302,11 +305,11 @@ export default function HomePage() {
 
             <div className="lg:col-span-7 relative aspect-[16/10] w-full bg-[#DCE2CF] rounded-none overflow-clip">
               <Image
-                src="/images/ad-land-plot.jpg"
+                src="/images/ad-cabin-norway.jpg"
                 alt={
                   lang === "no"
-                    ? "Byggeklar boligtomt i Norge"
-                    : "Constructible Norwegian residential plot"
+                    ? "Norsk hytte med fjordutsikt i dagslys"
+                    : "Norwegian cabin overlooking fjord in daylight"
                 }
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
@@ -336,6 +339,7 @@ export default function HomePage() {
                 <div className="pt-1">
                   <Link
                     href="/koble-til-megler?source=sell-as-is&type=house"
+                    rel="nofollow"
                     onClick={() => trackClick("sell-as-is")}
                     className="inline-flex items-center gap-2 text-[17px] font-medium text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
                   >
@@ -383,6 +387,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/koble-til-megler?source=sample-ads"
+              rel="nofollow"
               onClick={() => trackClick("sample-ads")}
               className="inline-flex items-center gap-1.5 text-[17px] font-medium text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
             >
@@ -426,6 +431,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     href={ad.href}
+                    rel="nofollow"
                     onClick={() => trackClick(ad.id)}
                     className="inline-flex items-center gap-2 text-[16px] font-medium text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
                   >

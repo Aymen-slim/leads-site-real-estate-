@@ -7,7 +7,7 @@ import { useApp } from "@/context/AppContext";
 import { NORWAY_CITIES, formatNok } from "@/data/norwayData";
 import {
   HouseIcon,
-  LandPlotIcon,
+  CabinMountainIcon,
   ArrowRightIcon,
   TrendingUpIcon,
   ScaleMeasureIcon,
@@ -50,8 +50,8 @@ export function ModernHome() {
           : "Sample Ad: Modern Scandinavian detached villa in Oslo and Bærum with garden",
       title:
         lang === "no"
-          ? "Enebolig med hjørnetomt"
-          : "Detached Family Villa with Corner Plot",
+          ? "Enebolig med solrik hage"
+          : "Detached Family Villa with Sunny Garden",
       specs:
         lang === "no"
           ? "Oslo / Bærum · ca. 210 m² · Garasje"
@@ -164,6 +164,7 @@ export function ModernHome() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <Link
                   href={`/koble-til-megler?source=hero-a&city=${currentCity.id}&area=${currentArea.id}`}
+                  rel="nofollow"
                   onClick={() => trackClick("hero-a")}
                   className="nm-btn-primary w-full sm:w-auto"
                 >
@@ -204,11 +205,11 @@ export function ModernHome() {
           <div className="relative bg-[#FFFFFF] border border-[#DCE2D4] rounded-2xl overflow-hidden shadow-sm">
             <div className="hidden lg:block absolute inset-y-0 right-0 w-[64%]">
               <Image
-                src="/images/ad-land-plot.jpg"
+                src="/images/ad-cabin-norway.jpg"
                 alt={
                   lang === "no"
-                    ? "Solrik norsk eiendom og tomt med fjordutsikt"
-                    : "Sunlit Norwegian property and plot overlooking fjord"
+                    ? "Solrik norsk hytte med fjordutsikt"
+                    : "Sunlit Norwegian cabin overlooking fjord"
                 }
                 fill
                 sizes="64vw"
@@ -231,6 +232,7 @@ export function ModernHome() {
                 <div className="pt-2">
                   <Link
                     href="/koble-til-megler?source=recipe-banner"
+                    rel="nofollow"
                     onClick={() => trackClick("recipe-banner")}
                     className="nm-btn-secondary w-full sm:w-auto"
                   >
@@ -294,8 +296,8 @@ export function ModernHome() {
                   </h2>
                   <p className="text-[15px] text-[#495647] leading-relaxed">
                     {lang === "no"
-                      ? "Velg kommune og bydel nedenfor for å se snittpris per kvadratmeter for enebolig og byggeklar tomt."
-                      : "Choose your city and neighbourhood below to immediately see current average m² prices for houses and constructible land."}
+                      ? "Velg kommune og bydel nedenfor for å se snittpris per kvadratmeter for bolig, samt veiledende regionssnitt for hytte."
+                      : "Choose your city and neighbourhood below to see current average m² prices for homes and regional cabin benchmarks."}
                   </p>
                 </div>
               </div>
@@ -362,14 +364,14 @@ export function ModernHome() {
 
                   <div className="bg-[#FFFFFF] border border-[#D4DCCB] rounded-xl p-4 flex items-center gap-3.5">
                     <span className="w-10 h-10 rounded-lg bg-[#F4F5F0] border border-[#DCE2D4] text-[#243323] flex items-center justify-center shrink-0">
-                      <LandPlotIcon className="w-5 h-5" />
+                      <CabinMountainIcon className="w-5 h-5" />
                     </span>
                     <div>
                       <span className="block text-[13px] text-[#495647]">
-                        {t.landing.variantA.landM2Label}
+                        {t.landing.variantA.cabinM2Label}
                       </span>
                       <span className="block text-[21px] font-semibold text-[#1D281C] tabular-nums">
-                        {formatNok(currentArea.landPriceM2)} / m²
+                        {formatNok(currentCity.cabinRegionPriceM2)} / m²
                       </span>
                     </div>
                   </div>
@@ -377,6 +379,7 @@ export function ModernHome() {
 
                 <Link
                   href={`/koble-til-megler?source=price-m2&city=${currentCity.id}&area=${currentArea.id}`}
+                  rel="nofollow"
                   onClick={() => trackClick("price-m2")}
                   className="w-full min-h-[54px] px-5 py-3.5 rounded-xl bg-[#243323] hover:bg-[#172216] text-[#FFFFFF] text-[15px] sm:text-[16px] font-medium flex items-center justify-between gap-4 transition-colors shadow-xs"
                 >
@@ -400,6 +403,7 @@ export function ModernHome() {
             </h2>
             <Link
               href="/koble-til-megler?source=sample-ads"
+              rel="nofollow"
               onClick={() => trackClick("sample-ads")}
               className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#1D281C] hover:text-[#495647] transition-colors"
             >
@@ -415,6 +419,7 @@ export function ModernHome() {
               <Link
                 key={ad.id}
                 href={ad.href}
+                rel="nofollow"
                 onClick={() => trackClick(ad.id)}
                 className="group bg-[#FFFFFF] border border-[#DCE2D4] rounded-2xl p-3 flex items-center gap-4 shadow-xs hover:shadow-md hover:border-[#B8C2AE] transition-all"
               >
@@ -490,6 +495,7 @@ export function ModernHome() {
 
               <Link
                 href="/koble-til-megler?source=sell-as-is&type=house"
+                rel="nofollow"
                 onClick={() => trackClick("sell-as-is")}
                 className="min-h-[50px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#F4F5F0] hover:bg-[#FFFFFF] text-[#1D281C] text-[15px] font-semibold transition-colors shrink-0 shadow-sm"
               >

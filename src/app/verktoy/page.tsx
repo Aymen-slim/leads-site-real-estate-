@@ -9,12 +9,12 @@ import { TOOL_CATALOG } from "@/data/norwayToolsData";
 import { ToolsHubClient } from "@/components/tools/ToolsHubClient";
 
 export const metadata: Metadata = {
-  title: "16 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
+  title: "14 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
   description:
     "Gratis norske boligkalkulatorer: pris per m², netto utbetalt, meglerkostnad, gevinstskatt, utkjøp av samboer, eiendomsskatt, hytte og solforhold.",
   alternates: { canonical: `${SITE_URL}/verktoy` },
   openGraph: {
-    title: "16 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
+    title: "14 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
     description:
       "Beregn boligverdi, skatt, meglerkostnader, eiendomsskatt, utkjøp av samboer og solforhold gratis på sekunder.",
     url: `${SITE_URL}/verktoy`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "16 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
+    title: "14 gratis boligkalkulatorer i Norge (2026) | VurderBoligen",
     description:
       "Beregn boligverdi, skatt, meglerkostnader og eiendomsskatt gratis på sekunder.",
     images: [OG_IMAGE_URL],

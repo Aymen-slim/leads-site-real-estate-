@@ -48,7 +48,7 @@ export function ModernNavbar() {
     "rent-or-sell",
     "property-tax",
     "document-fee",
-    "sun-conditions",
+    "cabin-cost",
   ];
   const toolItems = topToolSlugs
     .map((slug) => TOOL_CATALOG.find((item) => item.slug === slug))
@@ -167,8 +167,8 @@ export function ModernNavbar() {
                     >
                       <span>
                         {lang === "no"
-                          ? "Se alle 16 gratis verktøy"
-                          : "View All 16 Free Tools"}
+                          ? `Se alle ${TOOL_CATALOG.length} gratis verktøy`
+                          : `View All ${TOOL_CATALOG.length} Free Tools`}
                       </span>
                       <ArrowRightIcon className="w-4 h-4" />
                     </Link>
@@ -189,7 +189,7 @@ export function ModernNavbar() {
             </Link>
 
             <Link
-              href="/koble-til-megler?source=nav"
+              href="/koble-til-megler"
               onClick={() => trackClick("nav")}
               className={`col-span-2 sm:col-span-1 min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full text-[15px] font-semibold transition-all active:scale-[0.985] ${
                 isAgency

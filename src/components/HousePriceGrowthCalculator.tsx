@@ -6,7 +6,7 @@ import { useApp } from "@/context/AppContext";
 import { formatNok } from "@/data/norwayData";
 import { ArrowRightIcon, CheckMarkIcon } from "@/components/Icons";
 
-type PropertyKind = "house" | "land" | "apartment";
+type PropertyKind = "house" | "cabin" | "apartment";
 type CalcMode = "growth" | "bestPriceNow";
 type ViewMode = "chart" | "table";
 
@@ -21,12 +21,12 @@ const PROPERTY_PRESETS: Record<
     noteNo: "Historisk snitt for enebolig i Norge: 5,5 %.",
     noteEn: "Norwegian historical average for houses: 5.5%.",
   },
-  land: {
-    defaultRate: 6.5,
-    noLabel: "Byggetomt",
-    enLabel: "Land Plot",
-    noteNo: "Historisk snitt for regulert byggetomt: 6,5 %.",
-    noteEn: "Norwegian average for constructible land: 6.5%.",
+  cabin: {
+    defaultRate: 4.5,
+    noLabel: "Hytte",
+    enLabel: "Cabin",
+    noteNo: "Historisk snitt for hytte og fritidsbolig: 4,5 %.",
+    noteEn: "Norwegian historical average for cabins & holiday homes: 4.5%.",
   },
   apartment: {
     defaultRate: 4.5,
@@ -287,7 +287,7 @@ export function HousePriceGrowthCalculator() {
                   {lang === "no" ? "Type eiendom" : "Property type"}
                 </p>
                 <div className="grid grid-cols-3 p-1 rounded-none bg-[#DCE2CF] border border-[#BFBFBD]">
-                  {(["house", "land", "apartment"] as PropertyKind[]).map((kind) => (
+                  {(["house", "cabin", "apartment"] as PropertyKind[]).map((kind) => (
                     <button
                       key={kind}
                       type="button"
@@ -734,6 +734,7 @@ export function HousePriceGrowthCalculator() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <Link
                 href={`/koble-til-megler?source=growth-calc&type=${propertyKind}&value=${currentValue}&years=${years}`}
+                rel="nofollow"
                 onClick={() => trackClick("growth-calc")}
                 className="sm:flex-1 min-h-[54px] inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-none bg-[#B8C49E] hover:bg-[#C5D0AF] border border-[#5D726A] active:scale-[0.985] text-[#000000] text-[15px] font-medium transition-all"
               >

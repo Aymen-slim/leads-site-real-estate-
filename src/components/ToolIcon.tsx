@@ -2,7 +2,6 @@ import React from "react";
 import type { ToolCatalogEntry } from "@/data/norwayToolsData";
 import {
   HouseIcon,
-  LandPlotIcon,
   ScaleMeasureIcon,
   UsersFamilyIcon,
   PaintRollerIcon,
@@ -15,7 +14,6 @@ import {
   StampReceiptIcon,
   CabinMountainIcon,
   BoltFastIcon,
-  CompassLeaseIcon,
   SunHorizonIcon,
 } from "@/components/Icons";
 
@@ -31,8 +29,6 @@ export function ToolIcon({
       return <ScaleMeasureIcon className={className} />;
     case "net-cash":
       return <HouseIcon className={className} />;
-    case "land":
-      return <LandPlotIcon className={className} />;
     case "inheritance":
       return <UsersFamilyIcon className={className} />;
     case "as-is":
@@ -55,8 +51,6 @@ export function ToolIcon({
       return <CabinMountainIcon className={className} />;
     case "energy-rating":
       return <BoltFastIcon className={className} />;
-    case "ground-lease":
-      return <CompassLeaseIcon className={className} />;
     case "sun-conditions":
       return <SunHorizonIcon className={className} />;
     default:

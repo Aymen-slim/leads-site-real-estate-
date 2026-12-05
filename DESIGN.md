@@ -1,5 +1,5 @@
 ---
-name: Krogsveen Stil — Norway House & Land Seller Portal
+name: Krogsveen Stil — Norway House & Cabin Seller Portal
 description: Exact Krogsveen.no botanical sage and editorial serif valuation & zero-typing seller funnel system for 30–55+ Norwegian property owners.
 colors:
   krogsveen-sage-action: "#B8C49E"
@@ -70,7 +70,7 @@ components:
     textColor: "{colors.ink-black}"
 ---
 
-# Design System: Krogsveen Stil — Norway House & Land Seller Portal
+# Design System: Krogsveen Stil — Norway House & Cabin Seller Portal
 
 ## Overview
 

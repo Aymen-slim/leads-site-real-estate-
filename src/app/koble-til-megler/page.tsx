@@ -97,7 +97,7 @@ export default async function KobleTilMeglerPage() {
           </h2>
           <p className="text-[16px] leading-relaxed text-[#292823]">
             Når du sender inn forespørselen tar det under 60 sekunder. Du får en
-            uforpliktende verdivurdering tilpasset din bolig, tomt eller hytte, og kan
+            uforpliktende verdivurdering tilpasset din bolig, leilighet eller hytte, og kan
             sammenligne tilbud, provisjon og salgsstrategi fra erfarne lokale
             eiendomsmeglere som kjenner kjøperne i nabolaget ditt.
           </p>

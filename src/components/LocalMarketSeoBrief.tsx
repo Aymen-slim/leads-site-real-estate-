@@ -42,9 +42,9 @@ function LocalSellerGuidesCrossLinks({
       desc: "Reglene for 12 av 24 måneders botid, eiertid og skattefritt boligsalg.",
     },
     {
-      href: "/guider/skille-ut-og-selge-tomt",
-      title: "Skille ut og selge tomt til utbygger",
-      desc: `Vurder fradeling, regulering og tomteverdi per m² i ${locationName}.`,
+      href: "/guider/selge-hytte-og-fritidsbolig",
+      title: "Selge hytte og fritidsbolig (2026)",
+      desc: "Regler for 5/8-års skattefritak, e-takst, sesongtiming og hyttesalg i Norge.",
     },
   ];
 
@@ -120,10 +120,6 @@ export function LocalPriceSeoBrief({
     city.neighborhoods.reduce((s, n) => s + n.housePriceM2, 0) /
       city.neighborhoods.length
   );
-  const avgLand = Math.round(
-    city.neighborhoods.reduce((s, n) => s + n.landPriceM2, 0) /
-      city.neighborhoods.length
-  );
   const avgDays = Math.round(
     city.neighborhoods.reduce((s, n) => s + n.avgDaysToSell, 0) /
       city.neighborhoods.length
@@ -160,7 +156,7 @@ export function LocalPriceSeoBrief({
         value: area.housePriceM2 * 120,
       },
       { label: "Enebolig (160 m² BRA-i)", value: area.housePriceM2 * 160 },
-      { label: "Regulert boligtomt (850 m²)", value: area.landPriceM2 * 850 },
+      { label: "Stor enebolig (200 m² BRA-i)", value: area.housePriceM2 * 200 },
     ];
     const nearby = city.neighborhoods
       .filter((n) => n.id !== area.id)
@@ -182,15 +178,11 @@ export function LocalPriceSeoBrief({
             <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#292823]">
               I {area.name} ({city.name}) ligger veiledende boligpris på{" "}
               <strong className="text-[#000000] tabular-nums">
-                {formatNok(area.housePriceM2)}/m²
+                {`${formatNok(area.housePriceM2)}/m²`}
               </strong>{" "}
               (BRA-i) i 2026, som er{" "}
-              <strong className="text-[#000000]">{diffText}</strong>. Regulert
-              boligtomt omsettes veiledende rundt{" "}
-              <strong className="text-[#000000] tabular-nums">
-                {formatNok(area.landPriceM2)}/m²
-              </strong>
-              . Gjennomsnittlig salgstid er{" "}
+              <strong className="text-[#000000]">{diffText}</strong>.
+              Gjennomsnittlig salgstid er{" "}
               <strong className="text-[#000000] tabular-nums">
                 {area.avgDaysToSell} dager
               </strong>
@@ -200,7 +192,7 @@ export function LocalPriceSeoBrief({
               </strong>{" "}
               estimert årsvekst og etterspørsel{" "}
               <strong className="text-[#000000] tabular-nums">
-                {area.buyerDemandScore}/100
+                {`${area.buyerDemandScore}/100`}
               </strong>{" "}
               (SSB og Eiendom Norge).
             </p>
@@ -217,7 +209,7 @@ export function LocalPriceSeoBrief({
             <p className="text-[16px] sm:text-[17px] leading-relaxed text-[#292823]">
               Sammenlignet med bysnittet i {city.name} på{" "}
               <strong className="text-[#000000] tabular-nums">
-                {formatNok(avgHouse)}/m²
+                {`${formatNok(avgHouse)}/m²`}
               </strong>{" "}
               (salgstid{" "}
               <span className="tabular-nums">{avgDays} dager</span>), plasserer{" "}
@@ -234,7 +226,7 @@ export function LocalPriceSeoBrief({
               <thead>
                 <tr className="border-b border-[#DCE2CF] bg-[#F8FAF9]">
                   <th className="py-3 px-4 text-[14px] font-semibold text-[#000000]">
-                    Eksempelbolig / tomt i {area.name}
+                    Eksempelbolig i {area.name}
                   </th>
                   <th className="py-3 px-4 text-[14px] font-semibold text-[#000000] text-right">
                     Veiledende verdi (2026)
@@ -261,6 +253,7 @@ export function LocalPriceSeoBrief({
               href={`/koble-til-megler?source=local-area&city=${encodeURIComponent(
                 city.id
               )}&area=${encodeURIComponent(area.id)}`}
+              rel="nofollow"
               className="min-h-[52px] inline-flex items-center justify-center px-6 py-3 bg-[#B8C49E] hover:bg-[#C5D0AF] text-[#000000] text-[16px] font-medium transition-colors"
             >
               Få gratis lokal verdivurdering i {area.name}
@@ -297,13 +290,9 @@ export function LocalPriceSeoBrief({
               <dd className="mt-1.5 text-[15px] leading-relaxed text-[#292823]">
                 Veiledende snittpris for bolig i {area.name} er{" "}
                 <span className="tabular-nums">
-                  {formatNok(area.housePriceM2)}/m²
+                  {`${formatNok(area.housePriceM2)}/m²`}
                 </span>{" "}
-                ({diffText}), mens regulert tomt ligger på ca.{" "}
-                <span className="tabular-nums">
-                  {formatNok(area.landPriceM2)}/m²
-                </span>
-                . Faktisk salgspris avhenger av solforhold, standard,
+                ({diffText}). Faktisk salgspris avhenger av solforhold, standard,
                 tilstandsgrader (TG) og beliggenhet i gaten.
               </dd>
             </div>
@@ -345,7 +334,7 @@ export function LocalPriceSeoBrief({
                     )}/${encodeURIComponent(n.id)}`}
                     className="px-3 py-1.5 text-[14px] bg-[#EDF0E7] hover:bg-[#DCE2CF] text-[#000000] border border-[#DCE2CF] transition-colors tabular-nums"
                   >
-                    {n.name}: {formatNok(n.housePriceM2)}/m²
+                    {`${n.name}: ${formatNok(n.housePriceM2)}/m²`}
                   </Link>
                 ))}
               </div>
@@ -372,20 +361,16 @@ export function LocalPriceSeoBrief({
           <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#292823]">
             I {city.name} ({city.regionNo}) er veiledende snittpris for bolig{" "}
             <strong className="text-[#000000] tabular-nums">
-              {formatNok(avgHouse)}/m²
+              {`${formatNok(avgHouse)}/m²`}
             </strong>{" "}
-            (BRA-i) og{" "}
-            <strong className="text-[#000000] tabular-nums">
-              {formatNok(avgLand)}/m²
-            </strong>{" "}
-            for regulert tomt i 2026. Blant {city.neighborhoods.length} bydeler
+            (BRA-i) i 2026. Blant {city.neighborhoods.length} bydeler
             spenner prisene fra{" "}
             <strong className="text-[#000000] tabular-nums">
-              {formatNok(lowest.housePriceM2)}/m²
+              {`${formatNok(lowest.housePriceM2)}/m²`}
             </strong>{" "}
             ({lowest.name}) til{" "}
             <strong className="text-[#000000] tabular-nums">
-              {formatNok(highest.housePriceM2)}/m²
+              {`${formatNok(highest.housePriceM2)}/m²`}
             </strong>{" "}
             ({highest.name}), med{" "}
             <strong className="text-[#000000] tabular-nums">
@@ -404,19 +389,19 @@ export function LocalPriceSeoBrief({
             Bydelsoversikt 2026 · {city.regionNo}
           </p>
           <h2 className="kr-h2-serif">
-            Alle bydeler i {city.name}: Kvadratmeterpris, tomtepris og salgstid
+            Alle bydeler i {city.name}: Kvadratmeterpris og salgstid
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-relaxed text-[#292823]">
             Høyeste prisnivå i {city.name} ligger i{" "}
             <strong className="text-[#000000]">{highest.name}</strong> (
             <span className="tabular-nums">
-              {formatNok(highest.housePriceM2)}/m²
+              {`${formatNok(highest.housePriceM2)}/m²`}
             </span>
             ), mens raskeste omsetning er i{" "}
             <strong className="text-[#000000]">{fastest.name}</strong> (
             <span className="tabular-nums">{fastest.avgDaysToSell} dager</span>
             ). Velg din bydel i tabellen under for å se eksempelverdier for
-            leilighet, rekkehus, enebolig og regulert tomt.
+            leilighet, rekkehus og enebolig.
           </p>
         </div>
 
@@ -429,9 +414,6 @@ export function LocalPriceSeoBrief({
                 </th>
                 <th className="py-3 px-4 text-[14px] font-semibold text-[#000000] text-right">
                   Bolig kr/m²
-                </th>
-                <th className="py-3 px-4 text-[14px] font-semibold text-[#000000] text-right">
-                  Tomt kr/m²
                 </th>
                 <th className="py-3 px-4 text-[14px] font-semibold text-[#000000] text-right">
                   Salgstid
@@ -458,9 +440,6 @@ export function LocalPriceSeoBrief({
                     {formatNok(n.housePriceM2)}
                   </td>
                   <td className="py-3 px-4 text-[15px] text-[#292823] text-right tabular-nums">
-                    {formatNok(n.landPriceM2)}
-                  </td>
-                  <td className="py-3 px-4 text-[15px] text-[#292823] text-right tabular-nums">
                     {n.avgDaysToSell} dager
                   </td>
                   <td className="py-3 px-4 text-[15px] text-[#292823] text-right tabular-nums">
@@ -477,6 +456,7 @@ export function LocalPriceSeoBrief({
             href={`/koble-til-megler?source=local-city&city=${encodeURIComponent(
               city.id
             )}`}
+            rel="nofollow"
             className="min-h-[52px] inline-flex items-center justify-center px-6 py-3 bg-[#B8C49E] hover:bg-[#C5D0AF] text-[#000000] text-[16px] font-medium transition-colors"
           >
             Få uforpliktende verdivurdering i {city.name}
@@ -507,14 +487,14 @@ export function LocalPriceSeoBrief({
             <dd className="mt-1.5 text-[15px] leading-relaxed text-[#292823]">
               Snittprisen for bolig i {city.name} på tvers av{" "}
               {city.neighborhoods.length} bydeler er ca.{" "}
-              <span className="tabular-nums">{formatNok(avgHouse)}/m²</span>{" "}
+              <span className="tabular-nums">{`${formatNok(avgHouse)}/m²`}</span>{" "}
               (BRA-i), fra{" "}
               <span className="tabular-nums">
-                {formatNok(lowest.housePriceM2)}/m²
+                {`${formatNok(lowest.housePriceM2)}/m²`}
               </span>{" "}
               i {lowest.name} til{" "}
               <span className="tabular-nums">
-                {formatNok(highest.housePriceM2)}/m²
+                {`${formatNok(highest.housePriceM2)}/m²`}
               </span>{" "}
               i {highest.name}.
             </dd>
@@ -706,6 +686,7 @@ export function MunicipalityTaxSeoBrief({
             href={`/koble-til-megler?source=property-tax&municipality=${encodeURIComponent(
               rule.id
             )}${matchingCity ? `&city=${encodeURIComponent(matchingCity.id)}` : ""}`}
+            rel="nofollow"
             className="min-h-[52px] inline-flex items-center justify-center px-6 py-3 bg-[#B8C49E] hover:bg-[#C5D0AF] text-[#000000] text-[16px] font-medium transition-colors"
           >
             Få fersk verdivurdering i {rule.name}

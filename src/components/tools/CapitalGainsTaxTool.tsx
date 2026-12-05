@@ -6,7 +6,7 @@ import { formatNok } from "@/data/norwayData";
 import { CheckMarkIcon } from "@/components/Icons";
 import { ToolShell } from "@/components/ToolShell";
 
-type AssetKind = "primary" | "cabin" | "secondary" | "land";
+type AssetKind = "primary" | "cabin" | "secondary";
 
 const CAPITAL_GAINS_TAX_RATE = 0.22; // Skatteetaten 2026 alminnelig inntekt
 
@@ -66,13 +66,6 @@ export function CapitalGainsTaxTool() {
       ruleNo: "Alltid 22 % skatt på gevinst / fradrag ved tap",
       ruleEn: "Always 22% tax on gain / deduction on loss",
     },
-    {
-      id: "land",
-      titleNo: "Ubebygd byggetomt",
-      titleEn: "Constructible Land Plot",
-      ruleNo: "Alltid 22 % skatt på gevinst / fradrag ved tap",
-      ruleEn: "Always 22% tax on gain / deduction on loss",
-    },
   ];
 
   const sliderClass = isModern ? "nm-slider" : "kr-slider";
@@ -97,7 +90,7 @@ export function CapitalGainsTaxTool() {
       subtitle={subtitle}
       ctaSource="tax-calc"
       ctaHref={`/koble-til-megler?source=tax-calc&type=${
-        assetKind === "land" ? "land" : "house"
+        assetKind === "cabin" ? "cabin" : "house"
       }&price=${salePrice}&net=${salePriceAdjustedForTax}&tax=${capitalGainsTax}`}
       ctaLabel={
         lang === "no"
@@ -116,7 +109,7 @@ export function CapitalGainsTaxTool() {
             ? "1. Hva slags eiendom skal du selge?"
             : "1. What type of property are you selling?"}
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           {assetCards.map((card) => {
             const active = assetKind === card.id;
             return (
@@ -185,7 +178,7 @@ export function CapitalGainsTaxTool() {
                 : "Both ownership and residency/use are measured backward from the date you accept the buyer's bid (realization date), not the handover date."}
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => setMeetsResidencyRule(true)}

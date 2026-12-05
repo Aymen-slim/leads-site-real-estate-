@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "weekly", priority: 1.0 },
     { url: `${SITE_URL}/verktoy`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_URL}/koble-til-megler`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/selg`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/kontakt`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/personvern`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.3 },
   ];

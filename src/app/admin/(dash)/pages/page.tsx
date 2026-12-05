@@ -168,7 +168,7 @@ function PagesInner() {
             Pages &amp; Tools Visit Tracker
           </h1>
           <p className="text-[14px] text-[#5B7065] mt-0.5">
-            Live page views, sessions, active time spent, CTA clicks, and lead conversions for all 16 tools and local SEO pages.
+            Live page views, sessions, active time spent, CTA clicks, and lead conversions for all 14 tools and local SEO pages.
           </p>
         </div>
         <button

@@ -17,7 +17,7 @@ import { ToolIcon } from "@/components/ToolIcon";
 
 const HUB_TITLE = "Guider for boligselgere i Norge (2026) | VurderBoligen";
 const HUB_DESCRIPTION =
-  "Les 6 oppdaterte guider for boligselgere i Norge i 2026: E-takst, meglerkostnader, arvet bolig, gevinstskatt, oppussing og tomtedeling.";
+  "Les 6 oppdaterte guider for boligselgere i Norge i 2026: E-takst, meglerkostnader, arvet bolig, gevinstskatt, oppussing og hyttesalg.";
 const HUB_CANONICAL = `${SITE_URL}/guider`;
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "hva koster eiendomsmegler",
     "skatt ved salg av bolig",
     "selge arvet bolig",
-    "skille ut tomt",
+    "selge hytte",
   ],
   alternates: { canonical: HUB_CANONICAL },
   openGraph: {
@@ -56,7 +56,7 @@ const FEATURED_TOOL_SLUGS = [
   "capital-gains-tax",
   "net-cash",
   "inherited-property",
-  "land-buildability",
+  "cabin-cost",
 ] as const;
 
 export default function GuidesHubPage() {
@@ -129,13 +129,13 @@ export default function GuidesHubPage() {
 
             <div className="max-w-3xl space-y-4">
               <p className="text-[13px] font-semibold uppercase tracking-wide text-[#5D726A]">
-                Kunnskapsbase for norske bolig- og tomteeiere (2026)
+                Kunnskapsbase for norske bolig- og hytteeiere (2026)
               </p>
               <h1 className="kr-h1">
                 Guider for boligselgere i Norge
               </h1>
               <p className="kr-body-lg">
-                Skal du selge bolig, dødsbo eller tomt? Her finner du oppdaterte
+                Skal du selge bolig, dødsbo eller hytte? Her finner du oppdaterte
                 2026-tall, skatteregler og praktiske råd basert på gjeldende
                 norsk regelverk og markedsstatistikk.
               </p>
@@ -144,6 +144,7 @@ export default function GuidesHubPage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/koble-til-megler?source=guider-hub"
+                rel="nofollow"
                 className="min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-[#B8C49E] hover:bg-[#C5D0AF] text-[#000000] text-[16px] sm:text-[17px] font-medium transition-colors"
               >
                 <span>Få gratis verdivurdering fra lokal megler</span>
@@ -153,7 +154,7 @@ export default function GuidesHubPage() {
                 href="/verktoy"
                 className="min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#FFFFFF] border border-[#5D726A] hover:bg-[#DCE2CF]/50 text-[#000000] text-[15px] sm:text-[16px] font-medium transition-colors"
               >
-                <span>Utforsk 16 gratis boligkalkulatorer</span>
+                <span>{`Utforsk ${TOOL_CATALOG.length} gratis boligkalkulatorer`}</span>
               </Link>
             </div>
           </div>
@@ -249,14 +250,14 @@ export default function GuidesHubPage() {
                 <p className="text-[16px] text-[#292823]">
                   Kombiner rådene i guidene våre med umiddelbare beregninger for
                   kvadratmeterpris, meglerhonorar, gevinstskatt, arveoppgjør og
-                  utbyggingspotensial.
+                  hyttekostnader.
                 </p>
               </div>
               <Link
                 href="/verktoy"
                 className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#000000] underline decoration-[#5D726A] underline-offset-4"
               >
-                <span>Se alle 16 boligkalkulatorer</span>
+                <span>{`Se alle ${TOOL_CATALOG.length} boligkalkulatorer`}</span>
                 <ArrowRightIcon className="w-4 h-4" />
               </Link>
             </div>
@@ -312,6 +313,7 @@ export default function GuidesHubPage() {
             <div className="shrink-0">
               <Link
                 href="/koble-til-megler?source=guider-hub"
+                rel="nofollow"
                 className="min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#B8C49E] hover:bg-[#C5D0AF] text-[#000000] text-[16px] font-medium transition-colors"
               >
                 <span>Bestill uforpliktende verdivurdering</span>

@@ -2,16 +2,16 @@
 version: 1
 slug: "src-app-page-tsx"
 primary_target: "src/app/page.tsx"
-related_targets: ["src/app/sell/page.tsx","src/app/tools/price-per-m2/page.tsx","src/app/tools/net-cash/page.tsx","src/app/tools/land-buildability/page.tsx","src/app/tools/inherited-property/page.tsx","src/app/tools/sell-as-is/page.tsx"]
+related_targets: ["src/app/selg/page.tsx","src/app/verktoy/pris-per-m2/page.tsx","src/app/verktoy/netto-utbetalt/page.tsx","src/app/verktoy/hyttekostnad/page.tsx","src/app/verktoy/arvet-bolig/page.tsx","src/app/verktoy/selge-som-den-er/page.tsx"]
 ---
 
-# Surface Brief: Norway House & Land Seller Platform
+# Surface Brief: Norway House & Cabin Seller Platform
 
 ## Mode
-Persuade (Landing Page) + Operate (5 Zero-Typing Calculators & 4-Tap Seller Funnel)
+Persuade (Landing Page) + Operate (Zero-Typing Calculators & 4-Tap Seller Funnel)
 
 ## Audience & Job
-Norwegian property owners aged 30–55 (with primary ergonomic focus on 45+ homeowners and landowners) looking to sell a residential house/villa, apartment, or constructible plot of land. They want immediate clarity on neighborhood price per m², net cash after taxes/fees, land subdivision potential, family inheritance payout, or sell-as-is vs. renovation tradeoffs—without typing on small mobile keyboards or dragging maps.
+Norwegian property owners aged 30–55 (with primary ergonomic focus on 45+ homeowners and cabin owners) looking to sell a residential house/villa, apartment, or cabin (hytte). They want immediate clarity on neighborhood price per m², net cash after taxes/fees, cabin cost & sale timing, family inheritance payout, or sell-as-is vs. renovation tradeoffs—without typing on small mobile keyboards or dragging maps.
 
 ## Direction contract
 

@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   title: "Selge bolig eller hytte i Norge — Gratis | VurderBoligen",
   description:
     "Start gratis og uforpliktende verdivurdering av din bolig eller hytte i Norge. Rask matching med lokale meglere.",
-  alternates: { canonical: `${SITE_URL}/selg` },
+  alternates: { canonical: `${SITE_URL}/koble-til-megler` },
   openGraph: {
     title: "Selge bolig eller hytte i Norge — Gratis | VurderBoligen",
     description:
       "Start gratis og uforpliktende verdivurdering av din bolig i Norge.",
-    url: `${SITE_URL}/selg`,
+    url: `${SITE_URL}/koble-til-megler`,
     siteName: "VurderBoligen",
     locale: "nb_NO",
     type: "website",

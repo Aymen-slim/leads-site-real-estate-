@@ -144,6 +144,18 @@ export async function middleware(req: NextRequest) {
   // Next.js force-dynamic defaults to `no-store`, which disqualifies bfcache.
   res.headers.set("Cache-Control", "private, no-cache, max-age=0, must-revalidate");
 
+  // Reinforce canonical consolidation on parameterized funnel URLs and the /selg alias
+  // so search engines consolidate tracking query variants to /koble-til-megler.
+  if (
+    (pathname === "/koble-til-megler" && searchParams.toString().length > 0) ||
+    pathname === "/selg"
+  ) {
+    const siteUrl = (
+      process.env.NEXT_PUBLIC_SITE_URL || "https://vurderboligen.no"
+    ).replace(/\/$/, "");
+    res.headers.set("Link", `<${siteUrl}/koble-til-megler>; rel="canonical"`);
+  }
+
   if (!isCrawler && !isPreviewActive && (landing.changed || funnel.changed)) {
     res.cookies.set(
       AB_COOKIE,

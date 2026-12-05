@@ -21,7 +21,7 @@ import {
   WalletCashIcon,
   RefreshCycleIcon,
   LightBulbIcon,
-  LocationCrosshairIcon,
+  CabinMountainIcon,
 } from "@/components/Icons";
 import { ToolIcon } from "@/components/ToolIcon";
 
@@ -48,21 +48,21 @@ export function ModernToolsHub() {
       icon: <WalletCashIcon className="w-6 h-6" />,
     },
     {
-      href: "/verktoy/tomtedeling",
+      href: "/verktoy/hyttekostnad",
       title:
         lang === "no"
-          ? "Tomtedeling og utbyggingspotensial"
-          : "Land Buildability & Division Estimator",
+          ? "Hyttekostnad og hyttesalg"
+          : "Cabin Annual Cost & Sale Calculator",
       desc:
         lang === "no"
-          ? "Finn ut om tomten din kan deles i flere enheter eller bygges ut for høyere pris"
-          : "Find out how your land can be divided and what you can build.",
-      image: "/images/tool-land-plot.jpg",
+          ? "Beregn reell kostnad per hyttenatt, 5/8-års skatteregel og netto utbetaling ved hyttesalg."
+          : "Calculate true cost per cabin night, the 5/8-year tax rule, and net proceeds if selling.",
+      image: "/images/tool-cabin-cost.jpg",
       imageAlt:
         lang === "no"
-          ? "3D-illustrasjon av fradelt byggetomt med trær"
-          : "Isometric grassy land plot divided into buildable parcels",
-      icon: <LocationCrosshairIcon className="w-6 h-6" />,
+          ? "Minimalistisk 3D-modell av norsk trehytte"
+          : "Minimalist isometric 3D model of a Scandinavian wooden cabin",
+      icon: <CabinMountainIcon className="w-6 h-6" />,
     },
     {
       href: "/verktoy/arvet-bolig",
@@ -108,7 +108,7 @@ export function ModernToolsHub() {
 
   const statsTiles = [
     {
-      value: "16",
+      value: String(TOOL_CATALOG.length),
       label: lang === "no" ? "Gratis verktøy" : "Free calculators",
       icon: <HouseIcon className="w-5 h-5" />,
     },
@@ -165,7 +165,11 @@ export function ModernToolsHub() {
           <div className="max-w-2xl space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7ECE0] border border-[#D4DCCB] text-[#243323] text-[14px] font-medium">
               <BoltFastIcon className="w-4 h-4 text-[#243323]" />
-              <span>{lang === "no" ? "16 smarte verktøy" : "16 Smart Tools"}</span>
+              <span>
+                {lang === "no"
+                  ? `${TOOL_CATALOG.length} smarte verktøy`
+                  : `${TOOL_CATALOG.length} Smart Tools`}
+              </span>
             </div>
 
             <h1 className="font-serif text-[40px] sm:text-[52px] lg:text-[60px] leading-[1.06] font-normal text-[#1D281C] tracking-[-0.02em] text-balance">
@@ -299,11 +303,11 @@ export function ModernToolsHub() {
             <div className="relative overflow-hidden rounded-2xl bg-[#E7ECE0] border border-[#D4DCCB] p-6 sm:p-8 min-h-[260px] flex flex-col justify-between shadow-xs">
               <div className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-[48%] opacity-75">
                 <Image
-                  src="/images/ad-land-plot.jpg"
+                  src="/images/ad-cabin-norway.jpg"
                   alt={
                     lang === "no"
-                      ? "Norsk fjordutsikt"
-                      : "Norwegian scenic coastline"
+                      ? "Norsk hytte med fjordutsikt"
+                      : "Norwegian cabin overlooking scenic fjord"
                   }
                   fill
                   sizes="25vw"
@@ -338,6 +342,7 @@ export function ModernToolsHub() {
               <div className="relative z-10 pt-5 flex items-center justify-between gap-4">
                 <Link
                   href="/koble-til-megler?source=tools-hub"
+                  rel="nofollow"
                   onClick={() => trackClick("tools-hub")}
                   className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full bg-[#243323] hover:bg-[#172216] text-[#FFFFFF] text-[15px] font-semibold transition-colors shadow-sm"
                 >
@@ -387,8 +392,8 @@ export function ModernToolsHub() {
                     >
                       {cat.id === "all"
                         ? lang === "no"
-                          ? "Alle nye (11)"
-                          : "All New (11)"
+                          ? `Alle nye (${newToolsAll.length})`
+                          : `All New (${newToolsAll.length})`
                         : lang === "no"
                         ? cat.labelNo
                         : cat.labelEn}
@@ -441,8 +446,8 @@ export function ModernToolsHub() {
               <div className="space-y-1">
                 <h2 className="text-[16px] sm:text-[17px] font-semibold text-[#1D281C]">
                   {lang === "no"
-                    ? "Kilder og beregningsgrunnlag i alle 16 kalkulatorer (2026)"
-                    : "Sources & Methodology in All 16 Calculators (2026)"}
+                    ? `Kilder og beregningsgrunnlag i alle ${TOOL_CATALOG.length} kalkulatorer (2026)`
+                    : `Sources & Methodology in All ${TOOL_CATALOG.length} Calculators (2026)`}
                 </h2>
                 <p className="text-[14px] text-[#495647] leading-relaxed">
                   {lang === "no"
@@ -476,11 +481,11 @@ export function ModernToolsHub() {
           <div className="relative overflow-hidden rounded-2xl bg-[#1E2A1E] text-[#FFFFFF] shadow-md border border-[#2E3E2D]">
             <div className="hidden md:block absolute inset-y-0 right-0 w-[62%]">
               <Image
-                src="/images/ad-land-plot.jpg"
+                src="/images/ad-cabin-norway.jpg"
                 alt={
                   lang === "no"
-                    ? "Norsk fjordlandskap"
-                    : "Norwegian fjord landscape"
+                    ? "Norsk hytte og fjordlandskap"
+                    : "Norwegian cabin and fjord landscape"
                 }
                 fill
                 sizes="62vw"
@@ -516,6 +521,7 @@ export function ModernToolsHub() {
                 <div className="pt-1">
                   <Link
                     href="/koble-til-megler?source=tools-hub"
+                  rel="nofollow"
                     onClick={() => trackClick("tools-hub")}
                     className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3 rounded-full bg-[#F4F5F0] hover:bg-[#FFFFFF] text-[#1D281C] text-[15px] font-semibold transition-colors shadow-sm"
                   >

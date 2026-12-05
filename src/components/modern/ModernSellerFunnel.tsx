@@ -103,7 +103,6 @@ function ModernSellerFunnelInner({
 
     if (
       paramType === "house" ||
-      paramType === "land" ||
       paramType === "apartment" ||
       paramType === "cabin"
     ) {
@@ -117,10 +116,6 @@ function ModernSellerFunnelInner({
           ? lang === "no"
             ? "Hytte"
             : "Cabin"
-          : paramType === "land"
-          ? lang === "no"
-            ? "Byggetomt"
-            : "Plot of Land"
           : lang === "no"
           ? "Leilighet"
           : "Apartment";
@@ -581,8 +576,6 @@ function ModernSellerFunnelInner({
         ? t.funnel.typeHouse
         : propertyType === "cabin"
         ? t.funnel.typeCabin
-        : propertyType === "land"
-        ? t.funnel.typeLand
         : t.funnel.typeApt
     );
   }
@@ -641,8 +634,8 @@ function ModernSellerFunnelInner({
                 <p className="text-[14px] text-[#C8E4D6]">
                   {currentCity.name} ({currentArea.name}) ·{" "}
                   {formatNok(
-                    propertyType === "land"
-                      ? currentArea.landPriceM2
+                    propertyType === "cabin"
+                      ? currentCity.cabinRegionPriceM2
                       : currentArea.housePriceM2
                   )}{" "}
                   / m²

@@ -19,7 +19,7 @@ export function PrivacyPolicyClient() {
       ? [
           {
             title: "1. Hvem som er behandlingsansvarlig",
-            body: "VurderBoligen driver denne norske selgerportalen for enebolig, byggetomt og leilighet. Vi behandler alle personopplysninger i samsvar med norsk personopplysningslov og EUs personvernforordning (GDPR).",
+            body: "VurderBoligen driver denne norske selgerportalen for enebolig, hytte og leilighet. Vi behandler alle personopplysninger i samsvar med norsk personopplysningslov og EUs personvernforordning (GDPR).",
           },
           {
             title: "2. Hvilke opplysninger vi samler inn",
@@ -45,7 +45,7 @@ export function PrivacyPolicyClient() {
       : [
           {
             title: "1. Data Controller & Scope",
-            body: "VurderBoligen operates this Norwegian property seller portal for houses, family villas, constructible land plots, and apartments. We process personal data in compliance with the Norwegian Personal Data Act and EU GDPR.",
+            body: "VurderBoligen operates this Norwegian property seller portal for houses, family villas, cabins (hytter), and apartments. We process personal data in compliance with the Norwegian Personal Data Act and EU GDPR.",
           },
           {
             title: "2. Information We Collect",
@@ -138,7 +138,7 @@ export function PrivacyPolicyClient() {
               {lang === "no" ? "Endre cookie-valg" : "Manage Cookie Settings"}
             </button>
             <Link
-              href="/koble-til-megler?source=nav"
+              href="/koble-til-megler"
               onClick={() => trackClick("nav")}
               className="kr-btn-primary border border-[#5D726A] w-full sm:w-auto shrink-0"
             >

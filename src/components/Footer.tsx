@@ -81,7 +81,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/koble-til-megler?source=nav"
+                  href="/koble-til-megler"
                   onClick={() => trackClick("nav")}
                   className="inline-flex items-center min-h-[40px] text-[#292823] hover:text-[#000000] underline decoration-[#5D726A] underline-offset-4"
                 >
@@ -186,8 +186,8 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} VurderBoligen —{" "}
             {lang === "no"
-              ? "Norsk selgerportal for bolig og tomt."
-              : "Norwegian Home & Land Seller Portal."}
+              ? "Norsk selgerportal for bolig og hytte."
+              : "Norwegian Home & Cabin Seller Portal."}
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link
@@ -210,7 +210,7 @@ export function Footer() {
               {lang === "no" ? "Kontakt" : "Contact"}
             </Link>
             <Link
-              href="/koble-til-megler?source=nav"
+              href="/koble-til-megler"
               onClick={() => trackClick("nav")}
               className="hover:text-[#000000] underline underline-offset-4"
             >

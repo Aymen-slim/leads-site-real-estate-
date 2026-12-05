@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
-import { getToolBySlug, type ToolCatalogEntry } from "@/data/norwayToolsData";
+import { getToolBySlug, TOOL_CATALOG, type ToolCatalogEntry } from "@/data/norwayToolsData";
 import { ArrowLeftIcon, ArrowRightIcon, ShieldCheckIcon } from "@/components/Icons";
 import { ToolIcon } from "@/components/ToolIcon";
 import { ToolSeoGuide } from "@/components/ToolSeoGuide";
@@ -43,7 +43,11 @@ export function ToolShell({
             className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#DCE5DF] hover:border-[#147A53] text-[#1D281C] text-[14px] font-semibold transition-colors"
           >
             <ArrowLeftIcon className="w-4 h-4 text-[#147A53]" />
-            <span>{lang === "no" ? "Alle 16 gratis verktøy" : "All 16 Free Tools"}</span>
+            <span>
+              {lang === "no"
+                ? `Alle ${TOOL_CATALOG.length} gratis verktøy`
+                : `All ${TOOL_CATALOG.length} Free Tools`}
+            </span>
           </Link>
         </div>
 
@@ -97,6 +101,7 @@ export function ToolShell({
 
           <Link
             href={ctaHref}
+            rel={ctaHref.includes("?") ? "nofollow" : undefined}
             onClick={() => trackClick(ctaSource)}
             className="nm-btn-primary w-full min-h-[72px] sm:min-h-[82px] px-5 sm:px-7 py-4 sm:py-5 text-[18px] sm:text-2xl justify-between text-left"
           >
@@ -118,7 +123,11 @@ export function ToolShell({
           className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-none bg-[#EDF0E7] border border-[#DCE2CF] hover:bg-[#DCE2CF] text-[#000000] text-[15px] font-medium transition-colors"
         >
           <ArrowLeftIcon className="w-4 h-4 text-[#5D726A]" />
-          <span>{lang === "no" ? "Alle 16 gratis verktøy" : "All 16 Free Tools"}</span>
+          <span>
+              {lang === "no"
+                ? `Alle ${TOOL_CATALOG.length} gratis verktøy`
+                : `All ${TOOL_CATALOG.length} Free Tools`}
+            </span>
         </Link>
       </div>
 
@@ -172,6 +181,7 @@ export function ToolShell({
 
         <Link
           href={ctaHref}
+          rel={ctaHref.includes("?") ? "nofollow" : undefined}
           onClick={() => trackClick(ctaSource)}
           className="kr-btn-primary w-full min-h-[72px] sm:min-h-[84px] px-5 sm:px-7 py-4 sm:py-5 border-2 border-[#5D726A] text-[18px] sm:text-2xl justify-between text-left"
         >

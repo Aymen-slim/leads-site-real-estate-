@@ -170,7 +170,11 @@ export function ToolSeoGuide({ slug }: { slug: string }) {
                 href="/verktoy"
                 className="text-[14px] font-semibold text-[#147A53] hover:text-[#0F3D2E] inline-flex items-center gap-1"
               >
-                <span>{lang === "no" ? "Se alle 16" : "View all 16"}</span>
+                <span>
+                  {lang === "no"
+                    ? `Se alle ${TOOL_CATALOG.length}`
+                    : `View all ${TOOL_CATALOG.length}`}
+                </span>
                 <ArrowRightIcon className="w-4 h-4" />
               </Link>
             </div>
@@ -349,7 +353,11 @@ export function ToolSeoGuide({ slug }: { slug: string }) {
               href="/verktoy"
               className="text-[15px] font-medium text-[#000000] underline decoration-[#5D726A] underline-offset-4 inline-flex items-center gap-1"
             >
-              <span>{lang === "no" ? "Se alle 16 verktøy" : "See all 16 tools"}</span>
+              <span>
+                {lang === "no"
+                  ? `Se alle ${TOOL_CATALOG.length} verktøy`
+                  : `See all ${TOOL_CATALOG.length} tools`}
+              </span>
               <ArrowRightIcon className="w-4 h-4" />
             </Link>
           </div>

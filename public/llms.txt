@@ -1,42 +1,39 @@
 # VurderBoligen
 
-> VurderBoligen (https://vurderboligen.no) er en uavhengig norsk plattform for bolig- og tomteeiere som vurderer å selge. Tjenesten tilbyr 16 gratis norske boligkalkulatorer, oppdaterte veiledende kvadratmeterpriser per by og bydel, kommunale eiendomsskattesatser (2026) og uforpliktende kobling til lokale eiendomsmeglere i Norge.
+> VurderBoligen (https://vurderboligen.no) er en uavhengig norsk plattform for bolig- og hytteeiere som vurderer å selge. Tjenesten tilbyr 14 gratis norske boligkalkulatorer, oppdaterte veiledende kvadratmeterpriser per by og bydel, kommunale eiendomsskattesatser (2026) og uforpliktende kobling til lokale eiendomsmeglere i Norge.
 
 ## Kjernetjenester og verdivurdering
 
 - [Forside — VurderBoligen](https://vurderboligen.no/): Oversikt over boligverdi, prisutvikling og gratis lokal verdivurdering.
 - [Koble til lokal eiendomsmegler](https://vurderboligen.no/koble-til-megler): Gratis, uforpliktende verdivurdering og tilbud fra lokale eiendomsmeglere i Norge.
-- [Selge bolig eller hytte i Norge](https://vurderboligen.no/selg): Rask steg-for-steg innsending for boligselgere.
-- [Alle 16 gratis boligkalkulatorer](https://vurderboligen.no/verktoy): Samlet oversikt over alle kalkulatorer for boligsalg, skatt, arv, tomt og hytte.
+- [Alle 14 gratis boligkalkulatorer](https://vurderboligen.no/verktoy): Samlet oversikt over alle kalkulatorer for boligsalg, skatt, arv og hytte.
 
 ## Gratis kalkulatorer for boligselgere i Norge
 
-- [Pris per m² i ditt nabolag](https://vurderboligen.no/verktoy/pris-per-m2): Veiledende kvadratmeterpris (BRA-i) for bolig og regulert byggetomt i norske byer og bydeler.
+- [Pris per m² i ditt nabolag](https://vurderboligen.no/verktoy/pris-per-m2): Veiledende kvadratmeterpris (BRA-i) for bolig i norske byer og bydeler, samt veiledende regionssnitt for hytte.
 - [Netto utbetalt ved boligsalg](https://vurderboligen.no/verktoy/netto-utbetalt): Beregn hva du sitter igjen med etter meglerhonorar, markedsføring, boligselgerforsikring og innfrielse av lån.
 - [Meglerkostnad og provisjon](https://vurderboligen.no/verktoy/meglerkostnad): Sammenlign meglerprovisjon, tilrettelegging og total kostnad ved boligsalg mot selvsalg.
 - [Gevinstskatt ved salg av bolig](https://vurderboligen.no/verktoy/gevinstskatt): Sjekk eier- og botidskravet (12 av siste 24 måneder) og 22 % gevinstskatt etter Skatteetatens regler.
 - [Eiendomsskatt per kommune (2026)](https://vurderboligen.no/verktoy/eiendomsskatt): Kommunale promillesatser, bunnfradrag og 30 % lovbestemt reduksjonsfaktor for bolig og hytte.
 - [Arvet bolig og fordeling mellom arvinger](https://vurderboligen.no/verktoy/arvet-bolig): Delings- og nettoverdi-beregning for arveoppgjør og dødsbo.
 - [Selge som den er vs. pusse opp](https://vurderboligen.no/verktoy/selge-som-den-er): Sammenlign oppussingskostnad mot forventet prisøkning før salg.
-- [Tomtedeling og utbyggingspotensial](https://vurderboligen.no/verktoy/tomtedeling): Estimer tomteverdi ved fradeling eller utbygging.
 - [Kjøpe ut samboer eller ektefelle](https://vurderboligen.no/verktoy/kjope-ut-samboer): Beregn utkjøpssum og egenkapital ved samlivsbrudd.
 - [Mellomfinansiering](https://vurderboligen.no/verktoy/mellomfinansiering): Estimer månedskostnad ved kjøp før salg.
 - [Leie ut eller selge bolig](https://vurderboligen.no/verktoy/leie-ut-eller-selge): Sammenlign netto leieavkastning mot salg og kapitalfrigjøring.
 - [Dokumentavgift (2,5 %)](https://vurderboligen.no/verktoy/dokumentavgift): Beregn dokumentavgift og tinglysingsgebyr ved kjøp av selveierbolig.
 - [Hyttekostnad og hyttesalg](https://vurderboligen.no/verktoy/hyttekostnad): Årlige driftskostnader og salgsregnskap for fritidsbolig.
 - [Energimerking (A–G)](https://vurderboligen.no/verktoy/energimerking): Estimer energikarakter og effekt på boligverdi og Enova-tiltak.
-- [Tomtefeste](https://vurderboligen.no/verktoy/tomtefeste): Beregn innløsningssum og festeavgift etter tomtefesteloven.
 - [Solforhold](https://vurderboligen.no/verktoy/solforhold): Vurder solgang etter himmelretning, breddegrad og årstid i Norge.
 
 ## Guider for boligselgere i Norge
 
-- [Alle guider for boligselgere](https://vurderboligen.no/guider): Samlet oversikt over fagguider om verdivurdering, e-takst, meglerkostnader, arveoppgjør, skatt, oppussing og tomtedeling i Norge.
+- [Alle guider for boligselgere](https://vurderboligen.no/guider): Samlet oversikt over fagguider om verdivurdering, e-takst, meglerkostnader, arveoppgjør, skatt, oppussing og hyttesalg i Norge.
 - [Verdivurdering vs. E-takst i Norge 2026](https://vurderboligen.no/guider/verdivurdering-og-e-takst): Forskjellen mellom uforpliktende verdivurdering og bankgodkjent e-takst, pris, gyldighet og når du trenger hva.
 - [Hva koster eiendomsmegler i 2026?](https://vurderboligen.no/guider/hva-koster-eiendomsmegler): Oversikt over meglerprovisjon, fastpris, tilrettelegging, markedsføringspakker og konkrete prutetips for boligselgere.
 - [Selge arvet bolig og dødsbo](https://vurderboligen.no/guider/selge-arvet-bolig-og-dodsbo): Regler for privat og offentlig skifte, skifteattest, fordeling mellom arvinger og skatt ved salg av arvet eiendom.
 - [Skatt ved salg av bolig](https://vurderboligen.no/guider/skatt-ved-salg-av-bolig): Alt om eiertid, botid (12 av siste 24 måneder), 22 % gevinstskatt, fradrag for påkostninger og tapsfradrag etter Skatteetatens regler.
 - [Selge bolig uten å pusse opp](https://vurderboligen.no/guider/selge-bolig-uten-a-pusse-opp): Når det lønner seg å selge boligen som den er fremfor å renovere før salg, og hvilke enkle tiltak som gir best avkastning.
-- [Skille ut og selge tomt](https://vurderboligen.no/guider/skille-ut-og-selge-tomt): Regler for fradeling av tomt, kommuneplan, utbyggingspotensial, skatt ved tomtesalg og verdsetting mot utbygger.
+- [Selge hytte og fritidsbolig](https://vurderboligen.no/guider/selge-hytte-og-fritidsbolig): Regler for skattefritt hyttesalg (5 av 8 år bruk), e-takst, verdivurdering, sesongtiming og kostnader ved salg av fritidsbolig i Norge.
 
 ## Lokale boligpriser (eksempelbyer)
 

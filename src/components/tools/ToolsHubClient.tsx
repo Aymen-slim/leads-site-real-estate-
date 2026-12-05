@@ -156,6 +156,7 @@ export function ToolsHubClient() {
           </div>
           <Link
             href="/koble-til-megler?source=tools-hub"
+            rel="nofollow"
             onClick={() => trackClick("tools-hub")}
             className="kr-btn-primary w-full sm:w-auto border border-[#5D726A] shrink-0 min-h-[58px]"
           >

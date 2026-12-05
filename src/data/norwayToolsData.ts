@@ -2,7 +2,7 @@
 // Sources referenced for benchmarks: SSB, Skatteetaten, Kartverket, Enova, Eiendom Norge,
 // Forbrukerrådet, Lovdata, Finansportalen, Byggstart, Mittanbud & municipal 2026 budgets.
 
-export type ToolCategory = "sale-tax" | "value-land" | "buy-move" | "cabin-energy";
+export type ToolCategory = "sale-tax" | "value-family" | "buy-move" | "cabin-energy";
 
 export interface ToolFaqItem {
   qNo: string;
@@ -26,7 +26,6 @@ export interface ToolCatalogEntry {
   iconKey:
     | "price-m2"
     | "net-cash"
-    | "land"
     | "inheritance"
     | "as-is"
     | "tax-calc"
@@ -38,7 +37,6 @@ export interface ToolCatalogEntry {
     | "document-fee"
     | "cabin-cost"
     | "energy-rating"
-    | "ground-lease"
     | "sun-conditions";
   featured?: boolean;
   isNew?: boolean;
@@ -72,9 +70,9 @@ export interface ToolCatalogEntry {
 }
 
 export const TOOL_CATEGORIES: { id: "all" | ToolCategory; labelNo: string; labelEn: string }[] = [
-  { id: "all", labelNo: "Alle verktøy (16)", labelEn: "All Tools (16)" },
+  { id: "all", labelNo: "Alle verktøy (14)", labelEn: "All Tools (14)" },
   { id: "sale-tax", labelNo: "Salg, megler & skatt", labelEn: "Selling, Broker & Tax" },
-  { id: "value-land", labelNo: "Verdi, tomt & arv", labelEn: "Value, Land & Family" },
+  { id: "value-family", labelNo: "Verdi, arv & samliv", labelEn: "Value, Estate & Family" },
   { id: "buy-move", labelNo: "Kjøp, lån & utleie", labelEn: "Buying, Bridge & Rent" },
   { id: "cabin-energy", labelNo: "Hytte, energi & sol", labelEn: "Cabin, Energy & Sun" },
 ];
@@ -84,7 +82,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     slug: "price-per-m2",
     path: "/verktoy/pris-per-m2",
     source: "price-m2",
-    category: "value-land",
+    category: "value-family",
     iconKey: "price-m2",
     featured: true,
     shortTitleNo: "Pris per m²",
@@ -92,36 +90,36 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     titleNo: "Pris per m² i ditt nabolag",
     titleEn: "Instant Neighborhood “Price per m²” Lookup",
     descNo:
-      "Sammenlign veiledende kvadratmeterpris (BRA-i) for bolig og tomtepris per m² i ditt nærområde",
+      "Sammenlign veiledende kvadratmeterpris (BRA-i) for bolig i ditt nærområde og regionssnitt for hytte.",
     descEn:
-      "Compare indicative selling price per m² (BRA-i) for homes and per m² plot area for regulated residential land across Norway.",
+      "Compare indicative selling price per m² (BRA-i) for homes across Norway alongside regional cabin benchmarks.",
     controlHintNo: "Velg by og bydel fra to store menyer",
     controlHintEn: "Select City and Neighborhood from two large menus",
     sampleMetricNo: "108 200 kr / m²",
     sampleMetricEn: "108 200 kr / m²",
     seoTitleNo: "Pris per m² i ditt nabolag (2026) | VurderBoligen",
     seoDescNo:
-      "Sjekk oppdatert kvadratmeterpris (BRA-i) for bolig og regulert tomt i 2026. Sammenlign bydeler, salgstid og prisvekst før du bestiller verdivurdering.",
+      "Sjekk oppdatert kvadratmeterpris (BRA-i) for bolig og hytte i 2026. Sammenlign bydeler, salgstid og prisvekst før du bestiller verdivurdering.",
     seoKeywordsNo: [
       "pris per m2",
       "kvadratmeterpris bolig",
       "boligpris kalkulator",
-      "tomtepris per kvadratmeter",
+      "kvadratmeterpris hytte",
       "hva er boligen min verdt",
     ],
-    guideHeadingNo: "Slik leser du kvadratmeterpris (BRA-i) og tomtepris i ditt område",
+    guideHeadingNo: "Slik leser du kvadratmeterpris (BRA-i) for bolig og hytte",
     guideBodyNo:
-      "Kvadratmeterprisen for bolig i Norge måles per m² internt bruksareal (BRA-i), mens tomtepris måles per m² regulert grunnareal (ofte 5 000–28 000 kr/m² i 2026). Bydelssnittet fra SSB og Eiendom Norge er et veiledende utgangspunkt, men enkeltboliger selges jevnlig 15–25 % over eller under snittet. Årsaken er lokale forskjeller i boligtype, solforhold, utsikt, planløsning og tilstandsgrader (TG2/TG3). Bruk tallene som en realistisk prisramme før du innhenter en uforpliktende lokal verdivurdering fra eiendomsmeglere som kjenner de siste salgene i din gate.",
-    guideHeadingEn: "How to interpret neighborhood price per m² (BRA-i vs. plot area)",
+      "Kvadratmeterprisen for bolig i Norge måles per m² internt bruksareal (BRA-i), mens hyttepris vises som veiledende regionssnitt per m² for fritidsbolig i 2026. Bydelssnittet fra SSB og Eiendom Norge er et veiledende utgangspunkt, men enkeltboliger selges jevnlig 15–25 % over eller under snittet. Årsaken er lokale forskjeller i boligtype, solforhold, utsikt, planløsning og tilstandsgrader (TG2/TG3). Bruk tallene som en realistisk prisramme før du innhenter en uforpliktende lokal verdivurdering fra eiendomsmeglere som kjenner de siste salgene i din gate.",
+    guideHeadingEn: "How to interpret neighborhood price per m² (BRA-i) and cabin benchmarks",
     guideBodyEn:
-      "Residential price per m² is measured per m² of internal floor area (BRA-i), while land pricing is measured per m² of total plot area. District averages from SSB and Eiendom Norge are indicative baselines — individual properties routinely sell 15–25% higher or lower depending on property type, sun exposure, condition grades (TG), and street micro-location.",
+      "Residential price per m² is measured per m² of internal floor area (BRA-i), paired with indicative regional benchmarks for Norwegian cabins (fritidsbolig). District averages from SSB and Eiendom Norge are indicative baselines — individual properties routinely sell 15–25% higher or lower depending on property type, sun exposure, condition grades (TG), and street micro-location.",
     dataSourceNo: "Veiledende bydelssnitt basert på SSB (tabell 14310), Eiendom Norge (2025/2026) og tinglyste salg.",
     dataSourceEn: "Indicative district averages based on SSB (Table 14310), Eiendom Norge (2025/2026), and registered sales.",
     referenceYear: "2026",
     methodologyNo:
-      "Viser veiledende gjennomsnittlig m²-pris (BRA-i) for boliger og indikativ m²-pris for regulert boligtomt per bydel, samt estimert omsetningstid (kalibrert mot Eiendom Norges by- og regiontall) og 12-måneders prisutvikling forankret i SSB og Eiendom Norge.",
+      "Viser veiledende gjennomsnittlig m²-pris (BRA-i) for boliger per bydel og veiledende regionssnitt per m² for hytte/fritidsbolig, samt estimert omsetningstid (kalibrert mot Eiendom Norges by- og regiontall) og 12-måneders prisutvikling forankret i SSB og Eiendom Norge.",
     methodologyEn:
-      "Displays indicative district averages per m² internal floor area (BRA-i) for homes and per m² plot area for regulated residential land, alongside indicative days-to-sell (calibrated to Eiendom Norge city/regional benchmarks) and 12-month price trends anchored to SSB and Eiendom Norge.",
+      "Displays indicative district averages per m² internal floor area (BRA-i) for homes and indicative regional m² averages for cabins, alongside indicative days-to-sell (calibrated to Eiendom Norge city/regional benchmarks) and 12-month price trends anchored to SSB and Eiendom Norge.",
     disclaimerNo:
       "Bydelssnittene er veiledende og erstatter ikke en konkret verdivurdering. Offisiell omsetningstid fra Eiendom Norge måles på by- og regionnivå; bydelstallene er veiledende estimater som varierer med sesong og boligtype (leiligheter selges ofte raskere enn eneboliger).",
     disclaimerEn:
@@ -148,16 +146,16 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     faqs: [
       {
-        qNo: "Hva er forskjellen på m²-pris for bolig (BRA-i) og tomtepris per m²?",
-        aNo: "Boligpris per m² beregnes av boligens interne bruksareal (BRA-i) og inkluderer både tomt, byggekostnad og infrastruktur. Tomtepris per m² gjelder selve grunnarealet (tomtearealet) på en regulert boligtomt — ofte mellom 5 000 og 28 000 kr/m² avhengig av by og regulering.",
-        qEn: "What is the difference between house price per m² (BRA-i) and land price per m²?",
-        aEn: "House price per m² is measured per m² of indoor floor area (BRA-i) and reflects building plus land. Land price per m² refers to total plot area for regulated residential land — typically 5,000–28,000 kr/m² depending on city and zoning.",
+        qNo: "Hva er forskjellen på bydelssnitt for bolig (BRA-i) og regionssnitt for hytte?",
+        aNo: "Boligpris per m² beregnes av boligens interne bruksareal (BRA-i) i den konkrete bydelen. Hytter omsettes i større fjell- og kystmarkeder, og vises derfor som veiledende regionssnitt per m² basert på Eiendom Norge sin fritidsboligstatistikk.",
+        qEn: "What is the difference between district home price per m² (BRA-i) and regional cabin price per m²?",
+        aEn: "Home price per m² is measured per m² of indoor floor area (BRA-i) at district level. Cabins trade across broader mountain and coastal regions and are shown as indicative regional benchmarks per m².",
       },
       {
-        qNo: "Kan en bolig med god tomt selges høyere enn bydelssnittet?",
-        aNo: "Ja. Solrike tomter, utsikt, oppgradert standard og godkjent utleiedel gir ofte 15–25 % høyere kvadratmeterpris enn gjennomsnittet i bydelen.",
+        qNo: "Kan en bolig med gode solforhold selges høyere enn bydelssnittet?",
+        aNo: "Ja. Solrik beliggenhet, utsikt, oppgradert standard og godkjent utleiedel gir ofte 15–25 % høyere kvadratmeterpris enn gjennomsnittet i bydelen.",
         qEn: "Can my property sell above the district average?",
-        aEn: "Yes. Sunny plots, views, upgraded finishes, or an approved rental unit frequently achieve 15–25% above the district average.",
+        aEn: "Yes. Sunny exposure, views, upgraded finishes, or an approved rental unit frequently achieve 15–25% above the district average.",
       },
       {
         qNo: "Hvorfor skiller en lokal verdivurdering seg ofte fra automatiske m²-estimater?",
@@ -197,7 +195,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Hva trekkes fra før pengene kommer på konto?",
     guideBodyNo:
-      "Ved boligsalg i Norge i 2026 trekkes pantelån, meglerprovisjon (typisk 1,0–3,6 % eller fastpris), tilrettelegging, annonsering, tilstandsrapport (10 000–18 000 kr) og eventuell valgfri boligselgerforsikring før oppgjøret utbetales. Kjøper betaler alltid 2,5 % dokumentavgift, og salget er skattefritt hvis du oppfyller 12 av 24 måneders botid. Eventuell 22 % gevinstskatt gjelder kun ved manglende botid, sekundærbolig eller ubebygd tomt. Fordi selv små utslag i salgspris slår rett ut i fri egenkapital, lønner det seg å hente inn en lokal verdivurdering og sammenligne 2–3 meglertilbud før du planlegger neste boligkjøp.",
+      "Ved boligsalg i Norge i 2026 trekkes pantelån, meglerprovisjon (typisk 1,0–3,6 % eller fastpris), tilrettelegging, annonsering, tilstandsrapport (10 000–18 000 kr) og eventuell valgfri boligselgerforsikring før oppgjøret utbetales. Kjøper betaler alltid 2,5 % dokumentavgift, og salget er skattefritt hvis du oppfyller 12 av 24 måneders botid. Eventuell 22 % gevinstskatt gjelder kun ved manglende botid, sekundærbolig eller skattepliktig hytte. Fordi selv små utslag i salgspris slår rett ut i fri egenkapital, lønner det seg å hente inn en lokal verdivurdering og sammenligne 2–3 meglertilbud før du planlegger neste boligkjøp.",
     guideHeadingEn: "What is deducted before sale proceeds reach your bank?",
     guideBodyEn:
       "During Norwegian property settlement (oppgjør), existing registered mortgages are paid off first, followed by negotiated broker commission (typically 1.0%–2.25% or fixed fee), onboarding, marketing, settlement, technical inspection report, and optional seller insurance. The remaining balance is paid out — normally tax-free if you meet the 12-of-24-month residency rule.",
@@ -205,7 +203,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     dataSourceEn: "Based on Forbrukerrådet, Norwegian brokerage fee schedules (2025/2026), Propr, Kartverket, and Skatteetaten (22%).",
     referenceYear: "2026",
     methodologyNo:
-      "Netto utbetalt = forventet salgspris − meglerkostnad (justerbar provisjon/pakke eller selge-selv-nivå) − tilstandsrapport og offentlige gebyrer − eventuell valgfri boligselgerforsikring − beregnet gevinstskatt (kun ved sekundærbolig/tomt) − innfrielse av restlån.",
+      "Netto utbetalt = forventet salgspris − meglerkostnad (justerbar provisjon/pakke eller selge-selv-nivå) − tilstandsrapport og offentlige gebyrer − eventuell valgfri boligselgerforsikring − beregnet gevinstskatt (kun ved sekundærbolig / skattepliktig hytte) − innfrielse av restlån.",
     methodologyEn:
       "Net proceeds = expected sale price − brokerage/selling costs (adjustable commission and package) − inspection report & public clearance fees − optional seller liability insurance − estimated capital gains tax (non-exempt sales only) − mortgage payoff.",
     disclaimerNo:
@@ -241,7 +239,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     faqs: [
       {
         qNo: "Betaler selger dokumentavgift ved salg i Norge?",
-        aNo: "Nei. Dokumentavgiften på 2,5 % betales alltid av kjøper ved kjøp av selveierbolig eller tomt — ikke av selger.",
+        aNo: "Nei. Dokumentavgiften på 2,5 % betales alltid av kjøper ved kjøp av selveierbolig eller hytte — ikke av selger.",
         qEn: "Does the seller pay the 2.5% stamp duty in Norway?",
         aEn: "No. The 2.5% document fee (dokumentavgift) is always paid by the buyer on freehold properties, never the seller.",
       },
@@ -261,97 +259,10 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     relatedSlugs: ["broker-fee", "capital-gains-tax", "bridge-loan"],
   },
   {
-    slug: "land-buildability",
-    path: "/verktoy/tomtedeling",
-    source: "land",
-    category: "value-land",
-    iconKey: "land",
-    shortTitleNo: "Tomtedeling & BYA/BRA",
-    shortTitleEn: "Land Buildability & BYA",
-    titleNo: "Kalkulator for tomtedeling og utbyggingspotensial",
-    titleEn: "Land Buildability & Division Estimator",
-    descNo:
-      "Finn ut om tomten din kan deles i flere parseller eller bygges ut etter norsk regulering (småhusplan / %-BYA, rekkehus eller lavblokk).",
-    descEn:
-      "Estimate plot subdivision potential and buildable floor area (BRA) under Norwegian small-house BYA, townhouse, low-rise, or mixed-use zoning.",
-    controlHintNo: "Velg tomtestørrelse, reguleringstype (Småhus / Tett / Lavblokk) og kommune",
-    controlHintEn: "Select plot size, zoning class (Small-house / Townhouse / Low-rise) & city",
-    sampleMetricNo: "+15 % – +50 %",
-    sampleMetricEn: "+15% – +50%",
-    seoTitleNo: "Tomtedeling og BYA/BRA kalkulator 2026 | VurderBoligen",
-    seoDescNo:
-      "Sjekk om tomten din kan fradeles eller selges til utbygger i 2026. Beregn parseller, utbyggbar BRA og tomteverdi etter norske BYA-regler.",
-    seoKeywordsNo: [
-      "tomtedeling kalkulator",
-      "selge tomt til utbygger",
-      "utbyggingspotensial tomt",
-      "fradele tomt verdi",
-      "bya bra kalkulator",
-    ],
-    guideHeadingNo: "Hva avgjør utbyggingspotensialet på en norsk boligtomt?",
-    guideBodyNo:
-      "Har du en enebolig på stor tomt (over 1 000–1 200 m²), kan fradeling eller salg til utbygger ofte gi 15–50 % høyere samlet pris enn ved et vanlig boligsalg i 2026. Utbyggingspotensialet styres av Plan- og bygningsloven og kommunens reguleringsplan, inkludert tillatt %-BYA (f.eks. 18 % BYA og 60 % grøntareal i Oslos småhusplan S-4220) og typisk 600–800 m² per parsell. Husk at eventuell gevinst ved salg av ubebygd, fradelt tomt alltid beskattes med 22 %, mens salg av hele boligeiendommen kan være skattefritt ved oppfylt botid. Få alltid en lokal megler eller tomtespesialist til å vurdere netto gevinst etter skatt før du søker om fradeling.",
-    guideHeadingEn: "What determines development potential on a Norwegian residential plot?",
-    guideBodyEn:
-      "An older detached home on a large plot (typically over 1,000–1,200 m²) may hold significant subdivision or developer value. Under Norway's Planning and Building Act, local zoning plans govern permitted footprint (%-BYA), floor area (BRA), height, and outdoor space. For example, Oslo's revised Small-House Plan limits footprint to 18% BYA with 60% green space.",
-    dataSourceNo: "Basert på Plan- og bygningsloven, DiBK (TEK17), kommunale småhusplaner (bl.a. Oslo 18 % BYA) og lokale tomtepriser.",
-    dataSourceEn: "Based on Norway's Planning and Building Act, DiBK (TEK17), municipal small-house zoning (incl. Oslo 18% BYA), and local land benchmarks.",
-    referenceYear: "2026",
-    methodologyNo:
-      "Beregner veiledende antall parseller ut fra typiske norske minstekrav (600–800 m² per eneboligtomt), estimert utbyggbar BRA (tomteareal × utnyttelsesfaktor) og indikativ råtomtverdi ut fra kommunens lokale m²-pris for boligtomt.",
-    methodologyEn:
-      "Estimates indicative parcel count from typical Norwegian minimum plot rules (600–800 m² per detached lot), buildable BRA (plot area × density factor), and indicative raw plot value using municipal land m² benchmarks.",
-    disclaimerNo:
-      "Veiledende estimat. Faktisk rett til fradeling og utnyttelsesgrad avhenger alltid av gjeldende reguleringsplan, kommuneplanens arealdel, avkjørsel, terreng/støy, naturmangfold og vann-/avløpskapasitet. Sjekk alltid med plan- og bygningsetaten i din kommune.",
-    disclaimerEn:
-      "Indicative estimate only. Actual subdivision and buildable density always depend on binding municipal zoning plans, road access, terrain, and water/sewer capacity. Always verify with your municipality's planning office.",
-    sources: [
-      {
-        name: "Lovdata (Plan- og bygningsloven)",
-        detailNo: "Lovverk for reguleringsplan, fradeling og utnyttelsesgrad",
-        detailEn: "Statutory rules for zoning plans, subdivision, and building density",
-        url: "https://lovdata.no/dokument/NL/lov/2008-06-27-71",
-      },
-      {
-        name: "DiBK (TEK17 / Grad av utnytting)",
-        detailNo: "Norske beregningsregler for %-BYA, BRA og etasjeantall",
-        detailEn: "Official Norwegian calculation rules for %-BYA and BRA floor area",
-        url: "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17",
-      },
-      {
-        name: "Kartverket",
-        detailNo: "Fradeling av grunneiendom, oppmåling og matrikkel",
-        detailEn: "Land subdivision, surveying, and Norwegian cadastre rules",
-        url: "https://www.kartverket.no/eiendom/dele-eller-endre-eiendom",
-      },
-    ],
-    faqs: [
-      {
-        qNo: "Hvor stor må en tomt være for å kunne fradeles i Norge?",
-        aNo: "Mange norske kommuner opererer med 600–800 m² per eneboligtomt (eller noe mindre for tomannsbolig/rekkehus), men lokale reguleringsplaner som Oslos småhusplan (18 % BYA og 60 % grøntareal) styrer eksakte krav.",
-        qEn: "How large must a plot be to subdivide in Norway?",
-        aEn: "Many municipalities require 600–800 m² per detached plot (less for duplexes/townhouses), subject to local zoning such as Oslo's small-house plan (18% BYA and 60% green space).",
-      },
-      {
-        qNo: "Er salg av fradelt tomt skattepliktig?",
-        aNo: "Ja, salg av ubebygd tomt utløser som hovedregel 22 % gevinstskatt (Skatteloven § 9-3). Sammenlign alltid netto etter skatt mot skattefritt salg av hele boligeiendommen.",
-        qEn: "Is selling a subdivided land plot taxed?",
-        aEn: "Yes, selling an unbuilt land parcel generally triggers 22% capital gains tax. Always compare net after-tax proceeds against selling the entire primary home tax-free.",
-      },
-      {
-        qNo: "Lønner det seg å fradele selv eller selge hele eiendommen samlet?",
-        aNo: "Å selge hele boligeiendommen samlet kan være 100 % skattefritt hvis du oppfyller 12 av 24 måneders botid, mens en fradelt tomt utløser 22 % gevinstskatt og saksbehandlingstid. En lokal megler med erfaring fra tomtesalg kan gi deg en uforpliktende verdivurdering av begge alternativene før du bestemmer deg.",
-        qEn: "Should I subdivide the plot myself or sell the entire property together?",
-        aEn: "Selling the entire property together can be 100% tax-free if you meet the 12-of-24-month residency rule, whereas a subdivided plot triggers 22% tax and municipal processing time. A local broker experienced in development plots can give you a free valuation of both options before you decide.",
-      },
-    ],
-    relatedSlugs: ["capital-gains-tax", "price-per-m2", "ground-lease"],
-  },
-  {
     slug: "inherited-property",
     path: "/verktoy/arvet-bolig",
     source: "inheritance",
-    category: "value-land",
+    category: "value-family",
     iconKey: "inheritance",
     shortTitleNo: "Arv og familieoppgjør",
     shortTitleEn: "Inherited Property",
@@ -548,7 +459,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     sampleMetricEn: "0 kr tax",
     seoTitleNo: "Gevinstskatt bolig kalkulator (2026) | VurderBoligen",
     seoDescNo:
-      "Beregn 22 % gevinstskatt eller sjekk om bolig, sekundærbolig, hytte eller tomt kan selges skattefritt i 2026. Test 12/24 mnd og 5/8 år regler.",
+      "Beregn 22 % gevinstskatt eller sjekk om bolig, sekundærbolig eller hytte kan selges skattefritt i 2026. Test 12/24 mnd og 5/8 år regler.",
     seoKeywordsNo: [
       "skatt ved salg av bolig kalkulator",
       "bo- og eiertid kalkulator",
@@ -558,10 +469,10 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Reglene for skattefritt salg av bolig og hytte i Norge",
     guideBodyNo:
-      "I Norge i 2026 er salg av egen bolig 100 % skattefritt dersom du har eid den over 12 måneder og bodd der minst 12 av de siste 24 månedene før budaksept (Skatteloven § 9-3). For fritidsbolig er kravet 5 av de siste 8 årene. Uten oppfylt botid, eller ved sekundærbolig og tomt, betaler du 22 % skatt på netto gevinst. Husk at meglerhonorar, tilstandsrapport, tidligere dokumentavgift (2,5 %) og dokumenterte påkostninger reduserer skattegrunnlaget direkte. Innhent gjerne en uforpliktende lokal verdivurdering tidlig så du kjenner forventet salgspris og skatteregning før du velger salgstidspunkt.",
+      "I Norge i 2026 er salg av egen bolig 100 % skattefritt dersom du har eid den over 12 måneder og bodd der minst 12 av de siste 24 månedene før budaksept (Skatteloven § 9-3). For fritidsbolig er kravet 5 av de siste 8 årene. Uten oppfylt botid, eller ved sekundærbolig og skattepliktig hytte, betaler du 22 % skatt på netto gevinst. Husk at meglerhonorar, tilstandsrapport, tidligere dokumentavgift (2,5 %) og dokumenterte påkostninger reduserer skattegrunnlaget direkte. Innhent gjerne en uforpliktende lokal verdivurdering tidlig så du kjenner forventet salgspris og skatteregning før du velger salgstidspunkt.",
     guideHeadingEn: "Rules for tax-free home and cabin sales in Norway",
     guideBodyEn:
-      "Primary residences sell 100% tax-free if you owned the home for >12 months AND lived in it for at least 12 of the last 24 months prior to accepting a bid. Cabins require ownership and personal use in 5 of the last 8 years. Secondary homes and plots incur 22% tax on net gain after purchase costs, sale fees, and documented upgrades (påkostninger).",
+      "Primary residences sell 100% tax-free if you owned the home for >12 months AND lived in it for at least 12 of the last 24 months prior to accepting a bid. Cabins require ownership and personal use in 5 of the last 8 years. Secondary homes and non-exempt cabins incur 22% tax on net gain after purchase costs, sale fees, and documented upgrades (påkostninger).",
     dataSourceNo: "Basert på Skatteloven §§ 9-3 og 9-4 og Skatteetatens gjeldende 22 %-sats (2026).",
     dataSourceEn: "Based on Norwegian Tax Act §§ 9-3 & 9-4 and Skatteetaten's 22% rate (2026).",
     referenceYear: "2026",
@@ -576,8 +487,8 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     sources: [
       {
         name: "Skatteetaten",
-        detailNo: "Skatt ved salg av bolig, sekundærbolig, fritidsbolig og tomt (22 %, 2026)",
-        detailEn: "Official tax rules for selling homes, cabins, and land in Norway (22%, 2026)",
+        detailNo: "Skatt ved salg av bolig, sekundærbolig og fritidsbolig (22 %, 2026)",
+        detailEn: "Official tax rules for selling homes and cabins in Norway (22%, 2026)",
         url: "https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/bolig-og-eiendeler/bolig-eiendom-tomt/salg/",
       },
       {
@@ -613,7 +524,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     slug: "partner-buyout",
     path: "/verktoy/kjope-ut-samboer",
     source: "partner-buyout",
-    category: "value-land",
+    category: "value-family",
     iconKey: "partner-buyout",
     isNew: true,
     shortTitleNo: "Kjøpe ut samboer",
@@ -977,7 +888,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     slug: "property-tax",
     path: "/verktoy/eiendomsskatt",
     source: "property-tax",
-    category: "value-land",
+    category: "value-family",
     iconKey: "property-tax",
     isNew: true,
     shortTitleNo: "Eiendomsskatt",
@@ -1097,17 +1008,17 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Slik sparer du på dokumentavgift ved boligbytte",
     guideBodyNo:
-      "Ved kjøp av brukt selveierbolig eller tomt i Norge i 2026 betaler kjøper 2,5 % dokumentavgift til staten på hele kjøpesummen, pluss Kartverkets tinglysingsgebyr på 545 kr per dokument og 260 kr for pantattest (1 350 kr med lån). Borettslag har 0 kr i dokumentavgift, og for nybygg beregnes 2,5 % kun på tomteverdien. Selger betaler aldri dokumentavgift, men må dekke eierskiftegebyr i borettslag etter burettslagslova § 4-6. Planlegger du boligbytte, bør du få en gratis lokal verdivurdering av nåværende bolig samtidig som du regner på kjøpsomkostningene på den nye.",
+      "Ved kjøp av brukt selveierbolig eller hytte i Norge i 2026 betaler kjøper 2,5 % dokumentavgift til staten på hele kjøpesummen, pluss Kartverkets tinglysingsgebyr på 545 kr per dokument og 260 kr for pantattest (1 350 kr med lån). Borettslag har 0 kr i dokumentavgift, og for nybygg beregnes 2,5 % kun på grunnverdien. Selger betaler aldri dokumentavgift, men må dekke eierskiftegebyr i borettslag etter burettslagslova § 4-6. Planlegger du boligbytte, bør du få en gratis lokal verdivurdering av nåværende bolig samtidig som du regner på kjøpsomkostningene på den nye.",
     guideHeadingEn: "How stamp duty differs across Norwegian property types",
     guideBodyEn:
-      "Resale freehold homes carry a 2.5% state document fee on the full purchase price. Co-op homes (borettslag) carry 0 kr stamp duty, and newly constructed homes only charge 2.5% on the underlying land share. Kartverket's unified 2026 registration fee is 545 kr per document (electronic & paper, freehold & borettslag), plus 260 kr for the mortgage certificate (pantattest).",
+      "Resale freehold homes and cabins carry a 2.5% state document fee on the full purchase price. Co-op homes (borettslag) carry 0 kr stamp duty, and newly constructed homes only charge 2.5% on the underlying site value. Kartverket's unified 2026 registration fee is 545 kr per document (electronic & paper, freehold & borettslag), plus 260 kr for the mortgage certificate (pantattest).",
     dataSourceNo: "Kartverkets offisielle 2026-satser: 2,5 % dokumentavgift, 545 kr per tinglysing og 260 kr pantattest.",
     dataSourceEn: "Official Kartverket 2026 rates: 2.5% document fee, 545 kr per filing, and 260 kr mortgage certificate (pantattest).",
     referenceYear: "2026",
     methodologyNo:
-      "Summerer statlig dokumentavgift (2,5 % av kjøpesum for brukt selveier, 2,5 % av tomteandel for nybygg, 0 kr for borettslag), Kartverkets 2026-gebyrer (545 kr skjøte/andel + 545 kr pantedokument + 260 kr pantattest = 1 350 kr), eventuelt forkjøpsrettsgebyr og valgfri boligkjøperforsikring.",
+      "Summerer statlig dokumentavgift (2,5 % av kjøpesum for brukt selveier, 2,5 % av grunnverdi for nybygg, 0 kr for borettslag), Kartverkets 2026-gebyrer (545 kr skjøte/andel + 545 kr pantedokument + 260 kr pantattest = 1 350 kr), eventuelt forkjøpsrettsgebyr og valgfri boligkjøperforsikring.",
     methodologyEn:
-      "Sums 2.5% state stamp duty (full price on resale freehold, land share on new-builds, 0 kr on co-ops), Kartverket 2026 fees (545 kr deed + 545 kr mortgage + 260 kr pantattest = 1,350 kr), optional preemption fee, and optional buyer legal insurance.",
+      "Sums 2.5% state stamp duty (full price on resale freehold, site value on new-builds, 0 kr on co-ops), Kartverket 2026 fees (545 kr deed + 545 kr mortgage + 260 kr pantattest = 1,350 kr), optional preemption fee, and optional buyer legal insurance.",
     disclaimerNo:
       "Dokumentavgift (2,5 %), tinglysingsgebyr (545 kr/dok) og pantattest (260 kr) er faste offentlige 2026-satser. Eierskiftegebyr i borettslag betales av selger (burettslagslova § 4-6), mens ev. forkjøpsrettsgebyr og valgfri boligkjøperforsikring varierer mellom borettslag og forsikringsselskaper.",
     disclaimerEn:
@@ -1160,7 +1071,8 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     source: "cabin-cost",
     category: "cabin-energy",
     iconKey: "cabin-cost",
-    isNew: true,
+    featured: true,
+    isNew: false,
     shortTitleNo: "Hyttekostnad & Salg",
     shortTitleEn: "Cabin Cost & Sale",
     titleNo: "Hva koster hytta deg egentlig?",
@@ -1184,10 +1096,10 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Hva koster egentlig en norsk hytte per bruksdøgn?",
     guideBodyNo:
-      "En gjennomsnittlig norsk hytte til 3–4 mill. kr koster ofte 90 000–160 000 kr i året — eller 3 000–5 000 kr per bruksdøgn — i 2026 når lånerente (ca. 5,35 % etter 22 % skattefradrag), strøm (Norgespris 50 øre/kWh opptil 1 000 kWh/mnd + nettleie), kommunale avgifter, brøyting, feste og 0,5 % vedlikehold regnes med. Etter Skatteloven § 9-3 (4) kan hytta selges 100 % skattefritt når du har eid og brukt den i minst 5 av de siste 8 årene. Brukes hytta under 25 døgn i året, kan en uforpliktende verdivurdering fra en lokal hyttemegler vise hvor mye kapital du kan frigjøre.",
+      "En gjennomsnittlig norsk hytte til 3–4 mill. kr koster ofte 90 000–160 000 kr i året — eller 3 000–5 000 kr per bruksdøgn — i 2026 når lånerente (ca. 5,35 % etter 22 % skattefradrag), strøm (Norgespris 50 øre/kWh opptil 1 000 kWh/mnd + nettleie), kommunale avgifter, brøyting, forsikring og 0,5 % vedlikehold regnes med. Etter Skatteloven § 9-3 (4) kan hytta selges 100 % skattefritt når du har eid og brukt den i minst 5 av de siste 8 årene. Brukes hytta under 25 døgn i året, kan en uforpliktende verdivurdering fra en lokal hyttemegler vise hvor mye kapital du kan frigjøre.",
     guideHeadingEn: "What does a Norwegian cabin really cost per night used?",
     guideBodyEn:
-      "Dividing mortgage interest (~5.35% 2026 average after 22% tax relief), power & grid fees (including Norway's Norgespris cabin scheme at 50 øre/kWh incl. VAT up to 1,000 kWh/mo + grid fee), municipal charges, snow plowing, ground lease, insurance, and realistic upkeep (~0.5%/yr) by 20–35 nights reveals the true per-night cost. Under Tax Act § 9-3 (4), cabins owned and used 5 of the last 8 years sell 100% tax-free.",
+      "Dividing mortgage interest (~5.35% 2026 average after 22% tax relief), power & grid fees (including Norway's Norgespris cabin scheme at 50 øre/kWh incl. VAT up to 1,000 kWh/mo + grid fee), municipal charges, snow plowing, insurance, and realistic upkeep (~0.5%/yr) by 20–35 nights reveals the true per-night cost. Under Tax Act § 9-3 (4), cabins owned and used 5 of the last 8 years sell 100% tax-free.",
     dataSourceNo: "Basert på Skatteloven § 9-3 (4), SSB boliglånsrente (2026), Norgespris for fritidsbolig og norske driftsestimater.",
     dataSourceEn: "Based on Tax Act § 9-3 (4), SSB 2026 mortgage rates, Norway's cabin Norgespris power scheme, and operating benchmarks.",
     referenceYear: "2026",
@@ -1196,9 +1108,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     methodologyEn:
       "Separates direct annual cash outlay (fixed expenses + mortgage interest after 22% tax relief + ~0.5%/yr maintenance) from total economic cost including optional equity opportunity cost, divided by annual nights used.",
     disclaimerNo:
-      "Veiledende estimat. Faste hyttekostnader varierer stort etter beliggenhet (høyfjell vs. kyst), størrelse, helårsvei/brøyting, festeavgift, kommunal eiendomsskatt og grad av egeninnsats på vedlikehold.",
+      "Veiledende estimat. Faste hyttekostnader varierer stort etter beliggenhet (høyfjell vs. kyst), størrelse, helårsvei/brøyting, kommunal eiendomsskatt og grad av egeninnsats på vedlikehold.",
     disclaimerEn:
-      "Indicative estimate. Cabin expenses vary widely by mountain vs. coastal location, size, winter road plowing, ground lease, local property tax, and DIY maintenance.",
+      "Indicative estimate. Cabin expenses vary widely by mountain vs. coastal location, size, winter road plowing, local property tax, and DIY maintenance.",
     sources: [
       {
         name: "Skatteetaten (Fritidsbolig)",
@@ -1234,12 +1146,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       },
       {
         qNo: "Hvorfor bør jeg få en lokal verdivurdering før jeg vurderer å selge hytta?",
-        aNo: "Hyttepriser varierer kraftig mellom ulike fjell- og kystområder, der solforhold, helårsvei, avstand til løyper eller sjø og festetomt gir store utslag. En gratis verdivurdering fra en lokal megler viser reell salgsverdi slik at du kan veie årlige eierkostnader mot frigjort kapital.",
+        aNo: "Hyttepriser varierer kraftig mellom ulike fjell- og kystområder, der solforhold, helårsvei, avstand til løyper eller sjø og teknisk standard gir store utslag. En gratis verdivurdering fra en lokal megler viser reell salgsverdi slik at du kan veie årlige eierkostnader mot frigjort kapital.",
         qEn: "Why get a local valuation before deciding whether to sell a cabin?",
-        aEn: "Cabin values vary sharply across mountain and coastal regions depending on sunlight, year-round road access, trails or shoreline, and leasehold terms. A free valuation from a local broker shows real market value so you can weigh annual upkeep against unlocked equity.",
+        aEn: "Cabin values vary sharply across mountain and coastal regions depending on sunlight, year-round road access, trails or shoreline, and condition. A free valuation from a local broker shows real market value so you can weigh annual upkeep against unlocked equity.",
       },
     ],
-    relatedSlugs: ["capital-gains-tax", "ground-lease", "property-tax"],
+    relatedSlugs: ["capital-gains-tax", "property-tax", "price-per-m2"],
   },
   {
     slug: "energy-rating",
@@ -1327,93 +1239,6 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       },
     ],
     relatedSlugs: ["sell-as-is", "cabin-cost", "price-per-m2"],
-  },
-  {
-    slug: "ground-lease",
-    path: "/verktoy/tomtefeste",
-    source: "ground-lease",
-    category: "value-land",
-    iconKey: "ground-lease",
-    isNew: true,
-    shortTitleNo: "Tomtefeste & Innløsning",
-    shortTitleEn: "Ground Lease Buyout",
-    titleNo: "Kalkulator for tomtefeste og innløsning (Festeavgift)",
-    titleEn: "Ground Lease (Tomtefeste) & Buyout Calculator",
-    descNo:
-      "Beregn lovfestet innløsningssum for festetomt (25× festeavgift eller 40 % råtomt), høyestebeløp 2026 (16 060 kr/daa) og omkostninger.",
-    descEn:
-      "Calculate statutory Norwegian leasehold buyout (25× rent or 40% raw plot value), 2026 engangsløft cap (16,060 kr/dekar), and filing costs.",
-    controlHintNo: "Juster årlig festeavgift, råtomtverdi og innløsningsregel",
-    controlHintEn: "Slide annual ground rent, raw plot value & buyout rule",
-    sampleMetricNo: "375 000 kr innløsning",
-    sampleMetricEn: "375 000 kr buyout",
-    seoTitleNo: "Tomtefeste & innløsning kalkulator 2026 | VurderBoligen",
-    seoDescNo:
-      "Beregn lovfestet innløsningssum for festetomt (25× festeavgift eller 40 % råtomt) og 2026-høyestebeløp (16 060 kr/daa). Sjekk om du bør innløse.",
-    seoKeywordsNo: [
-      "tomtefeste kalkulator",
-      "innløsning av festetomt kalkulator",
-      "festeavgift kalkulator 2026",
-      "selge bolig på festetomt",
-    ],
-    guideHeadingNo: "Reglene for innløsning av festetomt før bolig- eller hyttesalg",
-    guideBodyNo:
-      "Etter Tomtefesteloven §§ 32 og 37 kan du kreve innløsning av festetomt etter 30 år — deretter hvert 2. år for bolig og hvert 10. år for hytte — med 1 års skriftlig varsel (§ 36). Hovedregelen er 25× KPI-regulert festeavgift (maks 16 060 kr/daa i 2026) eller 40 % råtomtverdi på tidsbegrensede avtaler. I tillegg kommer 2,5 % dokumentavgift og 545 kr i tinglysingsgebyr per dokument. Siden eiertomt ofte utvider kjøpergruppen og reduserer prisavslag i budrunden, bør du be en lokal megler vurdere verdiøkningen av innløsning mot kostnaden før salg.",
-    guideHeadingEn: "Statutory rules for buying out a Norwegian leased plot before selling",
-    guideBodyEn:
-      "Under Norway's Ground Lease Act § 32, lessees may demand buyout after 30 years — and subsequently every 2 years for homes or every 10 years for cabins (with 1-year written notice under § 36). The default formula (§ 37) is 25× regulated annual rent (subject to the § 15 engangsløft cap of ~16,060 kr/dekar in 2026, applying even under 1 dekar). Landlords on fixed-term leases may instead demand 40% of raw unimproved plot value, while indefinite non-terminable leases are strictly 25×.",
-    dataSourceNo: "I tråd med Tomtefesteloven §§ 15, 32, 36 og 37, SSB KPI (maks 16 060 kr/daa i 2026) og Kartverket (545 kr).",
-    dataSourceEn: "Aligned with Ground Lease Act §§ 15, 32, 36, 37, SSB CPI (16,060 kr/dekar 2026 cap), and Kartverket (545 kr).",
-    referenceYear: "2026",
-    methodologyNo:
-      "Beregner KPI-regulert festeavgift, sammenligner 25× oppregulert festeavgift (hovedregel) mot 40 % av råtomtverdi (kun tidsbegrenset feste), og legger til 2,5 % dokumentavgift og Kartverkets 2026-tinglysingsgebyr (545 kr per dokument).",
-    methodologyEn:
-      "Computes CPI-adjusted ground rent, compares 25× regulated rent against 40% raw plot value (fixed-term leases only), and adds 2.5% stamp duty plus Kartverket's 2026 registration fees (545 kr per document).",
-    disclaimerNo:
-      "Veiledende beregning. Endelig innløsningssum avhenger av festekontraktens ordlyd, om engangsløft er gjennomført tidligere, fradrag for festers egne påkostninger på tomten og eventuelt skjønn. Krav må sendes skriftlig minst 1 år før innløsningstiden (§ 36).",
-    disclaimerEn:
-      "Indicative calculation. Final buyout price depends on contract terms, prior rent lifts, deductions for lessee-funded site improvements, and potential valuation appraisal. Notice must be sent at least 1 year in advance (§ 36).",
-    sources: [
-      {
-        name: "Lovdata (Tomtefesteloven)",
-        detailNo: "§§ 15 (KPI / høyestebeløp), 32 (30 år / 2 år / 10 år), 36 (1 års varsel) og 37 (25× / 40 %)",
-        detailEn: "Ground Lease Act §§ 15, 32, 36, and 37 governing rent caps and buyout formulas",
-        url: "https://lovdata.no/dokument/NL/lov/1996-12-20-106",
-      },
-      {
-        name: "SSB (Konsumprisindeksen)",
-        detailNo: "KPI-grunnlag for regulering av festeavgift og 2026-høyestebeløp (16 060 kr/dekar)",
-        detailEn: "CPI benchmark for rent adjustments and 2026 max cap (16,060 kr/dekar)",
-        url: "https://www.ssb.no/priser-og-prisindekser/konsumpriser/statistikk/konsumprisindeksen",
-      },
-      {
-        name: "Kartverket",
-        detailNo: "2,5 % dokumentavgift og 545 kr tinglysingsgebyr ved innløsning",
-        detailEn: "2.5% stamp duty and 545 kr deed registration fee upon buyout",
-        url: "https://www.kartverket.no/eiendom/tinglysing/tinglysingsgebyr",
-      },
-    ],
-    faqs: [
-      {
-        qNo: "Hva er høyestebeløpet for festeavgift i 2026?",
-        aNo: "Maksimal årlig festeavgift ved engangsløft etter Tomtefesteloven § 15 er KPI-regulert fra 9 000 kr (2002) til ca. 16 060 kr per dekar (1 000 m²) i 2026 — og beløpet gjelder fullt ut også for tomter under 1 dekar.",
-        qEn: "What is the statutory ground rent cap per dekar in 2026?",
-        aEn: "The Tomtefesteloven § 15 engangsløft cap is CPI-indexed from 9,000 kr (2002) to ~16,060 kr per dekar (1,000 m²) in 2026, applying in full even to plots smaller than 1 dekar.",
-      },
-      {
-        qNo: "Når kan jeg kreve innløsning — og når må kravet sendes?",
-        aNo: "Når festetiden har vart i 30 år kan du kreve innløsning, og deretter hvert 2. år for boligtomt og hvert 10. år for fritidstomt (§ 32). Skriftlig krav må normalt være mottatt av bortfester minst 1 år før innløsningstidspunktet (§ 36).",
-        qEn: "When can I buy out a leased plot, and what is the notice deadline?",
-        aEn: "You can claim buyout after 30 years, then every 2 years for homes or every 10 years for cabins (§ 32). Written notice must generally be delivered at least 1 year before the milestone (§ 36).",
-      },
-      {
-        qNo: "Lønner det seg å innløse festetomten før jeg selger boligen eller hytta?",
-        aNo: "Ofte ja, særlig når 25× festeavgift gir en lavere innløsningssum enn verdiøkningen en selveiertomt gir i budrunden. Husk 1 års varslingsfrist (§ 36), og be en lokal megler om en uforpliktende verdivurdering med og uten festetomt før du sender krav til bortfester.",
-        qEn: "Does it pay off to buy out a leased plot before selling a home or cabin?",
-        aEn: "Often yes, especially when 25× ground rent yields a buyout cost lower than the resale premium of a freehold plot. Remember the 1-year notice deadline (§ 36), and ask a local broker for a free valuation with and without the lease before filing.",
-      },
-    ],
-    relatedSlugs: ["land-buildability", "cabin-cost", "price-per-m2"],
   },
   {
     slug: "sun-conditions",

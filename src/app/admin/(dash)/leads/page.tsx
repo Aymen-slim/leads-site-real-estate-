@@ -478,7 +478,7 @@ function LeadsInner() {
             >
               <option value="">All types</option>
               <option value="house">House / Villa</option>
-              <option value="land">Plot of Land</option>
+              <option value="cabin">Cabin (Hytte)</option>
               <option value="apartment">Apartment</option>
             </select>
           </div>

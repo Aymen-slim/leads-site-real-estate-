@@ -109,7 +109,6 @@ function SellerFunnelInner({
 
     if (
       paramType === "house" ||
-      paramType === "land" ||
       paramType === "apartment" ||
       paramType === "cabin"
     ) {
@@ -123,10 +122,6 @@ function SellerFunnelInner({
           ? lang === "no"
             ? "Hytte"
             : "Cabin"
-          : paramType === "land"
-          ? lang === "no"
-            ? "Byggetomt"
-            : "Plot of Land"
           : lang === "no"
           ? "Leilighet"
           : "Apartment";
@@ -627,8 +622,8 @@ function SellerFunnelInner({
                 <p className="text-sm font-normal text-[#292823]">
                   {currentCity.name} ({currentArea.name}) ·{" "}
                   {formatNok(
-                    propertyType === "land"
-                      ? currentArea.landPriceM2
+                    propertyType === "cabin"
+                      ? currentCity.cabinRegionPriceM2
                       : currentArea.housePriceM2
                   )}{" "}
                   / m²

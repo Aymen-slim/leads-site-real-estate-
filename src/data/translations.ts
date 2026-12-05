@@ -4,14 +4,14 @@ export type LandingVariant = "A" | "B" | "M";
 
 export const TRANSLATIONS = {
   no: {
-    brandSubtitle: "Norges selgerportal for bolig og tomt",
+    brandSubtitle: "Norges selgerportal for bolig og hytte",
     nav: {
       home: "Forside",
       sellNow: "Beregn pris / Selg",
       toolsHeader: "Gratis kalkulatorer",
       tool1Short: "Pris per m²",
       tool2Short: "Netto utbetalt",
-      tool3Short: "Tomtedeling & BYA",
+      tool3Short: "Hyttekostnad",
       tool4Short: "Arv og familieoppgjør",
       tool5Short: "Selge som den er",
     },
@@ -34,9 +34,9 @@ export const TRANSLATIONS = {
         cityLabel: "Velg by / kommune",
         areaLabel: "Velg bydel / område",
         houseM2Label: "Snittpris Enebolig / Villa",
-        landM2Label: "Snittpris Byggeklar Tomt",
+        cabinM2Label: "Snittpris Hytte (region)",
         pushCta:
-          "Hjørnetomter, god fasade mot vei eller oppgraderte boliger selges for 15 %–25 % mer. Trykk her for å beregne din eksakte pris",
+          "Boliger med god solgang, utsikt eller oppgradert standard selges for 15 %–25 % mer. Trykk her for å beregne din eksakte pris",
       },
       variantB: {
         title: "Vurderer du å selge?",
@@ -44,7 +44,7 @@ export const TRANSLATIONS = {
       },
       toolsSectionTitle: "Gratis verktøy for deg som skal selge bolig",
       toolsSectionDesc:
-        "Beregn verdi per kvadratmeter, netto utbetaling på konto, tomtepotensial eller arveoppgjør på sekunder.",
+        "Beregn verdi per kvadratmeter, netto utbetaling på konto, hyttekostnader eller arveoppgjør på sekunder.",
       openToolBtn: "Åpne kalkulator",
       ergonomicsTitle: "Veien til et godt boligsalg",
       ergonomicsDesc:
@@ -59,14 +59,14 @@ export const TRANSLATIONS = {
         selectNeighborhood: "2. Velg nabolag / bydel",
         houseCardTitle: "Enebolig / Villa — Snittpris per m²",
         houseCardNote: "Veiledende bydelssnitt per m² BRA-i basert på SSB og Eiendom Norge (2025/2026)",
-        landCardTitle: "Byggeklar tomt — Snittpris per m²",
-        landCardNote: "Veiledende tomtepris per m² tomteareal for regulert boligtomt i området",
+        cabinCardTitle: "Hytte / Fritidsbolig — Regionssnitt per m²",
+        cabinCardNote: "Veiledende regionssnitt per m² for fritidsbolig/hytte (SSB og Eiendom Norge)",
         daysLabel: "Gjennomsnittlig salgstid",
         daysUnit: "dager",
         growthLabel: "Prisvekst siste 12 mnd.",
         demandLabel: "Etterspørsel fra kjøpere",
         ctaButton:
-          "Hjørnetomter, god fasade mot vei eller oppgraderte boliger selges for 15 %–25 % mer. Trykk her for å beregne din eksakte pris",
+          "Boliger med god solgang, utsikt eller oppgradert standard selges for 15 %–25 % mer. Trykk her for å beregne din eksakte pris",
       },
       tool2: {
         title: "Finn ut hva du sitter igjen med etter skatt og gebyrer",
@@ -75,30 +75,15 @@ export const TRANSLATIONS = {
         sliderLabel: "Forventet salgspris (dra skyveknappen)",
         loanLabel: "Restlån i banken som skal innfris ved salg",
         taxFreeToggle: "Skattefri primærbolig (bodd der minst 12 av siste 24 mnd.)",
-        taxableToggle: "Sekundærbolig eller tomt (22 % skatt på beregnet gevinst)",
+        taxableToggle: "Sekundærbolig eller skattepliktig hytte (22 % skatt på beregnet gevinst)",
         grossLabel: "Forventet bruttosalgspris",
         legalFeeLabel: "Meglerprovisjon, tilrettelegging, markedsføring og oppgjør",
         regFeeLabel: "Tilstandsrapport (takstmann) og offentlige gebyrer",
-        taxFeeLabel: "Beregnet gevinstskatt (kun ved sekundærbolig / tomt)",
+        taxFeeLabel: "Beregnet gevinstskatt (sekundærbolig / skattepliktig hytte)",
         loanDeductionLabel: "Innfrielse av eksisterende boliglån",
         netResultTitle: "Estimert netto utbetalt på din konto",
         ctaButton:
           "Vil du sitte igjen med dette eksakte nettobeløpet uten å vente i månedsvis? Trykk her for å presentere eiendommen for våre klare kjøpere.",
-      },
-      tool3: {
-        title: "Kalkulator for tomtedeling og utbyggingspotensial (BYA / BRA)",
-        subtitle:
-          "Eier du en større tomt eller eldre eiendom med stor hage? Velg tomtestørrelse og norsk reguleringstype (småhusplan / %-BYA, 2–4 etasjer, rekkehus eller lavblokk) for et veiledende anslag på parseller, BRA og tomteverdi.",
-        sizeHeading: "1. Velg total tomtestørrelse",
-        zoneHeading: "2. Velg reguleringssone / utbyggingsformål",
-        cityHeading: "3. Velg kommune for prisestimat",
-        plotsResultLabel: "Anbefalt oppdeling / antall tomteparseller",
-        plotsUnit: "tomter",
-        braResultLabel: "Maksimal utbyggbar bruksflate (BRA)",
-        estimatedValueLabel: "Estimert tomteverdi ved salg til utbygger / kjøper",
-        demandBannerLabel: "Vurdering av kjøper- og utbyggerinteresse",
-        ctaButton:
-          "Utbyggere og kjøpere leter aktivt etter tomter av denne størrelsen i ditt område. Trykk her for å få et kjøpstilbud.",
       },
       tool4: {
         title: "Kalkulator for arvet eiendom og familieoppgjør",
@@ -144,7 +129,6 @@ export const TRANSLATIONS = {
       step1Title: "Hva slags eiendom vurderer du å selge?",
       step1Sub: "Velg boligtype nedenfor for å gå videre.",
       typeHouse: "Enebolig",
-      typeLand: "Byggetomt / Tomt",
       typeApt: "Leilighet",
       typeCabin: "Hytte",
       step2Title: "Hvor stor er eiendommen omtrent?",
@@ -181,14 +165,14 @@ export const TRANSLATIONS = {
     },
   },
   en: {
-    brandSubtitle: "Norway's Dedicated House & Land Seller Portal",
+    brandSubtitle: "Norway's Dedicated Home & Cabin Seller Portal",
     nav: {
       home: "Overview",
       sellNow: "Calculate Price / Sell",
       toolsHeader: "Free Calculators",
       tool1Short: "Price per m²",
       tool2Short: "Net Cash in Pocket",
-      tool3Short: "Land Buildability",
+      tool3Short: "Cabin Cost & Sale",
       tool4Short: "Inherited Property",
       tool5Short: "Sell As-Is vs. Fix",
     },
@@ -211,39 +195,39 @@ export const TRANSLATIONS = {
         cityLabel: "Select City / Municipality",
         areaLabel: "Select Neighborhood / Zone",
         houseM2Label: "Avg. Selling Price — Houses",
-        landM2Label: "Avg. Selling Price — Constructible Land",
+        cabinM2Label: "Avg. Cabin Price (Region)",
         pushCta:
-          "Corner plots, good street frontage, or renovated homes sell for 15%–25% more. Tap here to calculate your exact property price",
+          "Homes with great sunlight, views, or upgraded finishes sell for 15%–25% more. Tap here to calculate your exact property price",
       },
       variantB: {
         title: "Looking to sell?",
         cta: "Click here to connect you with the best agency in your area",
       },
-      toolsSectionTitle: "Free tools for home and land sellers",
+      toolsSectionTitle: "Free tools for home and cabin sellers",
       toolsSectionDesc:
-        "Compare neighborhood prices, net cash in pocket, land division potential, inheritance shares, or selling as-is.",
+        "Compare neighborhood prices, net cash in pocket, cabin costs, inheritance shares, or selling as-is.",
       openToolBtn: "Open Calculator",
       ergonomicsTitle: "The recipe for a great home sale",
       ergonomicsDesc:
-        "Whether you are selling a family villa, an inherited property, or a plot of land, we give you clear local market numbers and connect you with serious buyers.",
+        "Whether you are selling a family villa, an inherited property, or a cabin, we give you clear local market numbers and connect you with serious buyers.",
     },
     tools: {
       tool1: {
         title: "Instant Neighborhood \"Price per m²\" Lookup",
         subtitle:
-          "Select your City and Neighborhood from the two large menus below. The screen immediately displays the current average selling price per m² for Houses vs. Constructible Land in that zone.",
+          "Select your City and Neighborhood from the two large menus below. The screen immediately displays the current average selling price per m² for Homes & Regional Cabins.",
         selectCity: "1. Select City / Municipality",
         selectNeighborhood: "2. Select Neighborhood / Zone",
         houseCardTitle: "Houses / Villas — Average Price per m²",
         houseCardNote: "Indicative district average per m² indoor floor area (BRA-i) via SSB & Eiendom Norge (2025/2026)",
-        landCardTitle: "Constructible Land — Average Price per m²",
-        landCardNote: "Indicative plot price per m² land area for regulated residential plots in this zone",
+        cabinCardTitle: "Cabin / Holiday Home — Regional Avg. per m²",
+        cabinCardNote: "Indicative regional average per m² for cabins & holiday homes (SSB & Eiendom Norge)",
         daysLabel: "Average Days to Sell",
         daysUnit: "days",
         growthLabel: "12-Month Price Change",
         demandLabel: "Active Buyer Demand",
         ctaButton:
-          "Corner plots, good street frontage, or renovated homes sell for 15%–25% more. Tap here to calculate your exact property price",
+          "Homes with great sunlight, views, or upgraded finishes sell for 15%–25% more. Tap here to calculate your exact property price",
       },
       tool2: {
         title: "\"Net Cash in Pocket\" Calculator (After Taxes & Fees)",
@@ -252,30 +236,15 @@ export const TRANSLATIONS = {
         sliderLabel: "Expected Selling Price (slide to adjust)",
         loanLabel: "Existing Bank Mortgage Payoff (slide if applicable)",
         taxFreeToggle: "Tax-Free Primary Residence (lived in 12 of last 24 months)",
-        taxableToggle: "Secondary Home or Land Plot (22% Capital Gains Tax applies)",
+        taxableToggle: "Secondary Home or Taxable Cabin (22% Capital Gains Tax applies)",
         grossLabel: "Expected Gross Selling Price",
         legalFeeLabel: "Broker commission, onboarding, marketing & settlement",
         regFeeLabel: "Technical inspection report & public/deed fees",
-        taxFeeLabel: "Estimated Capital Gains Tax (Secondary / Land only)",
+        taxFeeLabel: "Estimated Capital Gains Tax (Secondary / Taxable Cabin)",
         loanDeductionLabel: "Bank Mortgage Payoff Deduction",
         netResultTitle: "Estimated Net Take-Home Cash in Pocket",
         ctaButton:
           "Want to walk away with this exact net amount without waiting months? Tap here to present your property to our ready buyers.",
-      },
-      tool3: {
-        title: "Land Buildability & Division Estimator (BYA / BRA)",
-        subtitle:
-          "Own a larger plot or older home with a big garden? Choose plot size and Norwegian zoning class (small-house BYA, 2–4 floor townhouses, low-rise apartments, or mixed-use) for an indicative estimate of plots, floor area (BRA), and land value.",
-        sizeHeading: "1. Select Total Land Size",
-        zoneHeading: "2. Select Zoning & Buildability Class",
-        cityHeading: "3. Select Municipality for Valuation Baseline",
-        plotsResultLabel: "Recommended Plot Subdivision Potential",
-        plotsUnit: "plots",
-        braResultLabel: "Maximum Constructible Floor Area (BRA)",
-        estimatedValueLabel: "Estimated Land Value for Builders / Buyers",
-        demandBannerLabel: "Builder & Developer Appetite Rating",
-        ctaButton:
-          "Builders and buyers are actively looking for land of this size in your area. Tap here to get a purchase offer.",
       },
       tool4: {
         title: "Inherited / Family Property Share Calculator",
@@ -321,7 +290,6 @@ export const TRANSLATIONS = {
       step1Title: "What type of property are you selling?",
       step1Sub: "Select your property type below to continue.",
       typeHouse: "House",
-      typeLand: "Plot of Land",
       typeApt: "Apartment",
       typeCabin: "Cabin",
       step2Title: "What is the approximate surface area?",

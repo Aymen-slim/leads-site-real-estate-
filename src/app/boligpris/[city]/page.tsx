@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   buildLocalPriceJsonLd,
   buildLocalPriceMetadata,
+  decodeRouteSlug,
   findCityBySlug,
 } from "@/lib/seo";
 import { PricePerM2Tool } from "@/components/tools/PricePerM2Tool";
@@ -23,6 +24,9 @@ export default async function LocalCityPricePage({ params }: PageProps) {
   const { city: citySlug } = await params;
   const city = findCityBySlug(citySlug);
   if (!city) notFound();
+  if (decodeRouteSlug(citySlug) !== city.id.toLowerCase()) {
+    permanentRedirect(`/boligpris/${encodeURIComponent(city.id)}`);
+  }
 
   const jsonLd = buildLocalPriceJsonLd(city);
 

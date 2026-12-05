@@ -73,7 +73,7 @@ export function ModernFooter() {
               </li>
               <li>
                 <Link
-                  href="/koble-til-megler?source=nav"
+                  href="/koble-til-megler"
                   onClick={() => trackClick("nav")}
                   className="inline-flex items-center min-h-[40px] text-[#495647] hover:text-[#1D281C] transition-colors"
                 >
@@ -174,8 +174,8 @@ export function ModernFooter() {
           <p>
             © {new Date().getFullYear()} VurderBoligen —{" "}
             {lang === "no"
-              ? "Norsk selgerportal for bolig og tomt."
-              : "Norwegian Home & Land Seller Portal."}
+              ? "Norsk selgerportal for bolig og hytte."
+              : "Norwegian Home & Cabin Seller Portal."}
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <Link
@@ -198,7 +198,7 @@ export function ModernFooter() {
               {lang === "no" ? "Kontakt" : "Contact"}
             </Link>
             <Link
-              href="/koble-til-megler?source=nav"
+              href="/koble-til-megler"
               onClick={() => trackClick("nav")}
               className="hover:text-[#1D281C] underline underline-offset-4 transition-colors"
             >

@@ -120,7 +120,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
         heading: "Hva koster verdivurdering og E-takst i 2026?",
         paragraphs: [
           "Skal du selge boligen din i løpet av de neste månedene, tilbyr nesten alle norske meglerkjeder gratis og uforpliktende verdivurdering på hjemmebesøk. For megleren er befaringen en mulighet til å vise sin lokalkunnskap og gi deg et konkret tilbud på salgsoppdraget.",
-          "Bestiller du en formell E-takst uten planer om salg, tar meglerkontorene vanligvis mellom 2 000 og 5 000 kroner inkludert merverdiavgift. Prisen varierer med boligtype og geografi: en standard leilighet i Oslo eller Bergen ligger ofte rundt 2 500–3 500 kr, mens en stor enebolig med tomt, utleiedel eller spesiell beliggenhet ofte prises mellom 3 500 og 5 000 kr.",
+          "Bestiller du en formell E-takst uten planer om salg, tar meglerkontorene vanligvis mellom 2 000 og 5 000 kroner inkludert merverdiavgift. Prisen varierer med boligtype og geografi: en standard leilighet i Oslo eller Bergen ligger ofte rundt 2 500–3 500 kr, mens en stor enebolig, hytte med sjø- eller fjellbeliggenhet eller eiendom med utleiedel ofte prises mellom 3 500 og 5 000 kr.",
           "Flere meglerkontorer trekker beløpet for E-takst fra meglerregningen dersom du likevel velger å selge gjennom dem innen 6 til 12 måneder. Etter Forbrukerrådets anbefalinger bør du alltid spørre om pris skriftlig før befaring, og be om at et eventuelt fradrag ved senere salg bekreftes på e-post.",
         ],
       },
@@ -136,7 +136,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
           "Teknisk standard på våtrom, kjøkken, vinduer, tak og elektrisk anlegg samt alder på røropplegg.",
           "Planløsning, antall godkjente soverom og eventuell utleiedel med dokumentert leieinntekt.",
           "Energikarakter, oppvarmingsløsning, lademulighet for elbil og fellesgjeld i borettslag eller sameie.",
-          "Utviklingspotensial på tomten, mulighet for tilbygg eller fradeling etter kommunens reguleringsplan.",
+          "Mulighet for tilbygg, bruksendring eller oppgradering av uteområde og terrasse etter kommunens regler.",
         ],
       },
       {
@@ -211,7 +211,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     relatedGuideSlugs: [
       "hva-koster-eiendomsmegler",
       "selge-bolig-uten-a-pusse-opp",
-      "skille-ut-og-selge-tomt",
+      "selge-hytte-og-fritidsbolig",
     ],
     ctaHeadlineNo: "Få gratis og uforpliktende verdivurdering fra lokal megler",
     ctaBodyNo:
@@ -556,7 +556,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
-      "Salg av egen bolig i Norge er 100 % skattefritt dersom du har eid den i over 12 måneder og bodd der i minst 12 av de siste 24 månedene før aksept av bud (Skatteloven § 9-3). Oppfylles ikke kravene — eller selger du sekundærbolig eller ubebygd tomt — betaler du 22 % skatt på netto gevinst etter fradrag for omkostninger og påkostninger.",
+      "Salg av egen bolig i Norge er 100 % skattefritt dersom du har eid den i over 12 måneder og bodd der i minst 12 av de siste 24 månedene før aksept av bud (Skatteloven § 9-3). Oppfylles ikke kravene — eller selger du sekundærbolig eller skattepliktig hytte — betaler du 22 % skatt på netto gevinst etter fradrag for omkostninger og påkostninger.",
     keyFacts: [
       { label: "Krav eiertid bolig", value: "Over 12 måneder" },
       { label: "Krav botid bolig", value: "12 av siste 24 mnd." },
@@ -578,8 +578,8 @@ export const NORWAY_GUIDES: GuideEntry[] = [
           rows: [
             ["Primærbolig (hel bolig)", "Eie > 12 mnd og bo 12 av siste 24 mnd", "22 % av netto gevinst (22 % tapsfradrag)"],
             ["Sekundærbolig / utleiebolig", "Ingen fritak uten egen botid", "22 % av netto gevinst"],
-            ["Fritidsbolig / hytte", "Eie og egen bruk i minst 5 av siste 8 år", "22 % av netto gevinst"],
-            ["Ubebygd / fradelt tomt", "Alltid skattepliktig ved gevinst", "22 % av netto gevinst"],
+            ["Fritidsbolig / hytte (skattefri)", "Eie og egen bruk i minst 5 av siste 8 år", "0 % skatt på gevinst"],
+            ["Fritidsbolig / hytte (skattepliktig)", "Eie eller bruk under 5 av siste 8 år", "22 % av netto gevinst (22 % tapsfradrag)"],
             ["Bolig med utleiedel > 50 % av utleieverdi", "Kun egen del er skattefri", "22 % på forholdsmessig utleid andel"],
           ],
         },
@@ -604,7 +604,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
           "Opprinnelig kjøpesum og betalt dokumentavgift (2,5 %) pluss tinglysingsgebyr fra den gang du kjøpte.",
           "Dokumenterte påkostninger (kvitteringer/fakturaer fra håndverkere og byggevarehus for standardheving og tilbygg).",
           "Alle salgsomkostninger: meglerprovisjon, tilrettelegging, annonsering, fotograf, tilstandsrapport, oppgjør og boligselgerforsikring.",
-          "Eventuelle tinglyste omkostninger ved fradeling eller regulering dersom du selger tomt.",
+          "Eventuelle tinglyste omkostninger og påkostninger knyttet til fritidsbolig eller hytte ved skattepliktig salg.",
         ],
       },
       {
@@ -666,7 +666,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     relatedToolSlugs: ["capital-gains-tax", "net-cash", "rent-or-sell"],
     relatedGuideSlugs: [
       "selge-arvet-bolig-og-dodsbo",
-      "skille-ut-og-selge-tomt",
+      "selge-hytte-og-fritidsbolig",
       "hva-koster-eiendomsmegler",
     ],
     ctaHeadlineNo: "Planlegg riktig salgstidspunkt med lokal eiendomsmegler",
@@ -829,24 +829,24 @@ export const NORWAY_GUIDES: GuideEntry[] = [
   },
 
   // =========================================================================
-  // 6. SKILLE UT OG SELGE TOMT
+  // 6. SELGE HYTTE OG FRITIDSBOLIG
   // =========================================================================
   {
-    slug: "skille-ut-og-selge-tomt",
-    categoryLabel: "Tomt og eiendomsutvikling",
-    shortTitleNo: "Skille ut og selge tomt",
-    titleNo: "Skille ut tomt og selge til utbygger: Regler og verdiøkning",
+    slug: "selge-hytte-og-fritidsbolig",
+    categoryLabel: "Hytte og fritidsbolig",
+    shortTitleNo: "Selge hytte og fritidsbolig",
+    titleNo: "Selge hytte og fritidsbolig i Norge 2026: Regler, skatt og pris",
     subtitleNo:
-      "Alt grunneiere og boligeiere med stor tomt må vite i 2026: krav til tomtestørrelse, %-BYA og reguleringsplan, søknadsprosess, 22 % gevinstskatt og forhandling med utbygger.",
-    seoTitleNo: "Skille ut og selge tomt (2026) | VurderBoligen",
+      "Alt hytteeiere må vite før salg i 2026: 5-av-8-års regelen for skattefritt hyttesalg, E-takst og verdivurdering, tilstandsrapport, sesongtiming på fjell og kyst, og meglerkostnader.",
+    seoTitleNo: "Selge hytte i Norge 2026: Skatt og pris | VurderBoligen",
     seoDescNo:
-      "Slik skiller du ut tomt og selger til utbygger i Norge i 2026. Se krav til areal, %-BYA, fradeling, 22 % tomteskatt og når tomtesalg lønner seg.",
+      "Skal du selge hytte eller fritidsbolig i Norge i 2026? Les reglene for 5 av 8 år skattefritak, E-takst, tilstandsrapport, riktig salgstidspunkt og meglerkostnad.",
     seoKeywordsNo: [
-      "skille ut tomt",
-      "fradele tomt regler",
-      "selge tomt til utbygger",
-      "skatt salg av tomt",
-      "utnyttelsesgrad bya tomt",
+      "selge hytte regler 2026",
+      "skatt ved salg av hytte",
+      "selge fritidsbolig skattefritt",
+      "verdivurdering hytte e-takst",
+      "hva koster det å selge hytte",
     ],
     readingMinutes: 7,
     publishedAt: "2026-01-28",
@@ -855,128 +855,118 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
-      "Har du en enebolig på stor tomt (typisk over 1 000–1 200 m²), kan fradeling eller samlet salg til utbygger ofte gi 15–50 % høyere samlet pris enn et vanlig boligsalg. Om tomten kan deles, avgjøres av Plan- og bygningsloven og kommunens reguleringsplan — blant annet krav til utnyttelsesgrad (%-BYA), minste tomtestørrelse, adkomst (vei) og vann og avløp (VA). Merk at eventuell gevinst ved salg av fradelt, ubebygd tomt alltid beskattes med 22 %, så sjekk alltid nettoen etter skatt før du velger løsning.",
+      "Salg av hytte og fritidsbolig i Norge er 100 % skattefritt dersom du har eid hytta i mer enn 5 år og brukt den som egen fritidsbolig i minst 5 av de siste 8 årene før budet aksepteres (Skatteloven § 9-3 (4)). Oppfylles ikke vilkårene, beskattes netto gevinst med 22 %. Riktig sesongtiming mellom fjellhytte og sjøhytte, grundig tilstandsrapport etter avhendingslova og en lokal verdivurdering fra hyttemegler kan bety flere hundre tusen kroner i salgspris.",
     keyFacts: [
-      { label: "Typisk minstekrav tomt", value: "600 – 800 m² per parsell" },
-      { label: "Typisk utnyttelse småhus", value: "18 % – 30 % BYA" },
-      { label: "Saksbehandling + oppmåling", value: "3 – 9 måneder" },
-      { label: "Skatt ved salg av fradelt tomt", value: "22 % gevinstskatt" },
+      { label: "Krav eiertid hytte", value: "Over 5 år" },
+      { label: "Krav brukstid hytte", value: "5 av siste 8 år" },
+      { label: "Gevinstskatt uten fritak", value: "22 % av netto gevinst" },
+      { label: "Typisk meglerkostnad", value: "90 000 – 160 000 kr" },
     ],
     sections: [
       {
-        id: "nar-kan-du-skille-ut-tomt",
-        heading: "Når kan du skille ut en del av hagen som egen byggetomt?",
+        id: "skattefritt-hyttesalg-5-av-8",
+        heading: "5-av-8-års regelen: Når kan du selge hytta helt skattefritt?",
         paragraphs: [
-          "Om tomten din kan fradeles avhenger først og fremst av gjeldende reguleringsplan og kommuneplanens arealdel i kommunen der eiendommen ligger. Selv om mange kommuner historisk har operert med 600 til 800 kvadratmeter som veiledende minstekrav per eneboligtomt, finnes det store lokale forskjeller.",
-          "I tillegg til selve tomtestørrelsen vurderer plan- og bygningsetaten utnyttelsesgraden (ofte målt som %-BYA, altså prosent bebygd areal inkludert parkering), krav til brukbart uteoppholdsareal (MUA), avkjørsel mot offentlig vei, tilgang til vann og avløp (VA) samt natur- og terrengforhold. I Oslo strammet for eksempel den reviderte småhusplanen inn til maksimalt 18 % BYA og krav om 60 % grøntareal, noe som har redusert antall delebare eplehager i hovedstaden.",
-          "Før du bruker penger på arkitekt eller advokat, bør du hente ut reguleringskart og bestemmelser fra kommunens kartportal, eller bestille en forhåndskonferanse med kommunens byggesaksavdeling.",
+          "For at salg av hytte eller fritidsbolig skal være skattefritt i Norge, stiller Skatteloven § 9-3 (4) to krav som begge må være oppfylt på datoen du aksepterer kjøpers bud: Du må ha eid hytta i mer enn fem år, og du må ha brukt den som din egen fritidsbolig i minst fem av de siste åtte årene.",
+          "Det betyr at du for eksempel kan eie og bruke hytta aktivt i fem år, og deretter bruke den mindre eller leie den ut i inntil tre år før du selger – uten at det utløser 22 prosent gevinstskatt. Har hytta derimot primært vært en utleiehytte uten normal egen bruk, regnes den som skattepliktig.",
+          "Har du arvet hytta? Ved arveoppgjør overtar arvingene som hovedregel avdødes inngangsverdi (kontinuitet), med mindre arvelater selv kunne ha solgt hytta skattefritt på dødstidspunktet. I så fall settes inngangsverdien til markedsverdi ved arvefallet (diskontinuitet), noe som sparer arvingene for skatt hvis hytta selges raskt.",
         ],
         table: {
-          caption: "Sentrale faktorer som avgjør om tomten din kan fradeles i Norge (2026)",
-          headers: ["Kravområde", "Hva kommunen sjekker", "Typisk tommelfingerregel"],
+          caption: "Sammenligning av hyttemarkedet og skatteregler i Norge (2026)",
+          headers: ["Hyttetype / situasjon", "Beste salgsperiode", "Skatt ved salg (Skatteloven § 9-3)"],
           rows: [
-            ["Tomtestørrelse", "Minste tillatte areal per ny boligtomt", "600 – 800 m² (mindre for rekkehus)"],
-            ["Utnyttelsesgrad (%-BYA)", "Bebygd flate på både gammel og ny tomt", "18 % – 30 % BYA (sjekk reguleringsplan)"],
-            ["Vei og avkjørsel", "Siktkrav, bredde og snuplass (pbl. § 27-4)", "Sikret tinglyst veirett til offentlig vei"],
-            ["Vann og avløp (VA)", "Kapasitet og tilkoblingsrett (pbl. § 27-1/2)", "Tinglyst rett til ledninger over nabogrunn"],
-            ["Uteareal og støy", "Solrikt, flatt uteoppholdsareal (MUA)", "Ofte 150–300 m² per enebolig"],
+            ["Fjellhytte (vintersport / høyfjell)", "Januar – påske & august – oktober", "0 % etter >5 år eie og 5/8 år bruk"],
+            ["Sjøhytte / kystferie (Sørlandet / Vestfold)", "April – juni & august", "0 % etter >5 år eie og 5/8 år bruk"],
+            ["Skogs- og innlandshytte", "Mai – september", "0 % etter >5 år eie og 5/8 år bruk"],
+            ["Hytte eid/brukt under 5 av 8 år", "Avhenger av region og sesong", "22 % av netto gevinst (22 % tapsfradrag)"],
           ],
         },
       },
       {
-        id: "skattefellen-fradeling-vs-samlet-salg",
-        heading: "Den store skattefellen: Selge fradelt tomt vs. hele eiendommen samlet",
+        id: "e-takst-og-verdivurdering-hytte",
+        heading: "Slik fastsettes riktig pris og E-takst på hytte i 2026",
         paragraphs: [
-          "Mange boligeiere regner bare på brutto tomtepris og glemmer skatten. Etter Skatteloven § 9-3 (8) er gevinst ved salg av ubebygd tomt alltid skattepliktig med 22 prosent — uansett hvor lenge du har eid og bodd på eiendommen. Dette gjelder både når du skiller ut en del av hagen og selger den separat, og når du selger hele eiendommen til en utbygger dersom prisen i hovedsak bestemmes av tomte- og utbyggingsverdien (tomteverdiunntaket).",
-          "Dersom du derimot selger boligen med «naturlig arrondert tomt» til en vanlig boligkjøper etter å ha oppfylt bo- og eiertid (12 av 24 måneder), er hele salgssummen 100 prosent skattefri. Skatteetaten vurderer konkret om prisen du får fra en utbygger er vesentlig høyere enn det en ordinær boligkjøper ville betalt for eiendommen som bolig.",
-          "Regn alltid på begge alternativene etter skatt før du signerer. Hvis du får 9 500 000 kr skattefritt fra en vanlig kjøper, men 10 800 000 kr fra en utbygger der gevinsten på 6 000 000 kr beskattes med 22 % (1 320 000 kr i skatt), sitter du faktisk igjen med omtrent det samme — eller mindre — etter skatt. Ved usikkerhet kan du be Skatteetaten om en bindende forhåndsuttalelse (BFU) før du selger.",
+          "Prissetting av fritidsboliger skiller seg betydelig fra leiligheter og eneboliger i by. Mens byboliger ofte har mange identiske referansesalg i samme gate, påvirkes hytteprisen kraftig av mikrolokale forhold som solgang, utsikt, bilvei helt frem eller parkeringsavstand, innlagt strøm og vann/avløp, samt nærhet til oppkjørte skiløyper eller strandlinje.",
+          "En lokal megler som spesialiserer seg på fritidsboliger i ditt område kombinerer statistikk fra Eiendom Norge og SSB med konkrete hytte-salg i samme hyttefelt. Skal hytta refinansieres eller deles i et familieoppgjør, trenger du en formell E-takst etter fysisk befaring.",
         ],
       },
       {
-        id: "kostnader-og-prosess-fradeling",
-        heading: "Hva koster det å skille ut en tomt — og hvor lang tid tar det?",
+        id: "tilstandsrapport-og-avhendingslova-hytte",
+        heading: "Tilstandsrapport, Norgespris og plikter etter avhendingslova",
         paragraphs: [
-          "Å gjennomføre en formell delingssøknad og oppmålingsforretning tar normalt mellom 3 og 9 måneder, avhengig av kommunens saksbehandlingstid og om det må søkes dispensasjon eller nabovarsles med merknader.",
-          "De direkte gebyrene består av kommunalt delingsgebyr (søknad om opprettelse av ny grunneiendom), oppmålingsgebyr for grensemerking, kartforretning og tinglysingsgebyr hos Kartverket (545 kr i 2026). Samlede kommunale gebyrer ligger typisk mellom 35 000 og 75 000 kroner. Kommer det krav om opparbeidelse av vei, vann og avløp til tomtegrensen, kan kostnaden øke med 150 000 til 400 000 kroner.",
-          "Et godt alternativ for mange grunneiere er å selge tomten med forbehold om godkjent fradeling — eller la utbygger ta både kostnaden og risikoen for regulering, oppmåling og VA-tilkobling i bytte mot en avtalt kjøpesum.",
-        ],
-      },
-      {
-        id: "selge-til-utbygger-uten-a-tape",
-        heading: "Slik forhandler du med utbyggere uten å selge for billig",
-        paragraphs: [
-          "Eier du en attraktiv eiendom med utviklingspotensial, har du kanskje allerede fått brev eller telefoner fra utbyggere som ønsker å kjøpe direkte uten megler. Vær svært forsiktig med å akseptere det første direktebudet — uten konkurranse risikerer du å gi bort flere hundre tusen kroner i tomteverdi.",
+          "Også ved hyttesalg gjelder reglene i avhendingslova fullt ut: du kan ikke lenger selge med generelt «som den er»-forbehold uten at kjøper overtar risiko kun for det som er tydelig dokumentert. En grundig tilstandsrapport fra bygningssakkyndig (ofte 12 000–22 000 kr for hytte) beskytter deg mot kostbare reklamasjoner i etterkant.",
+          "Kjøpere i 2026 spør også systematisk om årlige driftskostnader: strøm (inkludert mulighet for Norgespris 50 øre/kWh på fritidsbolig opptil 1 000 kWh/mnd pluss nettleie), kommunale avgifter, brøyting, veiavgift og eventuell eiendomsskatt. Jo ryddigere oversikt du legger frem på visning, desto tryggere blir budgiverne.",
         ],
         bullets: [
-          "Skap konkurranse i det åpne markedet: Flere utbyggere og selvbyggere som byr mot hverandre gir nesten alltid vesentlig høyere pris enn et lukket direktesalg.",
-          "Sjekk opsjonsavtaler nøye: Mange utbyggere foreslår opsjon der de først betaler etter godkjent rammetillatelse (12–24 mnd frem i tid). Krev i så fall vederlag for båndleggingstiden, klare tidsfrister og solid bankgaranti.",
-          "Sikre eksisterende bolig hvis du kun selger hagetomten: Tinglys nødvendige rettigheter til utsikt, høydebegrensning på nybygg, felles innkjørsel og istandsetting av din egen hage etter anleggsperioden.",
-          "Bruk en lokal megler eller eiendomsrådgiver som kjenner utbyggernes kalkyler (råtomtverdi per m² utbyggbar BRA) i din kommune.",
+          "Legg frem siste års strømforbruk, kommunale avgifter, brøyteavtale og fellesutgifter i hyttevel.",
+          "Samle samsvarserklæringer for elektrisk anlegg, pipe/ildsted-kontroll og våtromsdokumentasjon.",
+          "Avklar om innbo og løsøre følger med eller selges utenom — dette påvirker dokumentavgiften (2,5 %) for kjøper.",
+          "Sjekk vår hyttekostnadskalkulator for å se hva hytta koster deg per overnatting sammenlignet med salgsgevinsten.",
         ],
       },
       {
-        id: "slik-estimerer-du-tomteverdien",
-        heading: "Slik beregner utbyggere verdien på tomten din",
+        id: "kostnader-og-megler-ved-hyttesalg",
+        heading: "Hva koster det å selge hytte — og bør du bruke lokal hyttemegler?",
         paragraphs: [
-          "En profesjonell utbygger regner baklengs fra ferdig salgspris på boligene som kan bygges på tomten. De tar forventet salgsinntekt per kvadratmeter (BRA-i) for nybygg i nabolaget, trekker fra entreprisekostnader, prosjektering, finansiering, meglerkostnader og egen fortjenestemargin (typisk 12–18 %). Restbeløpet utgjør maksimal råtomtverdi utbyggeren kan betale.",
-          "I attraktive pressområder utgjør råtomtverdien ofte 20 til 35 prosent av ferdig utsalgspris på nybygget. Bruk vår kalkulator for tomtedeling og BYA/BRA nedenfor for å se veiledende utbyggingspotensial på din tomt før du inviterer en lokal megler på befaring.",
+          "Provisjonssatsene ved hyttesalg ligger ofte mellom 1,2 % og 2,5 % (med minsteprovisjon typisk 40 000–55 000 kr), pluss tilrettelegging, foto/dronebilder og digital markedsføring mot kjøpere fra storbyene. Totalt ligger meglerkostnaden ved et vanlig hyttesalg ofte rundt 90 000 til 160 000 kr inkludert mva.",
+          "Ved fritidsboliger betyr markedsføring og kjøpernettverk ekstra mye, fordi kjøperen ofte bor i Oslo, Bergen, Stavanger eller Trondheim — ikke i hyttekommunen. Sammenlign derfor tilbud fra to til tre meglere som både har lokalkunnskap i hytteområdet og tilgang til kjøperregister i de store byene.",
         ],
       },
     ],
     faqs: [
       {
-        question: "Hvor stor tomt må jeg ha for å kunne skille ut en ny boligtomt?",
+        question: "Når er salg av hytte eller fritidsbolig skattefritt i 2026?",
         answer:
-          "Som en grov tommelfingerregel trenger du ofte minst 1 200 til 1 600 m² samlet tomt for å sitte igjen med to eneboligtomter på 600–800 m² hver. I områder regulert for tomannsbolig eller rekkehus kan mindre tomter deles, mens strengere småhusplaner (som Oslo med 18 % BYA) krever mer areal.",
+          "Salget er 100 % skattefritt dersom du har eid hytta i mer enn 5 år og brukt den som egen fritidsbolig i minst 5 av de siste 8 årene før du aksepterer kjøpers bud (Skatteloven § 9-3 (4)).",
       },
       {
-        question: "Kan jeg selge en del av hagen min skattefritt?",
+        question: "Ødelegger korttidsutleie (Airbnb / hytteutleie) skattefriheten?",
         answer:
-          "Nei. Salg av fradelt, ubebygd tomt er alltid skattepliktig med 22 % gevinstskatt etter Skatteloven § 9-3 (8), selv om du har bodd på eiendommen i flere tiår. Du får fradrag for forholdsmessig del av opprinnelig inngangsverdi samt alle delings-, oppmålings- og meglerkostnader.",
+          "Nei, så lenge du og familien selv bruker hytta i normalt omfang gjennom året og den beholder preg av å være din egen fritidsbolig, mister du ikke skattefritaket selv om du leier den ut enkelte uker i året.",
       },
       {
-        question: "Bør jeg søke fradeling før jeg selger, eller la kjøper gjøre det?",
+        question: "Når på året lønner det seg å legge hytta ut for salg?",
         answer:
-          "En ferdig godkjent og fradelt tomt oppnår normalt høyest pris fordi både privatpersoner (selvbyggere) og utbyggere kan by uten reguleringsrisiko. Ønsker du null utlegg og mindre ventetid, kan du selge hele eiendommen i det åpne markedet eller avtale salg med forbehold om delingstillatelse.",
+          "Fjellhytter selges tradisjonelt best fra vinterferie og påske til tidlig høst (august–oktober), mens sjø- og kysthytter har høyest etterspørsel fra april til slutten av august når kjøperne kan oppleve solgang og skjærgård på visning.",
       },
       {
-        question: "Hva er en bindende forhåndsuttalelse (BFU) fra Skatteetaten?",
+        question: "Må kjøper betale 2,5 % dokumentavgift ved kjøp av hytte?",
         answer:
-          "En BFU er en skriftlig, bindende avgjørelse fra Skatteetaten før salget gjennomføres, som avklarer om et konkret eiendomssalg blir skattefritt eller skattepliktig som tomtesalg. Gebyret for privatpersoner er beskjedent sammenlignet med skatterisikoen ved store tomtesalg.",
+          "Ja, for selveierhytter betaler kjøper alltid 2,5 % dokumentavgift til staten av salgssummen for fast eiendom (ikke på eventuelt løsøre som avtales særskilt), pluss Kartverkets tinglysingsgebyr på 545 kr per dokument i 2026.",
       },
     ],
     sources: [
       {
-        name: "Lovdata (Plan- og bygningsloven)",
-        detail: "Regler om reguleringsplan, fradeling, vei, vann, avløp og dispensasjon",
-        url: "https://lovdata.no/dokument/NL/lov/2008-06-27-71",
+        name: "Skatteetaten (Salg av fritidsbolig)",
+        detail: "Offisielle regler for 5-av-8-års regelen, arv av hytte og 22 % gevinstskatt",
+        url: "https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/bolig-og-eiendeler/bolig-eiendom-tomt/salg/salg-av-fritidsbolig/",
       },
       {
-        name: "Kartverket (Dele eller endre eiendom)",
-        detail: "Veiledning om fradeling av grunneiendom, oppmåling og matrikkelføring",
-        url: "https://www.kartverket.no/eiendom/dele-eller-endre-eiendom",
+        name: "Eiendom Norge (Fritidsboligstatistikk)",
+        detail: "Norsk markedsstatistikk, prisutvikling og omsetningstid for fjell- og sjøhytter",
+        url: "https://eiendomnorge.no/boligprisstatistikk/",
       },
       {
-        name: "Skatteetaten (Salg av tomt)",
-        detail: "Regler om 22 % gevinstskatt ved salg av ubebygd tomt og tomteverdiunntaket",
-        url: "https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/bolig-og-eiendeler/bolig-eiendom-tomt/salg/salg-av-tomt/",
+        name: "Lovdata (Skatteloven § 9-3)",
+        detail: "Lovbestemte vilkår for skattefri realisasjon av egen fritidsbolig",
+        url: "https://lovdata.no/dokument/NL/lov/1999-03-26-14/KAPITTEL_10-1#%C2%A79-3",
       },
       {
-        name: "DiBK (Grad av utnytting)",
-        detail: "Offisielle norske beregningsregler for %-BYA, BRA og etasjeantall",
-        url: "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17",
+        name: "Kartverket (Tinglysing)",
+        detail: "Regler om dokumentavgift (2,5 %) og tinglysingsgebyr (545 kr i 2026)",
+        url: "https://www.kartverket.no/eiendom/tinglysing/tinglysingsgebyr",
       },
     ],
-    relatedToolSlugs: ["land-buildability", "capital-gains-tax", "price-per-m2"],
+    relatedToolSlugs: ["cabin-cost", "capital-gains-tax", "net-cash"],
     relatedGuideSlugs: [
       "skatt-ved-salg-av-bolig",
       "verdivurdering-og-e-takst",
       "hva-koster-eiendomsmegler",
     ],
-    ctaHeadlineNo: "Lurer du på hva tomten og boligen din er verdt for utbyggere?",
+    ctaHeadlineNo: "Lurer du på hva hytta di er verdt i dagens marked?",
     ctaBodyNo:
-      "Få gratis verdivurdering fra en lokal eiendomsmegler som vurderer både ordinært boligsalg og utbyggingspotensial.",
-    ctaButtonNo: "Få gratis tomte- og boligvurdering",
+      "Få uforpliktende verdivurdering fra lokale hyttemeglere som kjenner prisnivået og aktive kjøpere i ditt fjell- eller kystområde.",
+    ctaButtonNo: "Få gratis hyttevurdering",
   },
 ];
 
