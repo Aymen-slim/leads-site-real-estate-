@@ -6,14 +6,15 @@ import { NORWAY_MUNICIPALITIES_TAX, TOOL_CATALOG } from "@/data/norwayToolsData"
 
 // Deterministic release/data timestamps so Googlebot trusts lastmod signals
 // instead of ignoring a timestamp that changes on every crawl.
-const CORE_LAST_MODIFIED = new Date("2026-11-28T00:00:00Z");
-const DATA_LAST_MODIFIED = new Date("2026-11-28T00:00:00Z");
+const CORE_LAST_MODIFIED = new Date("2026-12-17T00:00:00Z");
+const DATA_LAST_MODIFIED = new Date("2026-12-17T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const corePages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "weekly", priority: 1.0 },
     { url: `${SITE_URL}/verktoy`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_URL}/koble-til-megler`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/om-oss`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/kontakt`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/personvern`, lastModified: CORE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.3 },
   ];

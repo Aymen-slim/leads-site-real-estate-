@@ -72,6 +72,9 @@ export interface SessionAttribution {
   utmSource: string | null;
   utmMedium: string | null;
   utmCampaign: string | null;
+  gclid: string | null;
+  gbraid: string | null;
+  wbraid: string | null;
 }
 
 export function captureAttribution(currentPath: string, isNewSession: boolean): SessionAttribution {
@@ -81,18 +84,32 @@ export function captureAttribution(currentPath: string, isNewSession: boolean): 
     utmSource: null,
     utmMedium: null,
     utmCampaign: null,
+    gclid: null,
+    gbraid: null,
+    wbraid: null,
   };
 
   if (typeof window === "undefined") return fallback;
   const sp = new URLSearchParams(window.location.search);
-  const hasGoogleAdsClick = Boolean(sp.get("gclid") || sp.get("gbraid") || sp.get("wbraid"));
+  const gclid = sp.get("gclid")?.trim().slice(0, 160) || null;
+  const gbraid = sp.get("gbraid")?.trim().slice(0, 160) || null;
+  const wbraid = sp.get("wbraid")?.trim().slice(0, 160) || null;
+  const hasGoogleAdsClick = Boolean(gclid || gbraid || wbraid);
   const urlUtm = {
     utmSource: sp.get("utm_source")?.slice(0, 80) || (hasGoogleAdsClick ? "google" : null),
     utmMedium: sp.get("utm_medium")?.slice(0, 80) || (hasGoogleAdsClick ? "cpc" : null),
     utmCampaign: sp.get("utm_campaign")?.slice(0, 120) || null,
+    gclid,
+    gbraid,
+    wbraid,
   };
 
   try {
+    const existingRaw = sessionStorage.getItem(UTM_KEY);
+    const existingUtm = existingRaw
+      ? (JSON.parse(existingRaw) as Partial<SessionAttribution>)
+      : {};
+
     if (isNewSession || !sessionStorage.getItem(LP_KEY)) {
       sessionStorage.setItem(LP_KEY, currentPath);
       if (fallback.referrer) {
@@ -110,8 +127,25 @@ export function captureAttribution(currentPath: string, isNewSession: boolean): 
         }
       }
       sessionStorage.setItem(UTM_KEY, JSON.stringify(urlUtm));
-    } else if (urlUtm.utmSource || urlUtm.utmMedium || urlUtm.utmCampaign) {
-      sessionStorage.setItem(UTM_KEY, JSON.stringify(urlUtm));
+    } else if (
+      urlUtm.utmSource ||
+      urlUtm.utmMedium ||
+      urlUtm.utmCampaign ||
+      urlUtm.gclid ||
+      urlUtm.gbraid ||
+      urlUtm.wbraid
+    ) {
+      sessionStorage.setItem(
+        UTM_KEY,
+        JSON.stringify({
+          utmSource: urlUtm.utmSource ?? existingUtm.utmSource ?? null,
+          utmMedium: urlUtm.utmMedium ?? existingUtm.utmMedium ?? null,
+          utmCampaign: urlUtm.utmCampaign ?? existingUtm.utmCampaign ?? null,
+          gclid: urlUtm.gclid ?? existingUtm.gclid ?? null,
+          gbraid: urlUtm.gbraid ?? existingUtm.gbraid ?? null,
+          wbraid: urlUtm.wbraid ?? existingUtm.wbraid ?? null,
+        })
+      );
     }
 
     const savedUtm = JSON.parse(sessionStorage.getItem(UTM_KEY) || "{}") as Partial<SessionAttribution>;
@@ -121,10 +155,26 @@ export function captureAttribution(currentPath: string, isNewSession: boolean): 
       utmSource: savedUtm.utmSource ?? urlUtm.utmSource ?? null,
       utmMedium: savedUtm.utmMedium ?? urlUtm.utmMedium ?? null,
       utmCampaign: savedUtm.utmCampaign ?? urlUtm.utmCampaign ?? null,
+      gclid: savedUtm.gclid ?? urlUtm.gclid ?? null,
+      gbraid: savedUtm.gbraid ?? urlUtm.gbraid ?? null,
+      wbraid: savedUtm.wbraid ?? urlUtm.wbraid ?? null,
     };
   } catch {
     return { ...fallback, ...urlUtm };
   }
+}
+
+/**
+ * Builds the /takk redirect URL while preserving Google Ads click IDs across full-page redirects
+ * so EEA Consent Mode v2 url_passthrough and codeless /takk conversion rules retain click signals.
+ */
+export function buildTakkUrl(attr?: Partial<SessionAttribution>): string {
+  const params = new URLSearchParams();
+  if (attr?.gclid) params.set("gclid", attr.gclid);
+  if (attr?.gbraid) params.set("gbraid", attr.gbraid);
+  if (attr?.wbraid) params.set("wbraid", attr.wbraid);
+  const qs = params.toString();
+  return qs ? `/takk?${qs}` : "/takk";
 }
 
 export interface TrackEventInput {

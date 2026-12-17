@@ -22,7 +22,7 @@ export function ModernFooter() {
               <Image
                 src="/images/vurderboligen-logo.png"
                 alt="VurderBoligen"
-                width={205}
+                width={219}
                 height={35}
                 className="h-8 sm:h-9 w-auto"
               />
@@ -82,6 +82,14 @@ export function ModernFooter() {
               </li>
               <li>
                 <Link
+                  href="/om-oss"
+                  className="inline-flex items-center min-h-[40px] text-[#495647] hover:text-[#1D281C] transition-colors"
+                >
+                  {lang === "no" ? "Om oss & metode" : "About & Methodology"}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/personvern"
                   className="inline-flex items-center min-h-[40px] text-[#495647] hover:text-[#1D281C] underline underline-offset-4 transition-colors"
                 >
@@ -119,8 +127,8 @@ export function ModernFooter() {
           </div>
         </div>
 
-        {/* SEO Links Strip: Top Calculators & Local Prices */}
-        <div className="mt-10 pt-6 border-t border-[#DCE2D4] grid grid-cols-1 md:grid-cols-2 gap-6 text-[13px] sm:text-[14px]">
+        {/* SEO Links Strip: Top Calculators, Guides, Property Tax & Local Prices */}
+        <div className="mt-10 pt-6 border-t border-[#DCE2D4] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-[13px] sm:text-[14px]">
           <div className="space-y-2">
             <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#1D281C]">
               {lang === "no" ? "Populære boligkalkulatorer" : "Popular Free Calculators"}
@@ -132,23 +140,54 @@ export function ModernFooter() {
               <Link href="/verktoy/gevinstskatt" className="hover:text-[#1D281C] transition-colors">
                 {lang === "no" ? "Gevinstskatt & botid" : "Capital Gains Tax"}
               </Link>
-              <Link href="/verktoy/kjope-ut-samboer" className="hover:text-[#1D281C] transition-colors">
-                {lang === "no" ? "Kjøpe ut samboer" : "Partner Buyout"}
-              </Link>
               <Link href="/verktoy/mellomfinansiering" className="hover:text-[#1D281C] transition-colors">
                 {lang === "no" ? "Mellomfinansiering" : "Bridge Loan"}
-              </Link>
-              <Link href="/verktoy/leie-ut-eller-selge" className="hover:text-[#1D281C] transition-colors">
-                {lang === "no" ? "Leie ut eller selge" : "Rent vs. Sell"}
-              </Link>
-              <Link href="/verktoy/eiendomsskatt" className="hover:text-[#1D281C] transition-colors">
-                {lang === "no" ? "Eiendomsskatt" : "Property Tax"}
               </Link>
               <Link href="/verktoy/dokumentavgift" className="hover:text-[#1D281C] transition-colors">
                 {lang === "no" ? "Dokumentavgift" : "Stamp Duty"}
               </Link>
+              <Link href="/verktoy/tomtefeste" className="hover:text-[#1D281C] transition-colors">
+                {lang === "no" ? "Tomtefeste" : "Ground Lease"}
+              </Link>
               <Link href="/verktoy/solforhold" className="hover:text-[#1D281C] transition-colors">
                 {lang === "no" ? "Solforhold" : "Sun Conditions"}
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#1D281C]">
+              {lang === "no" ? "Populære selgerguider" : "Popular Seller Guides"}
+            </h3>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[#495647]">
+              <Link href="/guider/verdivurdering-og-e-takst" className="hover:text-[#1D281C] transition-colors">
+                {lang === "no" ? "Verdivurdering & E-takst pris" : "Valuation & E-takst"}
+              </Link>
+              <Link href="/guider/hva-koster-eiendomsmegler" className="hover:text-[#1D281C] transition-colors">
+                {lang === "no" ? "Hva koster eiendomsmegler?" : "Broker Cost Guide"}
+              </Link>
+              <Link href="/guider/skatt-ved-salg-av-bolig" className="hover:text-[#1D281C] transition-colors">
+                {lang === "no" ? "Skatt ved salg av bolig" : "Tax on Home Sale"}
+              </Link>
+              <Link href="/guider/selge-arvet-bolig-og-dodsbo" className="hover:text-[#1D281C] transition-colors">
+                {lang === "no" ? "Selge arvet bolig" : "Inherited Home"}
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-[12px] font-semibold uppercase tracking-wider text-[#1D281C]">
+              {lang === "no" ? "Eiendomsskatt 2026" : "2026 Property Tax"}
+            </h3>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[#495647]">
+              <Link href="/verktoy/eiendomsskatt/oslo" className="hover:text-[#1D281C] transition-colors">Oslo</Link>
+              <Link href="/verktoy/eiendomsskatt/bergen" className="hover:text-[#1D281C] transition-colors">Bergen</Link>
+              <Link href="/verktoy/eiendomsskatt/trondheim" className="hover:text-[#1D281C] transition-colors">Trondheim</Link>
+              <Link href="/verktoy/eiendomsskatt/stavanger" className="hover:text-[#1D281C] transition-colors">Stavanger</Link>
+              <Link href="/verktoy/eiendomsskatt/baerum" className="hover:text-[#1D281C] transition-colors">Bærum</Link>
+              <Link href="/verktoy/eiendomsskatt/drammen" className="hover:text-[#1D281C] transition-colors">Drammen</Link>
+              <Link href="/verktoy/eiendomsskatt" className="hover:text-[#1D281C] transition-colors">
+                {lang === "no" ? "Alle 20 kommuner" : "All 20 cities"}
               </Link>
             </div>
           </div>

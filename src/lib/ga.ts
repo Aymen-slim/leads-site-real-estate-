@@ -15,9 +15,10 @@ export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-WLJRV4ECG6";
 export const GOOGLE_ADS_ID =
   process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "AW-18593489177";
+// Optional explicit event-snippet conversion target (only used when explicitly configured via env;
+// active Google Ads lead conversion is tracked via the codeless Google Tag URL rule on /takk).
 export const GOOGLE_ADS_CONVERSION_SEND_TO =
-  process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_SEND_TO?.trim() ||
-  "AW-18593489177/XO8cCK3i0sAdEJnCiKJF";
+  process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_SEND_TO?.trim() || "";
 export const GTM_TAG_ID =
   process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-WMFLTLBQ";
 export const GOOGLE_ADS_GTM_ID =
@@ -67,6 +68,8 @@ export function initGaConsentDefault() {
   if (window.__krGaConsentInit) return;
   window.__krGaConsentInit = true;
   ensureGtagStub();
+  window.gtag?.("set", "url_passthrough", true);
+  window.gtag?.("set", "ads_data_redaction", true);
   window.gtag?.("consent", "default", {
     analytics_storage: "denied",
     ad_storage: "denied",
@@ -144,15 +147,83 @@ export function sendGaEvent(name: string, params: Record<string, unknown> = {}) 
   window.gtag("event", name, params);
 }
 
-export function reportGoogleAdsConversion(): boolean {
+export function normalizeNorwegianPhoneE164(rawPhone?: string | null): string | null {
+  if (!rawPhone) return null;
+  const cleaned = rawPhone.trim();
+  if (!cleaned) return null;
+  if (cleaned.startsWith("+")) {
+    const digits = cleaned.replace(/\D/g, "");
+    return digits.length >= 8 && digits.length <= 15 ? `+${digits}` : null;
+  }
+  const digits = cleaned.replace(/\D/g, "");
+  if (digits.startsWith("0047") && digits.length === 12) {
+    return `+47${digits.slice(4)}`;
+  }
+  if (digits.startsWith("47") && digits.length === 10) {
+    return `+${digits}`;
+  }
+  if (digits.length === 8) {
+    return `+47${digits}`;
+  }
+  return digits.length >= 8 && digits.length <= 15 ? `+${digits}` : null;
+}
+
+export function setGoogleAdsEnhancedUserData(params: {
+  phone?: string | null;
+  email?: string | null;
+}) {
+  if (typeof window === "undefined") return;
+  const phoneNumber = normalizeNorwegianPhoneE164(params.phone);
+  const email = params.email?.trim().toLowerCase() || null;
+  if (!phoneNumber && !email) return;
+  try {
+    ensureGtagStub();
+    const userData: Record<string, string> = {};
+    if (phoneNumber) userData.phone_number = phoneNumber;
+    if (email) userData.email = email;
+    window.gtag?.("set", "user_data", userData);
+  } catch {
+    // Ignore third-party tag errors.
+  }
+}
+
+export function reportGoogleAdsConversion(options?: {
+  transactionId?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  consented?: boolean;
+}): boolean {
   if (typeof window === "undefined") return false;
   try {
-    if (!GOOGLE_ADS_CONVERSION_SEND_TO) return false;
+    const txId = options?.transactionId?.trim() || "";
+    const dedupeKey = txId ? `kr_ads_conv_sent_${txId}` : "";
+    if (dedupeKey) {
+      try {
+        if (sessionStorage.getItem(dedupeKey) === "1") return false;
+        sessionStorage.setItem(dedupeKey, "1");
+      } catch {
+        // Private browsing storage error; continue gracefully.
+      }
+    }
+
     ensureGtagStub();
-    window.gtag?.("event", "conversion", {
-      send_to: GOOGLE_ADS_CONVERSION_SEND_TO,
-    });
-    return true;
+
+    if (options?.consented) {
+      setGoogleAdsEnhancedUserData({
+        phone: options.phone,
+        email: options.email,
+      });
+    }
+
+    if (GOOGLE_ADS_CONVERSION_SEND_TO) {
+      window.gtag?.("event", "conversion", {
+        send_to: GOOGLE_ADS_CONVERSION_SEND_TO,
+        ...(txId ? { transaction_id: txId } : {}),
+      });
+      return true;
+    }
+
+    return Boolean(options?.consented && (options?.phone || options?.email));
   } catch {
     // Never let a third-party/ad-blocker gtag error interrupt lead confirmation.
   }

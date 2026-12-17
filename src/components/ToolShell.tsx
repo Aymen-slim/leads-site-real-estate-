@@ -16,6 +16,7 @@ interface ToolShellProps {
   ctaHref: string;
   ctaLabel: string;
   ctaSource: string;
+  hideSeoGuide?: boolean;
   children: React.ReactNode;
 }
 
@@ -27,6 +28,7 @@ export function ToolShell({
   ctaHref,
   ctaLabel,
   ctaSource,
+  hideSeoGuide = false,
   children,
 }: ToolShellProps) {
   const { lang, isModern, trackClick } = useApp();
@@ -110,7 +112,7 @@ export function ToolShell({
           </Link>
         </div>
 
-        <ToolSeoGuide slug={slug} />
+        {!hideSeoGuide && <ToolSeoGuide slug={slug} />}
       </main>
     );
   }
@@ -190,7 +192,7 @@ export function ToolShell({
         </Link>
       </div>
 
-      <ToolSeoGuide slug={slug} />
+      {!hideSeoGuide && <ToolSeoGuide slug={slug} />}
     </main>
   );
 }

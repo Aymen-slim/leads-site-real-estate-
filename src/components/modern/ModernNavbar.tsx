@@ -66,7 +66,7 @@ export function ModernNavbar() {
               <Image
                 src="/images/vurderboligen-logo.png"
                 alt="VurderBoligen"
-                width={200}
+                width={213}
                 height={34}
                 priority
                 className="h-8 sm:h-9 w-auto"

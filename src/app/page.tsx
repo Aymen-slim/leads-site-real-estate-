@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useApp } from "@/context/AppContext";
 import { ArrowRightIcon } from "@/components/Icons";
-import { HousePriceGrowthCalculator } from "@/components/HousePriceGrowthCalculator";
+import { HomePopularCalculator } from "@/components/HomePopularCalculator";
+import { HeroEstimateFunnel } from "@/components/HeroEstimateFunnel";
 import { ModernHome } from "@/components/modern/ModernHome";
 
 export default function HomePage() {
@@ -89,79 +90,108 @@ export default function HomePage() {
 
   return (
     <main className="bg-[#FFFFFF]">
-      {/* 1. KROGSVEEN TWO-IMAGE SPLIT HERO (A/B TESTED) */}
+      {/* 1. ARCHITECTURAL FULL-BLEED HERO + FLOATING ESTIMATE FUNNEL (A/B TESTED) */}
       {landingVariant === "A" ? (
-        <section className="bg-[#FFFFFF] pt-6 sm:pt-8 pb-12 lg:pb-16">
-          <div className="kr-container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
-              {/* Left Wide Hero Split (8 cols) */}
-              <div className="lg:col-span-8 relative min-h-[380px] sm:min-h-[460px] lg:min-h-[490px] bg-[#DCE2CF] rounded-none overflow-clip flex items-end">
-                <Image
-                  src="/images/ad-villa-oslo.jpg"
-                  alt={
-                    lang === "no"
-                      ? "Norsk enebolig med hage i dagslys"
-                      : "Norwegian detached family home in natural daylight"
-                  }
-                  fill
-                  priority
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="object-cover"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-[#000000]/40 to-transparent"
-                  aria-hidden="true"
-                />
-                <div className="relative z-10 p-6 sm:p-10 lg:p-12 max-w-2xl w-full">
-                  <h1 className="font-serif text-[34px] sm:text-[50px] lg:text-[60px] leading-[1.08] font-normal text-[#FFFFFF] tracking-[-0.015em]">
-                    {t.landing.variantA.title}
-                  </h1>
-                  <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
-                    <Link
-                      href="/koble-til-megler?source=hero-a"
-                      rel="nofollow"
-                      onClick={() => trackClick("hero-a")}
-                      className="min-h-[52px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-none bg-[#B8C49E] hover:bg-[#C5D0AF] active:scale-[0.985] text-[#000000] text-[17px] font-medium transition-all"
+        <section className="relative overflow-clip bg-[#141714] border-b border-[#DCE2CF]">
+          <Image
+            src="/images/ad-villa-oslo.jpg"
+            alt={
+              lang === "no"
+                ? "Norsk enebolig med hage i dagslys"
+                : "Norwegian detached family home in natural daylight"
+            }
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(16,18,16,0.84) 0%, rgba(16,18,16,0.58) 48%, rgba(16,18,16,0.30) 100%)",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-[#101210]/30 via-transparent to-[#101210]/55"
+            aria-hidden="true"
+          />
+
+          <div className="kr-container relative z-10 py-10 sm:py-14 lg:py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <p className="font-mono text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.14em] text-[#DCE2CF]">
+                  {lang === "no"
+                    ? "NORSK BOLIGPORTAL · VERDIVURDERING"
+                    : "NORWEGIAN SELLER PORTAL · VALUATION"}
+                </p>
+
+                <h1 className="font-serif text-[36px] sm:text-[50px] lg:text-[58px] leading-[1.06] font-normal text-[#FFFFFF] tracking-[-0.015em] max-w-[16ch]">
+                  {t.landing.variantA.title}
+                </h1>
+
+                <p className="text-[16px] sm:text-[18px] leading-relaxed text-[#EDF0E7] max-w-[50ch]">
+                  {t.landing.variantA.subtitle}
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {(lang === "no"
+                    ? [
+                        "100 % gratis & uforpliktende",
+                        "15 boligkalkulatorer",
+                        "Lokalkjente meglere",
+                      ]
+                    : [
+                        "100% free & non-binding",
+                        "15 seller calculators",
+                        "Local Norwegian agents",
+                      ]
+                  ).map((chip) => (
+                    <span
+                      key={chip}
+                      className="font-mono text-[11px] tracking-[0.04em] border border-[#FFFFFF]/25 bg-[#101210]/45 backdrop-blur-xs px-3 py-1.5 text-[#FFFFFF]"
                     >
-                      <span>{t.landing.variantA.primaryCta}</span>
-                    </Link>
-                    <Link
-                      href="/verktoy/pris-per-m2"
-                      className="min-h-[52px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-none bg-[#FFFFFF] hover:bg-[#EDF0E7] active:scale-[0.985] text-[#000000] text-[17px] font-medium transition-all"
-                    >
-                      <span>
-                        {lang === "no"
-                          ? "Sjekk lokale priser"
-                          : "Check Local Prices"}
-                      </span>
-                    </Link>
-                  </div>
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                  <Link
+                    href="/koble-til-megler?source=hero-a"
+                    rel="nofollow"
+                    onClick={() => trackClick("hero-a")}
+                    className="min-h-[50px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none bg-[#B8C49E] hover:bg-[#C5D0AF] active:scale-[0.985] text-[#000000] text-[16px] font-medium transition-all"
+                  >
+                    <span>{t.landing.variantA.primaryCta}</span>
+                    <ArrowRightIcon className="w-4 h-4 shrink-0" />
+                  </Link>
+                  <Link
+                    href="/verktoy/pris-per-m2"
+                    className="min-h-[50px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none border border-[#FFFFFF]/45 bg-[#101210]/35 hover:bg-[#101210]/55 active:scale-[0.985] text-[#FFFFFF] text-[16px] font-medium transition-all"
+                  >
+                    <span>
+                      {lang === "no"
+                        ? "Sjekk lokale priser"
+                        : "Check Local Prices"}
+                    </span>
+                  </Link>
                 </div>
               </div>
 
-              {/* Right Tall Split Photo (4 cols) */}
-              <div className="hidden lg:block lg:col-span-4 relative min-h-[490px] bg-[#DCE2CF] rounded-none overflow-clip">
-                <Image
-                  src="/images/ad-family-home.jpg"
-                  alt={
-                    lang === "no"
-                      ? "Tradisjonell norsk familiebolig"
-                      : "Classic Norwegian family home"
-                  }
-                  fill
-                  sizes="33vw"
-                  className="object-cover"
-                />
+              <div className="lg:col-span-5">
+                <HeroEstimateFunnel source="hero-funnel-a" variant="classic" />
               </div>
             </div>
           </div>
         </section>
       ) : (
-        /* VARIANT B: Full-Bleed Botanical Sage Hero with Blended Villa Photo */
+        /* VARIANT B: Full-Bleed Botanical Sage Hero with Blended Villa Photo + Floating Funnel */
         <section className="relative overflow-clip bg-[#EDF0E7] border-b border-[#DCE2CF]">
           {/* Right Architectural Villa Backdrop smoothly faded into left sage canvas */}
-          <div className="hidden lg:block absolute inset-y-0 right-0 w-[60%]">
+          <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%]">
             <Image
               src="/images/ad-villa-oslo.jpg"
               alt={
@@ -172,7 +202,7 @@ export default function HomePage() {
               fill
               priority
               fetchPriority="high"
-              sizes="60vw"
+              sizes="62vw"
               className="object-cover object-center"
             />
             <div
@@ -215,13 +245,48 @@ export default function HomePage() {
             />
           </svg>
 
-          <div className="kr-container relative z-10 py-14 sm:py-20 lg:py-24">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6 space-y-7">
-                <h1 className="font-serif text-[42px] sm:text-[56px] lg:text-[64px] leading-[1.06] font-semibold text-[#1E221D] tracking-[-0.02em] max-w-lg">
+          <div className="kr-container relative z-10 py-10 sm:py-14 lg:py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <p className="font-mono text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.14em] text-[#5D726A]">
+                  {lang === "no"
+                    ? "GRATIS VERDIVURDERING · NORGE"
+                    : "FREE PROPERTY VALUATION · NORWAY"}
+                </p>
+
+                <h1 className="font-serif text-[40px] sm:text-[54px] lg:text-[60px] leading-[1.06] font-semibold text-[#1E221D] tracking-[-0.02em] max-w-lg">
                   {t.landing.variantB.title}
                 </h1>
-                <div>
+
+                <p className="text-[16px] sm:text-[18px] leading-relaxed text-[#292823] max-w-[46ch]">
+                  {lang === "no"
+                    ? "Få et raskt verdiestimat basert på lokale m²-priser og sammenlign tilbud fra meglere som kjenner nabolaget ditt."
+                    : "Get a quick value estimate based on local m² prices and compare offers from local Norwegian agents."}
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {(lang === "no"
+                    ? [
+                        "100 % uforpliktende",
+                        "Oppdaterte 2026-tall",
+                        "Svar innen 24 timer",
+                      ]
+                    : [
+                        "100% non-binding",
+                        "Updated 2026 data",
+                        "Reply within 24h",
+                      ]
+                  ).map((chip) => (
+                    <span
+                      key={chip}
+                      className="font-mono text-[11px] tracking-[0.04em] border border-[#5D726A]/35 bg-[#FFFFFF]/80 px-3 py-1.5 text-[#1E221D]"
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="pt-1">
                   <Link
                     href="/koble-til-megler?source=landing-b"
                     rel="nofollow"
@@ -234,28 +299,16 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Mobile / Tablet House Photo */}
-              <div className="lg:hidden relative aspect-[16/10] w-full bg-[#DCE2CF] rounded-none overflow-clip">
-                <Image
-                  src="/images/ad-villa-oslo.jpg"
-                  alt={
-                    lang === "no"
-                      ? "Norsk enebolig med hage"
-                      : "Norwegian detached family home"
-                  }
-                  fill
-                  priority
-                  sizes="100vw"
-                  className="object-cover"
-                />
+              <div className="lg:col-span-5">
+                <HeroEstimateFunnel source="hero-funnel-b" variant="classic" />
               </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* 2. HOUSE VALUE CALCULATOR (HOME PAGE A) */}
-      {landingVariant === "A" && <HousePriceGrowthCalculator />}
+      {/* 2. MOST SEARCHED HOME CALCULATOR (HOME A & HOME B) */}
+      <HomePopularCalculator variant="classic" />
 
       {/* 3. EDITORIAL 2-COLUMN SPLIT INTRO ("The recipe for a great home sale") */}
       <section className="py-14 sm:py-16 lg:py-20 bg-[#FFFFFF]">

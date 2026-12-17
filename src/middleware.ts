@@ -19,6 +19,14 @@ import { ADMIN_COOKIE, authConfigured, verifySessionToken } from "@/lib/auth";
 
 const PUBLIC_ADMIN_PATHS = ["/admin/login", "/api/admin/login"];
 
+// Permanently removed empty-land-plot URLs. Returning 410 Gone (instead of
+// redirecting to unrelated cabin pages) avoids Soft-404 treatment in Google Search.
+const GONE_PATHS = new Set([
+  "/guider/skille-ut-og-selge-tomt",
+  "/verktoy/tomtedeling",
+  "/tools/land-buildability",
+]);
+
 // Known search, social preview, and AI-search crawlers. Pinning these to a single
 // deterministic canonical variant prevents A/B H1/content churn across crawls and
 // avoids setting unnecessary tracking cookies on crawler responses.
@@ -31,6 +39,22 @@ function isCrawlerUserAgent(ua: string | null): boolean {
 
 export async function middleware(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl;
+
+  // ---------- 0. Permanently removed URLs (410 Gone) ----------
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (GONE_PATHS.has(normalizedPath)) {
+    return new NextResponse(
+      `<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Siden er fjernet (410) | VurderBoligen</title></head><body style="font-family:system-ui,sans-serif;max-width:640px;margin:64px auto;padding:0 20px;color:#292823;line-height:1.6"><h1>Denne siden er fjernet</h1><p>VurderBoligen fokuserer på kalkulatorer og guider for salg av bolig, leilighet og hytte i Norge.</p><p><a href="/verktoy">Se alle gratis boligkalkulatorer</a> · <a href="/guider">Les selgerguidene</a></p></body></html>`,
+      {
+        status: 410,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "X-Robots-Tag": "noindex, follow",
+          "Cache-Control": "public, max-age=3600",
+        },
+      }
+    );
+  }
 
   // ---------- 1. Admin protection ----------
   if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
@@ -140,20 +164,35 @@ export async function middleware(req: NextRequest) {
 
   const res = NextResponse.next({ request: { headers: requestHeaders } });
 
-  // Allow browser bfcache on public pages while still revalidating A/B/language state.
-  // Next.js force-dynamic defaults to `no-store`, which disqualifies bfcache.
-  res.headers.set("Cache-Control", "private, no-cache, max-age=0, must-revalidate");
+  // Edge-cache static editorial SEO pages (guides + /om-oss) for anonymous/crawler
+  // traffic without personalized cookies, improving TTFB and crawl efficiency while
+  // keeping A/B-tested or personalized requests safely private.
+  const isCacheableEditorial =
+    (pathname === "/guider" ||
+      pathname.startsWith("/guider/") ||
+      pathname === "/om-oss") &&
+    !isAdmin &&
+    !isPreviewActive &&
+    !req.cookies.get("kr_lang")?.value &&
+    !req.cookies.get(AB_COOKIE)?.value &&
+    !req.cookies.get("kr_consent")?.value;
 
-  // Reinforce canonical consolidation on parameterized funnel URLs and the /selg alias
-  // so search engines consolidate tracking query variants to /koble-til-megler.
-  if (
-    (pathname === "/koble-til-megler" && searchParams.toString().length > 0) ||
-    pathname === "/selg"
-  ) {
+  res.headers.set(
+    "Cache-Control",
+    isCacheableEditorial
+      ? "public, s-maxage=3600, stale-while-revalidate=86400"
+      : "private, no-cache, max-age=0, must-revalidate"
+  );
+
+  // Prevent parameterized funnel CTA URLs (/koble-til-megler?source=...) from
+  // entering Google's index and cannibalizing local city/area/calculator pages,
+  // while keeping bare /koble-til-megler indexable and preserving all form routing.
+  if (pathname === "/koble-til-megler" && searchParams.toString().length > 0) {
     const siteUrl = (
       process.env.NEXT_PUBLIC_SITE_URL || "https://vurderboligen.no"
     ).replace(/\/$/, "");
     res.headers.set("Link", `<${siteUrl}/koble-til-megler>; rel="canonical"`);
+    res.headers.set("X-Robots-Tag", "noindex, follow");
   }
 
   if (!isCrawler && !isPreviewActive && (landing.changed || funnel.changed)) {

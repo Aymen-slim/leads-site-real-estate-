@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import { CheckMarkIcon } from "@/components/Icons";
+import { getConsent } from "@/lib/consent";
+import { reportGoogleAdsConversion } from "@/lib/ga";
 
 interface SavedLeadSummary {
   name?: string;
@@ -11,22 +13,31 @@ interface SavedLeadSummary {
   location?: string;
   property?: string;
   returnTo?: string;
+  conversionId?: string;
 }
 
 export function ThankYouClient() {
-  const { lang, isModern, t } = useApp();
+  const { lang, isModern, isPreview, t } = useApp();
   const [summary, setSummary] = useState<SavedLeadSummary | null>(null);
 
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem("kr_last_lead");
       if (raw) {
-        setSummary(JSON.parse(raw) as SavedLeadSummary);
+        const parsed = JSON.parse(raw) as SavedLeadSummary;
+        setSummary(parsed);
+        if (!isPreview) {
+          reportGoogleAdsConversion({
+            transactionId: parsed.conversionId || null,
+            phone: parsed.phone || null,
+            consented: getConsent().analytics,
+          });
+        }
       }
     } catch {
       // Ignore storage errors.
     }
-  }, []);
+  }, [isPreview]);
 
   const backHref =
     summary?.returnTo && summary.returnTo.startsWith("/")

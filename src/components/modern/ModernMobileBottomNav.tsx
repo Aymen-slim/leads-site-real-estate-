@@ -10,6 +10,14 @@ export function ModernMobileBottomNav() {
   const pathname = usePathname();
   const { lang, trackClick } = useApp();
 
+  const isFunnelFocused =
+    pathname === "/koble-til-megler" ||
+    pathname === "/selg" ||
+    pathname === "/connect-agency" ||
+    pathname === "/sell" ||
+    pathname === "/takk";
+  if (isFunnelFocused) return null;
+
   const isHome = pathname === "/";
   const isTools = pathname.startsWith("/verktoy") || pathname.startsWith("/tools") || pathname.startsWith("/boligpris");
   const isAgency = pathname === "/koble-til-megler" || pathname === "/selg" || pathname === "/connect-agency" || pathname === "/sell";

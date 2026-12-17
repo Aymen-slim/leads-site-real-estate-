@@ -29,7 +29,7 @@ export function Footer() {
               <Image
                 src="/images/vurderboligen-logo.png"
                 alt="VurderBoligen"
-                width={205}
+                width={219}
                 height={35}
                 className="h-8 sm:h-9 w-auto"
               />
@@ -90,6 +90,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/om-oss"
+                  className="inline-flex items-center min-h-[40px] text-[#292823] hover:text-[#000000] underline decoration-[#5D726A] underline-offset-4"
+                >
+                  {lang === "no" ? "Om oss & metode" : "About & Methodology"}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/personvern"
                   className="inline-flex items-center min-h-[40px] text-[#292823] hover:text-[#000000] underline decoration-[#5D726A] underline-offset-4"
                 >
@@ -130,8 +138,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* SEO Links Strip: Top Calculators & Local Prices */}
-        <div className="mt-10 pt-6 border-t border-[#DCE2CF] grid grid-cols-1 md:grid-cols-2 gap-6 text-[14px]">
+        {/* SEO Links Strip: Top Calculators, Guides, Property Tax & Local Prices */}
+        <div className="mt-10 pt-6 border-t border-[#DCE2CF] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-[14px]">
           <div className="space-y-2">
             <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[#000000]">
               {lang === "no" ? "Populære boligkalkulatorer" : "Popular Free Calculators"}
@@ -143,23 +151,54 @@ export function Footer() {
               <Link href="/verktoy/gevinstskatt" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
                 {lang === "no" ? "Gevinstskatt & botid" : "Capital Gains Tax"}
               </Link>
-              <Link href="/verktoy/kjope-ut-samboer" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
-                {lang === "no" ? "Kjøpe ut samboer" : "Partner Buyout"}
-              </Link>
               <Link href="/verktoy/mellomfinansiering" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
                 {lang === "no" ? "Mellomfinansiering" : "Bridge Loan"}
-              </Link>
-              <Link href="/verktoy/leie-ut-eller-selge" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
-                {lang === "no" ? "Leie ut eller selge" : "Rent vs. Sell"}
-              </Link>
-              <Link href="/verktoy/eiendomsskatt" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
-                {lang === "no" ? "Eiendomsskatt" : "Property Tax"}
               </Link>
               <Link href="/verktoy/dokumentavgift" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
                 {lang === "no" ? "Dokumentavgift" : "Stamp Duty"}
               </Link>
+              <Link href="/verktoy/tomtefeste" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
+                {lang === "no" ? "Tomtefeste" : "Ground Lease"}
+              </Link>
               <Link href="/verktoy/solforhold" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
                 {lang === "no" ? "Solforhold" : "Sun Conditions"}
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[#000000]">
+              {lang === "no" ? "Populære selgerguider" : "Popular Seller Guides"}
+            </h3>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+              <Link href="/guider/verdivurdering-og-e-takst" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
+                {lang === "no" ? "Verdivurdering & E-takst pris" : "Valuation & E-takst"}
+              </Link>
+              <Link href="/guider/hva-koster-eiendomsmegler" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
+                {lang === "no" ? "Hva koster eiendomsmegler?" : "Broker Cost Guide"}
+              </Link>
+              <Link href="/guider/skatt-ved-salg-av-bolig" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
+                {lang === "no" ? "Skatt ved salg av bolig" : "Tax on Home Sale"}
+              </Link>
+              <Link href="/guider/selge-arvet-bolig-og-dodsbo" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
+                {lang === "no" ? "Selge arvet bolig" : "Inherited Home"}
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[#000000]">
+              {lang === "no" ? "Eiendomsskatt 2026" : "2026 Property Tax"}
+            </h3>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+              <Link href="/verktoy/eiendomsskatt/oslo" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">Oslo</Link>
+              <Link href="/verktoy/eiendomsskatt/bergen" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">Bergen</Link>
+              <Link href="/verktoy/eiendomsskatt/trondheim" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">Trondheim</Link>
+              <Link href="/verktoy/eiendomsskatt/stavanger" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">Stavanger</Link>
+              <Link href="/verktoy/eiendomsskatt/baerum" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">Bærum</Link>
+              <Link href="/verktoy/eiendomsskatt/drammen" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">Drammen</Link>
+              <Link href="/verktoy/eiendomsskatt" className="hover:text-[#000000] underline decoration-[#5D726A]/60 underline-offset-4">
+                {lang === "no" ? "Alle 20 kommuner" : "All 20 cities"}
               </Link>
             </div>
           </div>

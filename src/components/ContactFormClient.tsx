@@ -3,6 +3,8 @@
 import React, { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
+import { getConsent } from "@/lib/consent";
+import { sendGaEvent } from "@/lib/ga";
 import {
   captureAttribution,
   getOrCreateSessionId,
@@ -221,6 +223,9 @@ export function ContactFormClient() {
           utmSource: attr.utmSource,
           utmMedium: attr.utmMedium,
           utmCampaign: attr.utmCampaign,
+          gclid: attr.gclid,
+          gbraid: attr.gbraid,
+          wbraid: attr.wbraid,
           lang,
         }),
       });
@@ -234,6 +239,15 @@ export function ContactFormClient() {
               : "Could not send your message right now. Please try again.")
         );
         return;
+      }
+
+      if (getConsent().analytics) {
+        sendGaEvent("generate_lead", {
+          source: "contact",
+          topic,
+          landing_page: attr.landingPage,
+          landing_variant: landingVariant,
+        });
       }
 
       setSubmitted({

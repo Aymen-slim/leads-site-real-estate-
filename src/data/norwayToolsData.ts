@@ -37,6 +37,7 @@ export interface ToolCatalogEntry {
     | "document-fee"
     | "cabin-cost"
     | "energy-rating"
+    | "ground-lease"
     | "sun-conditions";
   featured?: boolean;
   isNew?: boolean;
@@ -70,7 +71,7 @@ export interface ToolCatalogEntry {
 }
 
 export const TOOL_CATEGORIES: { id: "all" | ToolCategory; labelNo: string; labelEn: string }[] = [
-  { id: "all", labelNo: "Alle verktøy (14)", labelEn: "All Tools (14)" },
+  { id: "all", labelNo: "Alle verktøy (15)", labelEn: "All Tools (15)" },
   { id: "sale-tax", labelNo: "Salg, megler & skatt", labelEn: "Selling, Broker & Tax" },
   { id: "value-family", labelNo: "Verdi, arv & samliv", labelEn: "Value, Estate & Family" },
   { id: "buy-move", labelNo: "Kjøp, lån & utleie", labelEn: "Buying, Bridge & Rent" },
@@ -184,7 +185,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Adjust sale price, mortgage, commission (0.8%–2.5%) & tax status",
     sampleMetricNo: "3 881 950 kr",
     sampleMetricEn: "3 881 950 kr",
-    seoTitleNo: "Netto utbetalt ved boligsalg (2026) | VurderBoligen",
+    seoTitleNo: "Netto utbetalt etter boligsalg — Gratis kalkulator (2026)",
     seoDescNo:
       "Beregn hva du sitter igjen med på konto etter boligsalg i 2026. Trekk fra meglerprovisjon, tilstandsrapport, lån og eventuell 22 % gevinstskatt gratis.",
     seoKeywordsNo: [
@@ -362,7 +363,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap what needs work (paint, kitchen, bath, roof, windows)",
     sampleMetricNo: "0 kr utlegg",
     sampleMetricEn: "0 kr outlay",
-    seoTitleNo: "Pusse opp før salg? Kalkulator (2026) | VurderBoligen",
+    seoTitleNo: "Pusse opp før salg? Kalkulator for bad, kjøkken & lønnsomhet",
     seoDescNo:
       "Lønner det seg å pusse opp bad, kjøkken eller overflater før boligsalg i 2026? Sammenlign håndverkerpriser mot forventet prisøkning gratis.",
     seoKeywordsNo: [
@@ -457,7 +458,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap property type, residency rule & adjust price sliders",
     sampleMetricNo: "0 kr skatt",
     sampleMetricEn: "0 kr tax",
-    seoTitleNo: "Gevinstskatt bolig kalkulator (2026) | VurderBoligen",
+    seoTitleNo: "Gevinstskatt bolig kalkulator 2026 — Beregn 22 % skatt",
     seoDescNo:
       "Beregn 22 % gevinstskatt eller sjekk om bolig, sekundærbolig eller hytte kan selges skattefritt i 2026. Test 12/24 mnd og 5/8 år regler.",
     seoKeywordsNo: [
@@ -627,9 +628,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Pick property type, sale price, commission (0.8%–2.5%), marketing & optional insurance",
     sampleMetricNo: "111 800 kr totalt",
     sampleMetricEn: "111 800 kr total",
-    seoTitleNo: "Hva koster eiendomsmegler? Kalkulator 2026 | VurderBoligen",
+    seoTitleNo: "Meglerkostnad kalkulator 2026 — Beregn provisjon & totalpris",
     seoDescNo:
-      "Beregn total meglerkostnad, provisjon (1–3,6 %), tilstandsrapport og boligselgerforsikring i 2026. Sammenlign megler mot å selge bolig selv.",
+      "Beregn total meglerkostnad på 10 sekunder: sammenlign provisjon (1–3,6 %), fastpris, tilretteleggingsgebyr og selge-selv mot full meglerpakke.",
     seoKeywordsNo: [
       "hva koster eiendomsmegler kalkulator",
       "meglerprovisjon kalkulator",
@@ -721,7 +722,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Adjust home value, remaining loan, rate, housing costs & overlap (1–6 mo)",
     sampleMetricNo: "28 369 kr / mnd totalt",
     sampleMetricEn: "28 369 kr / mo total",
-    seoTitleNo: "Mellomfinansiering kalkulator (2026) | VurderBoligen",
+    seoTitleNo: "Mellomfinansiering kalkulator 2026 — Beregn rente & kostnad",
     seoDescNo:
       "Beregn hva mellomfinansiering koster per måned etter 22 % rentefradrag i 2026. Sjekk bankens 10–15 % sikkerhetsmargin og om du bør selge først.",
     seoKeywordsNo: [
@@ -808,7 +809,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Adjust value, monthly rent, mortgage & residency tax status",
     sampleMetricNo: "2,4 % netto yield",
     sampleMetricEn: "2.4% net yield",
-    seoTitleNo: "Leie ut eller selge bolig? Kalkulator 2026 | VurderBoligen",
+    seoTitleNo: "Leie ut eller selge bolig? Kalkulator (2026) — Regn ut fasit",
     seoDescNo:
       "Regn ut om utleie eller skattefritt salg lønner seg i 2026. Beregn netto kontantstrøm, 22 % utleieskatt, formuesskatt og 12-måneders botidsfelle.",
     seoKeywordsNo: [
@@ -903,9 +904,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Pick municipality, property type & slide market value",
     sampleMetricNo: "1 785 kr / år",
     sampleMetricEn: "1 785 kr / yr",
-    seoTitleNo: "Eiendomsskatt kalkulator (2026) — 20 byer | VurderBoligen",
+    seoTitleNo: "Eiendomsskatt kalkulator 2026 — Satser i norske kommuner",
     seoDescNo:
-      "Beregn 2026-eiendomsskatt i Oslo (1,7 ‰), Bergen, Trondheim, Stavanger m.fl. Sjekk 30 % reduksjonsfaktor, bunnfradrag og kommuner med 0 kr.",
+      "Sjekk hvilke norske kommuner som har eiendomsskatt i 2026, sammenlign promillesats og bunnfradrag, og beregn din årlige skatt på bolig og hytte.",
     seoKeywordsNo: [
       "eiendomsskatt kalkulator",
       "eiendomsskatt oslo kalkulator",
@@ -997,16 +998,16 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap ownership type (freehold / co-op / new-build) & slide price",
     sampleMetricNo: "151 350 kr omk.",
     sampleMetricEn: "151 350 kr fees",
-    seoTitleNo: "Dokumentavgift kalkulator (2026) — 2,5 % | VurderBoligen",
+    seoTitleNo: "Dokumentavgift & tinglysingsgebyr kalkulator 2026 (2,5 %)",
     seoDescNo:
-      "Beregn 2,5 % dokumentavgift og Kartverkets 2026-tinglysingsgebyr (545 kr + 260 kr pantattest) for selveier, nybygg og borettslag (0 kr).",
+      "Beregn 2,5 % dokumentavgift og tinglysingsgebyr (545 kr + 260 kr pantattest hos Kartverket) i 2026. Sjekk fritak for borettslag, nybygg og arv.",
     seoKeywordsNo: [
       "dokumentavgift kalkulator",
       "omkostninger kjøp av bolig kalkulator",
       "selveier vs borettslag kostnader",
       "tinglysingsgebyr skjøte 2026",
     ],
-    guideHeadingNo: "Slik sparer du på dokumentavgift ved boligbytte",
+    guideHeadingNo: "Dokumentavgift (2,5 %) og tinglysingsgebyr hos Kartverket i 2026",
     guideBodyNo:
       "Ved kjøp av brukt selveierbolig eller hytte i Norge i 2026 betaler kjøper 2,5 % dokumentavgift til staten på hele kjøpesummen, pluss Kartverkets tinglysingsgebyr på 545 kr per dokument og 260 kr for pantattest (1 350 kr med lån). Borettslag har 0 kr i dokumentavgift, og for nybygg beregnes 2,5 % kun på grunnverdien. Selger betaler aldri dokumentavgift, men må dekke eierskiftegebyr i borettslag etter burettslagslova § 4-6. Planlegger du boligbytte, bør du få en gratis lokal verdivurdering av nåværende bolig samtidig som du regner på kjøpsomkostningene på den nye.",
     guideHeadingEn: "How stamp duty differs across Norwegian property types",
@@ -1241,6 +1242,94 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     relatedSlugs: ["sell-as-is", "cabin-cost", "price-per-m2"],
   },
   {
+    slug: "ground-lease",
+    path: "/verktoy/tomtefeste",
+    source: "ground-lease",
+    category: "cabin-energy",
+    iconKey: "ground-lease",
+    isNew: true,
+    shortTitleNo: "Tomtefeste & Innløsning",
+    shortTitleEn: "Ground Lease Buyout",
+    titleNo: "Kalkulator for tomtefeste og innløsning (Festeavgift)",
+    titleEn: "Ground Lease (Tomtefeste) & Buyout Calculator",
+    descNo:
+      "Beregn lovfestet innløsningssum for festetomt på bolig og hytte (25× festeavgift eller 40 % råtomt), høyestebeløp 2026 (16 060 kr/daa) og omkostninger.",
+    descEn:
+      "Calculate statutory Norwegian leasehold buyout for homes and cabins (25× rent or 40% raw value), 2026 engangsløft cap (16,060 kr/dekar), and filing costs.",
+    controlHintNo: "Juster årlig festeavgift, råtomtverdi og innløsningsregel",
+    controlHintEn: "Slide annual ground rent, raw plot value & buyout rule",
+    sampleMetricNo: "375 000 kr innløsning",
+    sampleMetricEn: "375 000 kr buyout",
+    seoTitleNo: "Tomtefeste & innløsning kalkulator 2026 — Bolig & hytte",
+    seoDescNo:
+      "Regn ut innløsningssum for festetomt på bolig eller hytte (25× festeavgift vs. 40 % råtomt), 2026-høyestebeløp (16 060 kr/daa) og dokumentavgift.",
+    seoKeywordsNo: [
+      "tomtefeste kalkulator",
+      "innløsning av festetomt kalkulator",
+      "festeavgift kalkulator 2026",
+      "selge bolig på festetomt",
+      "selge hytte på festetomt",
+    ],
+    guideHeadingNo: "Reglene for innløsning av festetomt før bolig- eller hyttesalg",
+    guideBodyNo:
+      "Etter Tomtefesteloven §§ 32 og 37 kan du kreve innløsning av festetomt etter 30 år — deretter hvert 2. år for bolig og hvert 10. år for hytte — med 1 års skriftlig varsel (§ 36). Hovedregelen er 25× KPI-regulert festeavgift (maks 16 060 kr/daa i 2026) eller 40 % råtomtverdi på tidsbegrensede avtaler. I tillegg kommer 2,5 % dokumentavgift og 545 kr i tinglysingsgebyr per dokument. Siden eiertomt ofte utvider kjøpergruppen og reduserer prisavslag i budrunden, bør du be en lokal megler vurdere verdiøkningen av innløsning mot kostnaden før salg.",
+    guideHeadingEn: "Statutory rules for buying out a Norwegian leased plot before selling",
+    guideBodyEn:
+      "Under Norway's Ground Lease Act § 32, lessees may demand buyout after 30 years — and subsequently every 2 years for homes or every 10 years for cabins (with 1-year written notice under § 36). The default formula (§ 37) is 25× regulated annual rent (subject to the § 15 engangsløft cap of ~16,060 kr/dekar in 2026, applying even under 1 dekar). Landlords on fixed-term leases may instead demand 40% of raw unimproved plot value, while indefinite non-terminable leases are strictly 25×.",
+    dataSourceNo: "I tråd med Tomtefesteloven §§ 15, 32, 36 og 37, SSB KPI (maks 16 060 kr/daa i 2026) og Kartverket (545 kr).",
+    dataSourceEn: "Aligned with Ground Lease Act §§ 15, 32, 36, 37, SSB CPI (16,060 kr/dekar 2026 cap), and Kartverket (545 kr).",
+    referenceYear: "2026",
+    methodologyNo:
+      "Beregner KPI-regulert festeavgift, sammenligner 25× oppregulert festeavgift (hovedregel) mot 40 % av råtomtverdi (kun tidsbegrenset feste), og legger til 2,5 % dokumentavgift og Kartverkets 2026-tinglysingsgebyr (545 kr per dokument).",
+    methodologyEn:
+      "Computes CPI-adjusted ground rent, compares 25× regulated rent against 40% raw plot value (fixed-term leases only), and adds 2.5% stamp duty plus Kartverket's 2026 registration fees (545 kr per document).",
+    disclaimerNo:
+      "Veiledende beregning. Endelig innløsningssum avhenger av festekontraktens ordlyd, om engangsløft er gjennomført tidligere, fradrag for festers egne påkostninger på tomten og eventuelt skjønn. Krav må sendes skriftlig minst 1 år før innløsningstiden (§ 36).",
+    disclaimerEn:
+      "Indicative calculation. Final buyout price depends on contract terms, prior rent lifts, deductions for lessee-funded site improvements, and potential valuation appraisal. Notice must be sent at least 1 year in advance (§ 36).",
+    sources: [
+      {
+        name: "Lovdata (Tomtefesteloven)",
+        detailNo: "§§ 15 (KPI / høyestebeløp), 32 (30 år / 2 år / 10 år), 36 (1 års varsel) og 37 (25× / 40 %)",
+        detailEn: "Ground Lease Act §§ 15, 32, 36, and 37 governing rent caps and buyout formulas",
+        url: "https://lovdata.no/dokument/NL/lov/1996-12-20-106",
+      },
+      {
+        name: "SSB (Konsumprisindeksen)",
+        detailNo: "KPI-grunnlag for regulering av festeavgift og 2026-høyestebeløp (16 060 kr/dekar)",
+        detailEn: "CPI benchmark for rent adjustments and 2026 max cap (16,060 kr/dekar)",
+        url: "https://www.ssb.no/priser-og-prisindekser/konsumpriser/statistikk/konsumpriser",
+      },
+      {
+        name: "Kartverket",
+        detailNo: "2,5 % dokumentavgift og 545 kr tinglysingsgebyr ved innløsning",
+        detailEn: "2.5% stamp duty and 545 kr deed registration fee upon buyout",
+        url: "https://www.kartverket.no/eiendom/tinglysing/tinglysingsgebyr",
+      },
+    ],
+    faqs: [
+      {
+        qNo: "Hva er høyestebeløpet for festeavgift i 2026?",
+        aNo: "Maksimal årlig festeavgift ved engangsløft etter Tomtefesteloven § 15 er KPI-regulert fra 9 000 kr (2002) til ca. 16 060 kr per dekar (1 000 m²) i 2026 — og beløpet gjelder fullt ut også for tomter under 1 dekar.",
+        qEn: "What is the statutory ground rent cap per dekar in 2026?",
+        aEn: "The Tomtefesteloven § 15 engangsløft cap is CPI-indexed from 9,000 kr (2002) to ~16,060 kr per dekar (1,000 m²) in 2026, applying in full even to plots smaller than 1 dekar.",
+      },
+      {
+        qNo: "Når kan jeg kreve innløsning — og når må kravet sendes?",
+        aNo: "Når festetiden har vart i 30 år kan du kreve innløsning, og deretter hvert 2. år for boligtomt og hvert 10. år for fritidstomt (§ 32). Skriftlig krav må normalt være mottatt av bortfester minst 1 år før innløsningstidspunktet (§ 36).",
+        qEn: "When can I buy out a leased plot, and what is the notice deadline?",
+        aEn: "You can claim buyout after 30 years, then every 2 years for homes or every 10 years for cabins (§ 32). Written notice must generally be delivered at least 1 year before the milestone (§ 36).",
+      },
+      {
+        qNo: "Lønner det seg å innløse festetomten før jeg selger boligen eller hytta?",
+        aNo: "Ofte ja, særlig når 25× festeavgift gir en lavere innløsningssum enn verdiøkningen en selveiertomt gir i budrunden. Husk 1 års varslingsfrist (§ 36), og be en lokal megler om en uforpliktende verdivurdering med og uten festetomt før du sender krav til bortfester.",
+        qEn: "Does it pay off to buy out a leased plot before selling a home or cabin?",
+        aEn: "Often yes, especially when 25× ground rent yields a buyout cost lower than the resale premium of a freehold plot. Remember the 1-year notice deadline (§ 36), and ask a local broker for a free valuation with and without the lease before filing.",
+      },
+    ],
+    relatedSlugs: ["cabin-cost", "document-fee", "price-per-m2"],
+  },
+  {
     slug: "sun-conditions",
     path: "/verktoy/solforhold",
     source: "sun-conditions",
@@ -1345,6 +1434,8 @@ export interface MunicipalityTaxRule {
   countyEn: string;
   cityMatchId?: string; // maps to NORWAY_CITIES id if available
   hasResidentialTax: boolean;
+  valuationMethod: "skatteetaten" | "kommunal" | "none";
+  officialUrl: string;
   promilleHome: number; // e.g. 1.7 = 0.17%
   promilleCabin: number;
   bunnfradragHome: number; // NOK deducted from tax base (after 30% reduction)
@@ -1362,6 +1453,8 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     countyEn: "Oslo",
     cityMatchId: "oslo",
     hasResidentialTax: true,
+    valuationMethod: "skatteetaten",
+    officialUrl: "https://www.oslo.kommune.no/skatt-og-naring/skatt-og-avgift/eiendomsskatt/",
     promilleHome: 1.7,
     promilleCabin: 1.7,
     bunnfradragHome: 4_900_000,
@@ -1377,6 +1470,8 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     countyEn: "Akershus",
     cityMatchId: "baerum",
     hasResidentialTax: false,
+    valuationMethod: "none",
+    officialUrl: "https://www.baerum.kommune.no/tjenester/vann-avlop-og-renovasjon/kommunale-gebyrer/",
     promilleHome: 0,
     promilleCabin: 0,
     bunnfradragHome: 0,
@@ -1390,7 +1485,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Asker",
     countyNo: "Akershus",
     countyEn: "Akershus",
+    cityMatchId: "asker",
     hasResidentialTax: false,
+    valuationMethod: "none",
+    officialUrl: "https://www.asker.kommune.no/vann-avlop-og-renovasjon/kommunale-gebyrer/",
     promilleHome: 0,
     promilleCabin: 0,
     bunnfradragHome: 0,
@@ -1406,6 +1504,8 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     countyEn: "Vestland",
     cityMatchId: "bergen",
     hasResidentialTax: true,
+    valuationMethod: "skatteetaten",
+    officialUrl: "https://www.bergen.kommune.no/innbyggerhjelpen/skatt-og-avgifter/eiendomsskatt",
     promilleHome: 2.6,
     promilleCabin: 2.6,
     bunnfradragHome: 750_000,
@@ -1421,6 +1521,8 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     countyEn: "Trøndelag",
     cityMatchId: "trondheim",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://www.trondheim.kommune.no/tema/skatt-og-avgift/eiendomsskatt/",
     promilleHome: 2.65,
     promilleCabin: 2.65,
     bunnfradragHome: 700_000,
@@ -1436,6 +1538,8 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     countyEn: "Rogaland",
     cityMatchId: "stavanger",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://www.stavanger.kommune.no/bolig-og-bygg/eiendomsskatt/",
     promilleHome: 1.0,
     promilleCabin: 1.0,
     bunnfradragHome: 0,
@@ -1451,6 +1555,8 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     countyEn: "Buskerud",
     cityMatchId: "drammen",
     hasResidentialTax: false,
+    valuationMethod: "none",
+    officialUrl: "https://www.drammen.kommune.no/tjenester/skatt-avgifter-og-gebyrer/",
     promilleHome: 0,
     promilleCabin: 0,
     bunnfradragHome: 0,
@@ -1466,6 +1572,8 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     countyEn: "Agder",
     cityMatchId: "kristiansand",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://www.kristiansand.kommune.no/navigasjon/bolig-kart-og-eiendom/eiendomsskatt/",
     promilleHome: 1.96,
     promilleCabin: 1.96,
     bunnfradragHome: 0,
@@ -1481,6 +1589,8 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     countyEn: "Troms",
     cityMatchId: "tromso",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://tromso.kommune.no/eiendomsskatt",
     promilleHome: 4.0,
     promilleCabin: 4.0,
     bunnfradragHome: 0,
@@ -1494,7 +1604,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Fredrikstad",
     countyNo: "Østfold",
     countyEn: "Østfold",
+    cityMatchId: "fredrikstad",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://www.fredrikstad.kommune.no/tjenester/bolig-eiendom/eiendomsskatt/",
     promilleHome: 3.2,
     promilleCabin: 3.2,
     bunnfradragHome: 1_000_000,
@@ -1508,7 +1621,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Sandnes",
     countyNo: "Rogaland",
     countyEn: "Rogaland",
+    cityMatchId: "sandnes",
     hasResidentialTax: false,
+    valuationMethod: "none",
+    officialUrl: "https://www.sandnes.kommune.no/sti/bolig-og-eiendom/eiendomsskatt/",
     promilleHome: 0,
     promilleCabin: 0,
     bunnfradragHome: 0,
@@ -1522,7 +1638,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Sarpsborg",
     countyNo: "Østfold",
     countyEn: "Østfold",
+    cityMatchId: "sarpsborg",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://www.sarpsborg.com/tjenester/bolig-og-eiendom/eiendomsskatt/",
     promilleHome: 3.6,
     promilleCabin: 3.6,
     bunnfradragHome: 300_000,
@@ -1536,7 +1655,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Skien",
     countyNo: "Telemark",
     countyEn: "Telemark",
+    cityMatchId: "skien",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://www.skien.kommune.no/skien-kommune/tjenester/bolig-og-eiendom/eiendomsskatt/",
     promilleHome: 3.9,
     promilleCabin: 3.9,
     bunnfradragHome: 650_000,
@@ -1550,7 +1672,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Ålesund",
     countyNo: "Møre og Romsdal",
     countyEn: "Møre og Romsdal",
+    cityMatchId: "alesund",
     hasResidentialTax: true,
+    valuationMethod: "skatteetaten",
+    officialUrl: "https://alesund.kommune.no/tjenester/plan-bygg-og-eiendom/eiendom/eiendomsskatt/",
     promilleHome: 2.0,
     promilleCabin: 2.0,
     bunnfradragHome: 0,
@@ -1564,7 +1689,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Sandefjord",
     countyNo: "Vestfold",
     countyEn: "Vestfold",
+    cityMatchId: "sandefjord",
     hasResidentialTax: false,
+    valuationMethod: "none",
+    officialUrl: "https://www.sandefjord.kommune.no/teknisk-og-eiendom/kommunale-avgifter-og-gebyrer/",
     promilleHome: 0,
     promilleCabin: 0,
     bunnfradragHome: 0,
@@ -1578,7 +1706,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Tønsberg",
     countyNo: "Vestfold",
     countyEn: "Vestfold",
+    cityMatchId: "tonsberg",
     hasResidentialTax: false,
+    valuationMethod: "none",
+    officialUrl: "https://www.tonsberg.kommune.no/tjenester/vei-vann-og-avlop/kommunale-gebyrer/",
     promilleHome: 0,
     promilleCabin: 0,
     bunnfradragHome: 0,
@@ -1592,7 +1723,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Moss",
     countyNo: "Østfold",
     countyEn: "Østfold",
+    cityMatchId: "moss",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://www.moss.kommune.no/tjenester/bolig-og-eiendom/eiendomsskatt/",
     promilleHome: 2.38,
     promilleCabin: 2.38,
     bunnfradragHome: 0,
@@ -1606,7 +1740,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Bodø",
     countyNo: "Nordland",
     countyEn: "Nordland",
+    cityMatchId: "bodo",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://bodo.kommune.no/tjenester/bolig-og-eiendom/eiendomsskatt/",
     promilleHome: 4.0,
     promilleCabin: 4.0,
     bunnfradragHome: 700_000,
@@ -1620,7 +1757,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Hamar",
     countyNo: "Innlandet",
     countyEn: "Innlandet",
+    cityMatchId: "hamar",
     hasResidentialTax: true,
+    valuationMethod: "kommunal",
+    officialUrl: "https://www.hamar.kommune.no/tjenester/bolig-og-eiendom/eiendomsskatt/",
     promilleHome: 4.0,
     promilleCabin: 4.0,
     bunnfradragHome: 260_000,
@@ -1634,7 +1774,10 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     name: "Lillestrøm",
     countyNo: "Akershus",
     countyEn: "Akershus",
+    cityMatchId: "lillestrom",
     hasResidentialTax: true,
+    valuationMethod: "skatteetaten",
+    officialUrl: "https://www.lillestrom.kommune.no/bolig-kart-og-eiendom/eiendomsskatt/",
     promilleHome: 1.5,
     promilleCabin: 1.5,
     bunnfradragHome: 4_000_000,

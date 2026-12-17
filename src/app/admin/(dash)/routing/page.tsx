@@ -28,6 +28,7 @@ const TOOL_SOURCES = new Set([
   "document-fee",
   "cabin-cost",
   "energy-rating",
+  "ground-lease",
   "sun-conditions",
 ]);
 const AD_SOURCES = new Set(["ad-villa", "ad-apartment", "ad-cabin", "ad-family"]);
@@ -209,7 +210,7 @@ function RoutingInner() {
             onClick={() => applyPreset((s) => TOOL_SOURCES.has(s), "A")}
             className="px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#C3DCD0] hover:border-[#147A53] text-[#0F291E] font-semibold cursor-pointer transition-colors"
           >
-            All 14 Tools → Funnel A
+            All 15 Tools → Funnel A
           </button>
           <button
             type="button"

@@ -15,7 +15,8 @@ import {
   ShieldCheckIcon,
   LocationCrosshairIcon,
 } from "@/components/Icons";
-import { ModernHousePriceGrowthCalculator } from "@/components/modern/ModernHousePriceGrowthCalculator";
+import { HomePopularCalculator } from "@/components/HomePopularCalculator";
+import { HeroEstimateFunnel } from "@/components/HeroEstimateFunnel";
 
 // Modern NordHjem Landing Page (Home A layout only — Modern Home B is intentionally omitted).
 export function ModernHome() {
@@ -145,21 +146,43 @@ export function ModernHome() {
           />
         </svg>
 
-        <div className="nm-container relative z-10 py-10 sm:py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-6">
+        <div className="nm-container relative z-10 py-10 sm:py-14 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7ECE0] border border-[#D4DCCB] text-[#243323] text-[14px] font-medium">
                 <TrendingUpIcon className="w-4 h-4 text-[#243323]" />
                 <span>{lang === "no" ? "Eiendomsverdi & Salg" : "Property Valuation"}</span>
               </div>
 
-              <h1 className="nm-display text-[#1D281C] text-[40px] sm:text-[52px] lg:text-[62px]">
+              <h1 className="nm-display text-[#1D281C] text-[40px] sm:text-[52px] lg:text-[60px]">
                 {t.landing.variantA.title}
               </h1>
 
               <p className="text-[17px] sm:text-[19px] leading-relaxed text-[#495647] max-w-lg">
                 {t.landing.variantA.subtitle}
               </p>
+
+              <div className="flex flex-wrap gap-2">
+                {(lang === "no"
+                  ? [
+                      "100 % gratis & uforpliktende",
+                      "15 boligkalkulatorer",
+                      "Lokalkjente meglere",
+                    ]
+                  : [
+                      "100% free & non-binding",
+                      "15 seller calculators",
+                      "Local Norwegian agents",
+                    ]
+                ).map((chip) => (
+                  <span
+                    key={chip}
+                    className="font-mono text-[11px] tracking-[0.04em] rounded-full border border-[#D4DCCB] bg-[#FFFFFF]/85 px-3 py-1.5 text-[#243323]"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <Link
@@ -177,27 +200,15 @@ export function ModernHome() {
               </div>
             </div>
 
-            <div className="lg:hidden relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#DCE2D4] shadow-sm">
-              <Image
-                src="/images/ad-villa-oslo.jpg"
-                alt={
-                  lang === "no"
-                    ? "Moderne norsk enebolig i dagslys"
-                    : "Modern Norwegian detached villa in daylight"
-                }
-                fill
-                priority
-                fetchPriority="high"
-                sizes="100vw"
-                className="object-cover"
-              />
+            <div className="lg:col-span-5">
+              <HeroEstimateFunnel source="hero-funnel-m" variant="modern" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. HOUSE PRICE GROWTH CALCULATOR */}
-      <ModernHousePriceGrowthCalculator />
+      {/* 2. MOST SEARCHED HOME CALCULATOR */}
+      <HomePopularCalculator variant="modern" />
 
       {/* 3. EDITORIAL FJORD RECIPE BANNER */}
       <section className="py-6 sm:py-8">

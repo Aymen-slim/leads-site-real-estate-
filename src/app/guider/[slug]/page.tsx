@@ -21,6 +21,7 @@ import {
   ShieldCheckIcon,
 } from "@/components/Icons";
 import { ToolIcon } from "@/components/ToolIcon";
+import { GuideValuationPicker } from "@/components/GuideValuationPicker";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -269,6 +270,34 @@ export default async function GuideDetailPage({ params }: PageProps) {
             </dl>
           </section>
 
+          {/* Interactive Decision Widget on Top Zero-Click Guide */}
+          {guide.slug === "verdivurdering-og-e-takst" && <GuideValuationPicker />}
+
+          {/* Paired Calculator Callout Banner on High-Intent Cost/Tax Guides */}
+          {(guide.slug === "hva-koster-eiendomsmegler" ||
+            guide.slug === "skatt-ved-salg-av-bolig") &&
+            relatedTools[0] && (
+              <div className="bg-[#FFFFFF] border-2 border-[#5D726A] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="text-[12px] font-semibold uppercase tracking-wider text-[#5D726A]">
+                    Interaktiv kalkulator (2026)
+                  </p>
+                  <p className="text-[17px] font-semibold text-[#000000]">
+                    {guide.slug === "hva-koster-eiendomsmegler"
+                      ? "Vil du beregne eksakt meglerkostnad for din boligverdi?"
+                      : "Usikker på om du oppfyller botiden eller må betale 22 % skatt?"}
+                  </p>
+                </div>
+                <Link
+                  href={relatedTools[0].path}
+                  className="min-h-[48px] shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#B8C49E] hover:bg-[#C5D0AF] text-[#000000] text-[15px] font-medium transition-colors"
+                >
+                  <span>Åpne {relatedTools[0].shortTitleNo.toLowerCase()}</span>
+                  <ArrowRightIcon className="w-4 h-4" />
+                </Link>
+              </div>
+            )}
+
           {/* Table of Contents */}
           <nav
             aria-label="Innhold i denne guiden"
@@ -434,7 +463,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
                   href="/verktoy"
                   className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#000000] underline decoration-[#5D726A] underline-offset-4"
                 >
-                  <span>Se alle 14 kalkulatorer</span>
+                  <span>Se alle {TOOL_CATALOG.length} kalkulatorer</span>
                   <ArrowRightIcon className="w-4 h-4" />
                 </Link>
               </div>

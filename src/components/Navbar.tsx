@@ -31,7 +31,7 @@ export function Navbar() {
             <Image
               src="/images/vurderboligen-logo.png"
               alt="VurderBoligen"
-              width={210}
+              width={225}
               height={36}
               priority
               className="h-8 sm:h-9 w-auto"

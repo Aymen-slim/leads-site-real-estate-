@@ -70,9 +70,9 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     titleNo: "Verdivurdering vs. E-takst i Norge 2026",
     subtitleNo:
       "Alt du må vite om forskjellen på gratis verdivurdering, bankgodkjent E-takst, kostnader og konkrete grep som løfter verdivurderingen før boligsalg eller refinansiering.",
-    seoTitleNo: "Verdivurdering vs. E-takst (2026) | VurderBoligen",
+    seoTitleNo: "Verdivurdering og E-takst pris (2026): Gratis vs. bankkrav",
     seoDescNo:
-      "Lær forskjellen på verdivurdering og E-takst i Norge i 2026. Se hva det koster, når banken krever E-takst og hvordan du øker boligverdien før salg.",
+      "Hva koster verdivurdering og E-takst i 2026? Se når du får den gratis, pris ved refinansiering (2–5 000 kr), forskjell på takst og sjekkliste før befaring.",
     seoKeywordsNo: [
       "verdivurdering bolig",
       "e-takst pris 2026",
@@ -82,8 +82,8 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     ],
     readingMinutes: 6,
     publishedAt: "2026-01-15",
-    updatedAt: "2026-11-28",
-    updatedLabelNo: "Oppdatert november 2026",
+    updatedAt: "2026-12-17",
+    updatedLabelNo: "Oppdatert desember 2026",
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
@@ -117,12 +117,23 @@ export const NORWAY_GUIDES: GuideEntry[] = [
       },
       {
         id: "hva-koster-e-takst",
-        heading: "Hva koster verdivurdering og E-takst i 2026?",
+        heading: "Hva koster verdivurdering og E-takst i 2026? (Pris per boligtype)",
         paragraphs: [
           "Skal du selge boligen din i løpet av de neste månedene, tilbyr nesten alle norske meglerkjeder gratis og uforpliktende verdivurdering på hjemmebesøk. For megleren er befaringen en mulighet til å vise sin lokalkunnskap og gi deg et konkret tilbud på salgsoppdraget.",
-          "Bestiller du en formell E-takst uten planer om salg, tar meglerkontorene vanligvis mellom 2 000 og 5 000 kroner inkludert merverdiavgift. Prisen varierer med boligtype og geografi: en standard leilighet i Oslo eller Bergen ligger ofte rundt 2 500–3 500 kr, mens en stor enebolig, hytte med sjø- eller fjellbeliggenhet eller eiendom med utleiedel ofte prises mellom 3 500 og 5 000 kr.",
+          "Bestiller du en formell E-takst til refinansiering uten planer om salg, tar meglerkontorene vanligvis mellom 2 000 og 5 000 kroner inkludert merverdiavgift. Prisen varierer med boligtype og geografi: en standard leilighet i Oslo, Bergen eller Trondheim ligger ofte rundt 2 500–3 500 kr, mens en stor enebolig, hytte med sjø- eller fjellbeliggenhet eller eiendom med utleiedel ofte prises mellom 3 500 og 5 000 kr.",
           "Flere meglerkontorer trekker beløpet for E-takst fra meglerregningen dersom du likevel velger å selge gjennom dem innen 6 til 12 måneder. Etter Forbrukerrådets anbefalinger bør du alltid spørre om pris skriftlig før befaring, og be om at et eventuelt fradrag ved senere salg bekreftes på e-post.",
         ],
+        table: {
+          caption: "Pris på verdivurdering, E-takst (refinansiering) og takst etter boligtype i 2026",
+          headers: ["Tjeneste og boligtype", "Typisk pris (2026)", "Når trenger du denne?"],
+          rows: [
+            ["Verdivurdering før boligsalg (alle boligtyper)", "0 kr (gratis)", "Planlegger salg eller sammenligner meglere"],
+            ["E-takst leilighet (refinansiering i bank)", "2 000 – 3 500 kr", "Lavere boliglånsrente eller økt låneramme"],
+            ["E-takst rekkehus / enebolig", "3 000 – 4 500 kr", "Refinansiering, mellomfinansiering eller samlivsbrudd"],
+            ["E-takst hytte / fritidsbolig eller stor eiendom", "3 500 – 5 500 kr", "Belåning, arveoppgjør eller større kjørelengde"],
+            ["Tilstandsrapport (takstmann / bygningssakkyndig)", "12 000 – 25 000 kr", "Lovpålagt teknisk dokumentasjon før boligsalg"],
+          ],
+        },
       },
       {
         id: "slik-regner-megleren",
@@ -229,9 +240,9 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     titleNo: "Hva koster eiendomsmegler i 2026? Provisjon, pakker og prutetips",
     subtitleNo:
       "Komplett prisoversikt over meglerprovisjon, fastpris, markedspakker, tilstandsrapport og 7 konkrete prutetips som kan spare deg 10 000 til 25 000 kroner ved boligsalg.",
-    seoTitleNo: "Hva koster eiendomsmegler i 2026? | VurderBoligen",
+    seoTitleNo: "Hva koster eiendomsmegler i 2026? Provisjon, honorar & tips",
     seoDescNo:
-      "Se hva eiendomsmegler koster i Norge i 2026: provisjon (1–3,6 %), fastpris, markedspakker og 7 konkrete prutetips som kan spare deg 10 000–25 000 kr.",
+      "Komplett 2026-prisliste for eiendomsmegler: vanlig provisjon (1–3,6 %), tilretteleggingsgebyr, sammenligning av kjeder og 7 prutetips som sparer 10–25 000 kr.",
     seoKeywordsNo: [
       "hva koster eiendomsmegler",
       "meglerprovisjon 2026",
@@ -241,8 +252,8 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     ],
     readingMinutes: 7,
     publishedAt: "2026-01-18",
-    updatedAt: "2026-11-28",
-    updatedLabelNo: "Oppdatert november 2026",
+    updatedAt: "2026-12-17",
+    updatedLabelNo: "Oppdatert desember 2026",
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
@@ -278,12 +289,22 @@ export const NORWAY_GUIDES: GuideEntry[] = [
       },
       {
         id: "provisjon-vs-fastpris-vs-timepris",
-        heading: "Provisjon, fastpris eller timepris: Hva lønner seg for deg?",
+        heading: "Provisjon, fastpris og gjennomsnittlig meglerhonorar etter boligpris",
         paragraphs: [
           "I Norge kan du avtale tre ulike prismodeller med eiendomsmegleren: prosentprovisjon, fastpris eller timepris. Provisjon er fortsatt den vanligste modellen fordi mange selgere ønsker at megleren har direkte økonomisk motivasjon til å presse budrunden oppover.",
           "Selger du en kostbar bolig over 7 til 8 millioner kroner i et lettsolgt område, kan prosentprovisjon bli svært dyrt. En provisjon på 1,5 prosent på en enebolig til 10 millioner kroner utgjør 150 000 kroner i provisjon alene, selv om arbeidsmengden ofte er omtrent den samme som for en bolig til 5 millioner. I dette sjiktet bør du presse provisjonen ned mot 0,9–1,1 prosent, eller avtale en fastpris.",
           "Timepris (ofte 2 500–3 500 kr per time) brukes sjeldnere, men kan lønne seg dersom du har en svært lettsolgt leilighet i sentrum og ber om et skriftlig pristak på antall timer. Husk at ved timepris bærer du selv risikoen hvis boligen tar lengre tid å selge, så fastpris eller lav provisjon med salgsgaranti gir som regel bedre trygghet.",
         ],
+        table: {
+          caption: "Gjennomsnittlig meglerhonorar og totalpris etter salgssum i Norge (2026, eks. valgfri forsikring)",
+          headers: ["Salgssum", "Typisk provisjon", "Kun provisjon / honorar", "Estimert totalpris inkl. pakker & takst"],
+          rows: [
+            ["3 000 000 kr", "1,8 % – 2,5 % (ofte minsteprovisjon)", "45 000 – 65 000 kr", "95 000 – 125 000 kr"],
+            ["5 000 000 kr", "1,25 % – 1,75 %", "62 500 – 87 500 kr", "115 000 – 150 000 kr"],
+            ["7 500 000 kr", "1,0 % – 1,5 %", "75 000 – 112 500 kr", "130 000 – 175 000 kr"],
+            ["10 000 000 kr", "0,9 % – 1,25 % (eller fastpris)", "90 000 – 125 000 kr", "150 000 – 195 000 kr"],
+          ],
+        },
       },
       {
         id: "syv-prutetips",
@@ -398,8 +419,8 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     ],
     readingMinutes: 7,
     publishedAt: "2026-01-20",
-    updatedAt: "2026-11-28",
-    updatedLabelNo: "Oppdatert november 2026",
+    updatedAt: "2026-12-17",
+    updatedLabelNo: "Oppdatert desember 2026",
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
@@ -539,7 +560,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     titleNo: "Skatt ved salg av bolig: Botid, eiertid og 22 % gevinstskatt",
     subtitleNo:
       "Slik oppfyller du kravene til skattefritt boligsalg i Norge 2026: 12-av-24-månedersregelen, realisasjonsdato, brukshindring, utleiedel, hytte og fradrag som kutter skatten.",
-    seoTitleNo: "Skatt ved salg av bolig (2026) | VurderBoligen",
+    seoTitleNo: "Skatt ved salg av bolig 2026 — Botid, skattefritt & 22 %",
     seoDescNo:
       "Unngå 22 % gevinstskatt ved boligsalg i 2026. Sjekk reglene for botid (12 av 24 mnd), eiertid, brukshindring, hytte og hvilke fradrag du får.",
     seoKeywordsNo: [
@@ -551,8 +572,8 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     ],
     readingMinutes: 7,
     publishedAt: "2026-01-22",
-    updatedAt: "2026-11-28",
-    updatedLabelNo: "Oppdatert november 2026",
+    updatedAt: "2026-12-17",
+    updatedLabelNo: "Oppdatert desember 2026",
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
@@ -685,7 +706,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     titleNo: "Selge bolig som den er eller pusse opp før salg?",
     subtitleNo:
       "Tallene bak valget i 2026: hvilke tiltak som lønner seg før visning, hvorfor nytt bad og kjøkken ofte gir tap, og hvordan ny avhendingslov fungerer ved salg uten oppussing.",
-    seoTitleNo: "Pusse opp før salg eller selge nå? | VurderBoligen",
+    seoTitleNo: "Selge bolig uten å pusse opp (2026): Når lønner det seg?",
     seoDescNo:
       "Lønner det seg å pusse opp bad, kjøkken eller maling før salg i 2026? Se håndverkerpriser mot budøkning og reglene i ny avhendingslov.",
     seoKeywordsNo: [
@@ -697,8 +718,8 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     ],
     readingMinutes: 6,
     publishedAt: "2026-01-25",
-    updatedAt: "2026-11-28",
-    updatedLabelNo: "Oppdatert november 2026",
+    updatedAt: "2026-12-17",
+    updatedLabelNo: "Oppdatert desember 2026",
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
@@ -850,8 +871,8 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     ],
     readingMinutes: 7,
     publishedAt: "2026-01-28",
-    updatedAt: "2026-11-28",
-    updatedLabelNo: "Oppdatert november 2026",
+    updatedAt: "2026-12-17",
+    updatedLabelNo: "Oppdatert desember 2026",
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:

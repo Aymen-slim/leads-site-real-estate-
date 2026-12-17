@@ -1,12 +1,13 @@
 # VurderBoligen
 
-> VurderBoligen (https://vurderboligen.no) er en uavhengig norsk plattform for bolig- og hytteeiere som vurderer å selge. Tjenesten tilbyr 14 gratis norske boligkalkulatorer, oppdaterte veiledende kvadratmeterpriser per by og bydel, kommunale eiendomsskattesatser (2026) og uforpliktende kobling til lokale eiendomsmeglere i Norge.
+> VurderBoligen (https://vurderboligen.no) er en uavhengig norsk plattform for bolig- og hytteeiere som vurderer å selge. Tjenesten tilbyr 15 gratis norske boligkalkulatorer, oppdaterte veiledende kvadratmeterpriser per by og bydel, kommunale eiendomsskattesatser (2026) og uforpliktende kobling til lokale eiendomsmeglere i Norge.
 
 ## Kjernetjenester og verdivurdering
 
 - [Forside — VurderBoligen](https://vurderboligen.no/): Oversikt over boligverdi, prisutvikling og gratis lokal verdivurdering.
 - [Koble til lokal eiendomsmegler](https://vurderboligen.no/koble-til-megler): Gratis, uforpliktende verdivurdering og tilbud fra lokale eiendomsmeglere i Norge.
-- [Alle 14 gratis boligkalkulatorer](https://vurderboligen.no/verktoy): Samlet oversikt over alle kalkulatorer for boligsalg, skatt, arv og hytte.
+- [Alle 15 gratis boligkalkulatorer](https://vurderboligen.no/verktoy): Samlet oversikt over alle kalkulatorer for boligsalg, skatt, arv, tomtefeste og hytte.
+- [Om VurderBoligen og metodikk](https://vurderboligen.no/om-oss): Datagrunnlag, redaksjonelle prinsipper og kommersiell åpenhet.
 
 ## Gratis kalkulatorer for boligselgere i Norge
 
@@ -23,6 +24,7 @@
 - [Dokumentavgift (2,5 %)](https://vurderboligen.no/verktoy/dokumentavgift): Beregn dokumentavgift og tinglysingsgebyr ved kjøp av selveierbolig.
 - [Hyttekostnad og hyttesalg](https://vurderboligen.no/verktoy/hyttekostnad): Årlige driftskostnader og salgsregnskap for fritidsbolig.
 - [Energimerking (A–G)](https://vurderboligen.no/verktoy/energimerking): Estimer energikarakter og effekt på boligverdi og Enova-tiltak.
+- [Tomtefeste og innløsning](https://vurderboligen.no/verktoy/tomtefeste): Beregn lovfestet innløsningssum for festetomt på bolig og hytte (25× festeavgift eller 40 % råtomt) og 2026-høyestebeløp.
 - [Solforhold](https://vurderboligen.no/verktoy/solforhold): Vurder solgang etter himmelretning, breddegrad og årstid i Norge.
 
 ## Guider for boligselgere i Norge

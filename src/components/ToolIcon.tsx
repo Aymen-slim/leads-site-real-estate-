@@ -14,6 +14,7 @@ import {
   StampReceiptIcon,
   CabinMountainIcon,
   BoltFastIcon,
+  CompassLeaseIcon,
   SunHorizonIcon,
 } from "@/components/Icons";
 
@@ -51,6 +52,8 @@ export function ToolIcon({
       return <CabinMountainIcon className={className} />;
     case "energy-rating":
       return <BoltFastIcon className={className} />;
+    case "ground-lease":
+      return <CompassLeaseIcon className={className} />;
     case "sun-conditions":
       return <SunHorizonIcon className={className} />;
     default:

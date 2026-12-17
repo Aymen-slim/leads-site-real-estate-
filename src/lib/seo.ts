@@ -84,6 +84,33 @@ function trimMeta(text: string, maxLen: number): string {
   return `${(lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
 }
 
+function formatPromilleNo(value: number): string {
+  const fixed = Number.isInteger(Math.round(value * 100) / 10)
+    ? value.toFixed(1)
+    : value.toFixed(2);
+  return fixed.replace(".", ",");
+}
+
+function formatPctNo(value: number): string {
+  return value.toFixed(1).replace(".", ",");
+}
+
+function fitAreaDisplayName(areaName: string, prefix: string, suffix: string, maxLen = 60): string {
+  const full = `${prefix}${areaName}${suffix}`;
+  if (full.length <= maxLen) return full;
+  const parts = areaName.split(" / ").map((p) => p.trim()).filter(Boolean);
+  for (let count = parts.length - 1; count >= 1; count--) {
+    const candidate = `${prefix}${parts.slice(0, count).join(" / ")}${suffix}`;
+    if (candidate.length <= maxLen) return candidate;
+  }
+  const shorterSuffix = " 2026 — Pris/m²";
+  for (let count = parts.length; count >= 1; count--) {
+    const candidate = `${prefix}${parts.slice(0, count).join(" / ")}${shorterSuffix}`;
+    if (candidate.length <= maxLen) return candidate;
+  }
+  return trimMeta(`${prefix}${parts[0] || areaName}${shorterSuffix}`, maxLen);
+}
+
 export function buildSiteJsonLd() {
   return [
     {
@@ -97,7 +124,8 @@ export function buildSiteJsonLd() {
         url: `${SITE_URL}/images/vurderboligen-logo.png`,
       },
       description:
-        "Uavhengig norsk plattform med 14 gratis boligkalkulatorer, lokale kvadratmeterpriser og uforpliktende verdivurdering fra lokale eiendomsmeglere i Norge.",
+        "Uavhengig norsk plattform med 15 gratis boligkalkulatorer, lokale kvadratmeterpriser og uforpliktende verdivurdering fra lokale eiendomsmeglere i Norge.",
+      publishingPrinciples: `${SITE_URL}/om-oss`,
       areaServed: {
         "@type": "Country",
         name: "Norway",
@@ -157,7 +185,7 @@ export function buildToolMetadata(slug: string): Metadata {
 
   const canonical = `${SITE_URL}${tool.path}`;
   const title =
-    tool.seoTitleNo.length <= 60
+    tool.seoTitleNo.length <= 62
       ? tool.seoTitleNo
       : trimMeta(`${tool.shortTitleNo} kalkulator (2026) | VurderBoligen`, 60);
   const description = trimMeta(tool.seoDescNo, 156);
@@ -239,16 +267,16 @@ export function buildLocalPriceMetadata(
   area?: NeighborhoodData
 ): Metadata {
   if (area) {
-    const title = trimMeta(
-      `Boligpris ${area.name} (2026) — Pris/m² | VurderBoligen`,
+    const title = fitAreaDisplayName(
+      area.name,
+      "Boligpris ",
+      " 2026 — Pris/m² & kalkulator",
       60
     );
     const description = trimMeta(
-      `Kvadratmeterpris i ${area.name}, ${city.name}: Bolig ${formatNok(
-        area.housePriceM2
-      )}/m², ${
-        area.avgDaysToSell
-      } dager salgstid og +${area.yoyGrowthPct} % prisvekst.`,
+      `Sjekk oppdaterte 2026-boligpriser i ${area.name}, ${city.name}: sammenlign m²-pris mot resten av ${city.name}, se salgstid (${area.avgDaysToSell} dager, +${formatPctNo(
+        area.yoyGrowthPct
+      )} %) og beregn boligverdi.`,
       156
     );
     const canonical = `${SITE_URL}/boligpris/${encodeURIComponent(
@@ -281,13 +309,13 @@ export function buildLocalPriceMetadata(
       city.neighborhoods.length
   );
   const title = trimMeta(
-    `Boligpris ${city.name} (2026) — Pris per m² | VurderBoligen`,
+    `Boligpriser ${city.name} 2026 — Pris per m² per bydel`,
     60
   );
   const description = trimMeta(
-    `Sjekk oppdatert kvadratmeterpris per bydel i ${city.name} (${city.regionNo}). Snittpris bolig ca. ${formatNok(
+    `Sammenlign 2026-kvadratmeterpris, salgstid og prisvekst for alle ${city.neighborhoods.length} bydeler i ${city.name} (snitt ${formatNok(
       avgHouse
-    )}/m². Gratis oppslag og verdivurdering.`,
+    )}/m²). Interaktiv priskalkulator + eksempler.`,
     156
   );
   const canonical = `${SITE_URL}/boligpris/${encodeURIComponent(city.id)}`;
@@ -475,21 +503,51 @@ export function buildPropertyTaxMetadata(municipalityId: string): Metadata {
   const rule = findMunicipalityBySlug(municipalityId);
   if (!rule) return buildToolMetadata("property-tax");
 
-  const title = rule.hasResidentialTax
-    ? trimMeta(
-        `Eiendomsskatt ${rule.name} 2026 (${rule.promilleHome
-          .toFixed(1)
-          .replace(".", ",")} ‰) | VurderBoligen`,
-        60
-      )
-    : trimMeta(
-        `Eiendomsskatt ${rule.name} 2026 — 0 kr bolig | VurderBoligen`,
-        60
+  const promilleStr = formatPromilleNo(rule.promilleHome);
+  let title: string;
+  let description: string;
+
+  if (rule.hasResidentialTax) {
+    if (rule.bunnfradragHome > 0) {
+      const preferred = `Eiendomsskatt ${rule.name} 2026 — Kalkulator & bunnfradrag`;
+      title =
+        preferred.length <= 60
+          ? preferred
+          : trimMeta(`Eiendomsskatt ${rule.name} 2026 — Kalkulator (${promilleStr} ‰)`, 60);
+      const taxFreeThreshold = Math.round(
+        rule.bunnfradragHome / (1 - rule.reductionFactor)
       );
-  const description = trimMeta(
-    `Beregn eiendomsskatt i ${rule.name} (${rule.countyNo}) for 2026. ${rule.noteNo}`,
-    156
-  );
+      description = trimMeta(
+        `Beregn din eiendomsskatt i ${rule.name} for 2026 (${promilleStr} ‰, bunnfradrag ${formatNok(
+          rule.bunnfradragHome
+        )}). Se grensen på ca. ${formatNok(
+          taxFreeThreshold
+        )}, tabell per boligverdi og klagetips.`,
+        156
+      );
+    } else {
+      const preferred = `Eiendomsskatt ${rule.name} 2026 — Kalkulator (${promilleStr} ‰)`;
+      title =
+        preferred.length <= 60
+          ? preferred
+          : trimMeta(`Eiendomsskatt ${rule.name} 2026 — Kalkulator & sats`, 60);
+      description = trimMeta(
+        `Regn ut årlig eiendomsskatt i ${rule.name} (${rule.countyNo}) for 2026 med ${promilleStr} ‰ og 30 % reduksjon. Tabell per boligverdi, hytteregler og klagefrist.`,
+        156
+      );
+    }
+  } else {
+    const preferred = `Eiendomsskatt ${rule.name} 2026 — Regler, fritak & kalkulator`;
+    title =
+      preferred.length <= 60
+        ? preferred
+        : trimMeta(`Eiendomsskatt ${rule.name} 2026 — Regler & fritak`, 60);
+    description = trimMeta(
+      `Sjekk gjeldende regler for eiendomsskatt i ${rule.name} (${rule.countyNo}) i 2026: bolig, fritidsbolig, kommunale avgifter og sammenligning mot nabokommuner.`,
+      156
+    );
+  }
+
   const canonical = `${SITE_URL}/verktoy/eiendomsskatt/${encodeURIComponent(
     rule.id
   )}`;

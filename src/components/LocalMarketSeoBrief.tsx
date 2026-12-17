@@ -149,6 +149,12 @@ export function LocalPriceSeoBrief({
         : diffPct < 0
         ? `${Math.abs(diffPct)} % under snittet i ${city.name}`
         : `på nivå med snittet i ${city.name}`;
+    const priceRank = sortedByPrice.findIndex((n) => n.id === area.id) + 1;
+    const sortedBySpeed = [...city.neighborhoods].sort(
+      (a, b) => a.avgDaysToSell - b.avgDaysToSell
+    );
+    const speedRank = sortedBySpeed.findIndex((n) => n.id === area.id) + 1;
+    const round10k = (n: number) => Math.round(n / 10_000) * 10_000;
     const examples = [
       { label: "Leilighet (75 m² BRA-i)", value: area.housePriceM2 * 75 },
       {
@@ -158,9 +164,18 @@ export function LocalPriceSeoBrief({
       { label: "Enebolig (160 m² BRA-i)", value: area.housePriceM2 * 160 },
       { label: "Stor enebolig (200 m² BRA-i)", value: area.housePriceM2 * 200 },
     ];
-    const nearby = city.neighborhoods
-      .filter((n) => n.id !== area.id)
-      .slice(0, 6);
+    // Pick closest higher-priced and lower-priced peer districts in the same city for unique comparison
+    const peerNeighborhoods = sortedByPrice.filter((n) => n.id !== area.id);
+    const idxInSorted = sortedByPrice.findIndex((n) => n.id === area.id);
+    const comparisonPeers = [
+      sortedByPrice[idxInSorted - 1],
+      sortedByPrice[idxInSorted + 1],
+      sortedByPrice[idxInSorted - 2],
+      sortedByPrice[idxInSorted + 2],
+    ]
+      .filter((n): n is NeighborhoodData => Boolean(n && n.id !== area.id))
+      .slice(0, 3);
+    const nearby = peerNeighborhoods.slice(0, 6);
 
     return (
       <section
@@ -180,17 +195,21 @@ export function LocalPriceSeoBrief({
               <strong className="text-[#000000] tabular-nums">
                 {`${formatNok(area.housePriceM2)}/m²`}
               </strong>{" "}
-              (BRA-i) i 2026, som er{" "}
+              (BRA-i) i 2026 —{" "}
+              <strong className="text-[#000000]">
+                nr. {priceRank} av {city.neighborhoods.length}
+              </strong>{" "}
+              områder i {city.name} og{" "}
               <strong className="text-[#000000]">{diffText}</strong>.
               Gjennomsnittlig salgstid er{" "}
               <strong className="text-[#000000] tabular-nums">
                 {area.avgDaysToSell} dager
-              </strong>
-              , med{" "}
+              </strong>{" "}
+              (nr. {speedRank} raskest i byen), med{" "}
               <strong className="text-[#000000] tabular-nums">
                 +{formatPctNo(area.yoyGrowthPct)} %
               </strong>{" "}
-              estimert årsvekst og etterspørsel{" "}
+              årsvekst og etterspørselsscore{" "}
               <strong className="text-[#000000] tabular-nums">
                 {`${area.buyerDemandScore}/100`}
               </strong>{" "}
@@ -203,21 +222,27 @@ export function LocalPriceSeoBrief({
               Lokal markedsanalyse 2026 · {city.name} ({city.regionNo})
             </p>
             <h2 className="kr-h2-serif">
-              Boligmarkedet i {area.name}: Pris per m², salgstid og
-              verdivurdering
+              Boligmarkedet i {area.name}: Pris per m², prisspenn og salgstid
             </h2>
             <p className="text-[16px] sm:text-[17px] leading-relaxed text-[#292823]">
-              Sammenlignet med bysnittet i {city.name} på{" "}
+              Med{" "}
+              <strong className="text-[#000000] tabular-nums">
+                {`${formatNok(area.housePriceM2)}/m²`}
+              </strong>{" "}
+              mot bysnittet i {city.name} på{" "}
               <strong className="text-[#000000] tabular-nums">
                 {`${formatNok(avgHouse)}/m²`}
               </strong>{" "}
               (salgstid{" "}
-              <span className="tabular-nums">{avgDays} dager</span>), plasserer{" "}
-              {area.name} seg i et tydelig prissegment der boligtype, solforhold
-              og teknisk standard (tilstandsgrader TG2/TG3) ofte flytter
-              sluttprisen 15–25 % over eller under snittet. Tallene under viser
-              veiledende nivåer for typiske boligstørrelser i området før lokal
-              befaring og verdivurdering.
+              <span className="tabular-nums">{avgDays} dager</span>), skiller{" "}
+              {area.name} seg ut med en{" "}
+              {area.avgDaysToSell < avgDays
+                ? `raskere omsetningstid (${avgDays - area.avgDaysToSell} dager kortere enn snittet i ${city.name})`
+                : area.avgDaysToSell > avgDays
+                ? `noe lengre omsetningstid (+${area.avgDaysToSell - avgDays} dager over snittet i ${city.name})`
+                : `omsetningstid på linje med snittet i ${city.name}`}.
+              {" "}Tabellen under viser både midtpunkt og typisk markedsspenn (±15 %)
+              avhengig av standard, solforhold og tilstandsgrader (TG2/TG3).
             </p>
           </div>
 
@@ -229,7 +254,10 @@ export function LocalPriceSeoBrief({
                     Eksempelbolig i {area.name}
                   </th>
                   <th className="py-3 px-4 text-[14px] font-semibold text-[#000000] text-right">
-                    Veiledende verdi (2026)
+                    Typisk spenn (±15 %)
+                  </th>
+                  <th className="py-3 px-4 text-[14px] font-semibold text-[#000000] text-right">
+                    Veiledende snitt (2026)
                   </th>
                 </tr>
               </thead>
@@ -239,6 +267,11 @@ export function LocalPriceSeoBrief({
                     <td className="py-3 px-4 text-[15px] text-[#292823]">
                       {ex.label}
                     </td>
+                    <td className="py-3 px-4 text-[14px] text-[#5D726A] text-right tabular-nums">
+                      {`${formatNok(round10k(ex.value * 0.85))} – ${formatNok(
+                        round10k(ex.value * 1.15)
+                      )}`}
+                    </td>
                     <td className="py-3 px-4 text-[15px] font-semibold text-[#000000] text-right tabular-nums">
                       {formatNok(ex.value)}
                     </td>
@@ -247,6 +280,64 @@ export function LocalPriceSeoBrief({
               </tbody>
             </table>
           </div>
+
+          {comparisonPeers.length > 0 && (
+            <div className="overflow-x-auto bg-[#FFFFFF] border border-[#DCE2CF]">
+              <table className="w-full text-left border-collapse">
+                <caption className="text-left px-4 py-2.5 text-[13px] font-semibold uppercase tracking-wide text-[#5D726A] bg-[#F8FAF9] border-b border-[#DCE2CF]">
+                  Slik ligger {area.name} mot nærmeste prissegment i {city.name}
+                </caption>
+                <thead>
+                  <tr className="border-b border-[#DCE2CF] bg-[#FFFFFF]">
+                    <th className="py-2.5 px-4 text-[14px] font-semibold text-[#000000]">
+                      Bydel / område
+                    </th>
+                    <th className="py-2.5 px-4 text-[14px] font-semibold text-[#000000] text-right">
+                      Pris/m²
+                    </th>
+                    <th className="py-2.5 px-4 text-[14px] font-semibold text-[#000000] text-right">
+                      Forskjell mot {area.name}
+                    </th>
+                    <th className="py-2.5 px-4 text-[14px] font-semibold text-[#000000] text-right">
+                      Salgstid
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EDF0E7]">
+                  {comparisonPeers.map((peer) => {
+                    const delta = peer.housePriceM2 - area.housePriceM2;
+                    return (
+                      <tr key={peer.id} className="hover:bg-[#EDF0E7]/40">
+                        <td className="py-2.5 px-4 text-[15px] font-medium">
+                          <Link
+                            href={`/boligpris/${encodeURIComponent(
+                              city.id
+                            )}/${encodeURIComponent(peer.id)}`}
+                            className="text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
+                          >
+                            {peer.name}
+                          </Link>
+                        </td>
+                        <td className="py-2.5 px-4 text-[15px] font-semibold text-[#000000] text-right tabular-nums">
+                          {`${formatNok(peer.housePriceM2)}/m²`}
+                        </td>
+                        <td className="py-2.5 px-4 text-[14px] text-[#292823] text-right tabular-nums">
+                          {delta > 0
+                            ? `+${formatNok(delta)}/m²`
+                            : delta < 0
+                            ? `−${formatNok(Math.abs(delta))}/m²`
+                            : "Lik pris"}
+                        </td>
+                        <td className="py-2.5 px-4 text-[14px] text-[#292823] text-right tabular-nums">
+                          {peer.avgDaysToSell} dager
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
@@ -259,16 +350,16 @@ export function LocalPriceSeoBrief({
               Få gratis lokal verdivurdering i {area.name}
             </Link>
             <Link
-              href="/verktoy/netto-utbetalt"
+              href={`/boligpris/${encodeURIComponent(city.id)}`}
               className="min-h-[52px] inline-flex items-center justify-center px-5 py-3 bg-[#FFFFFF] border border-[#5D726A] hover:bg-[#DCE2CF]/50 text-[#000000] text-[15px] font-medium transition-colors"
             >
-              Beregn netto utbetalt etter salg
+              Se alle bydeler i {city.name}
             </Link>
             <Link
-              href="/verktoy/meglerkostnad"
-              className="min-h-[52px] inline-flex items-center justify-center px-5 py-3 bg-[#FFFFFF] border border-[#5D726A] hover:bg-[#DCE2CF]/50 text-[#000000] text-[15px] font-medium transition-colors"
+              href="/verktoy/pris-per-m2"
+              className="min-h-[52px] inline-flex items-center justify-center px-5 py-3 bg-[#FFFFFF] border border-[#BFBFBD] hover:border-[#5D726A] text-[#000000] text-[15px] font-medium transition-colors"
             >
-              Sjekk meglerkostnad i {city.name}
+              Kilder og metode for m²-pris
             </Link>
           </div>
         </div>
@@ -532,9 +623,30 @@ export function MunicipalityTaxSeoBrief({
   const siblings = NORWAY_MUNICIPALITIES_TAX.filter(
     (m) => m.id !== rule.id
   ).slice(0, 8);
+  // Compare this municipality against same-county peers first, then major national peers
+  const peerMunicipalities = [
+    ...NORWAY_MUNICIPALITIES_TAX.filter(
+      (m) => m.id !== rule.id && m.countyNo === rule.countyNo
+    ),
+    ...NORWAY_MUNICIPALITIES_TAX.filter(
+      (m) => m.id !== rule.id && m.countyNo !== rule.countyNo
+    ),
+  ].slice(0, 4);
   const matchingCity = NORWAY_CITIES.find(
     (c) => c.id === rule.cityMatchId || c.id === rule.id
   );
+  const valuationLabel =
+    rule.valuationMethod === "skatteetaten"
+      ? "Skatteetatens beregnede boligverdi (2 år tilbake i tid, dvs. 2024-grunnlag for 2026)"
+      : rule.valuationMethod === "kommunal"
+      ? "Kommunal eiendomsskattetakst fastsatt av kommunens takstnemnd"
+      : "Ingen utskriving av eiendomsskatt på vanlig bolig eller fritidsbolig i 2026";
+  const appealGuideText =
+    rule.valuationMethod === "skatteetaten"
+      ? `${rule.name} bruker Skatteetatens formuesgrunnlag for boliger. Mener du boligverdien er satt for høyt, endrer du markedsverdien direkte hos Skatteetaten (skattemeldingen) dokumentert med fersk E-takst eller verdivurdering fra eiendomsmegler — da oppdateres eiendomsskatten automatisk.`
+      : rule.valuationMethod === "kommunal"
+      ? `${rule.name} fastsetter egen kommunal takst. Etter eigedomsskattelova § 19 har du 6 ukers klagefrist fra skattelisten legges ut (normalt innen 1. mars hvert år). En skriftlig verdivurdering eller E-takst fra lokal megler er sterk dokumentasjon dersom taksten overstiger reell markedsverdi.`
+      : `Siden ${rule.name} ikke krever inn eiendomsskatt på bolig i 2026, betaler boligeiere kun kommunale gebyrer (vann, avløp, renovasjon og feiing). For fritidsbolig, næringseiendom eller eventuelle fremtidige budsjettvedtak publiseres offisiell oversikt hos ${rule.name} kommune.`;
 
   return (
     <section
@@ -681,6 +793,99 @@ export function MunicipalityTaxSeoBrief({
           </table>
         </div>
 
+        <div className="bg-[#FFFFFF] border border-[#DCE2CF] p-5 sm:p-6 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-[#F8FAF9] border border-[#DCE2CF] p-4 space-y-1.5">
+              <h3 className="text-[14px] font-semibold uppercase tracking-wide text-[#5D726A]">
+                Verdigrunnlag i {rule.name} (2026)
+              </h3>
+              <p className="text-[15px] text-[#292823] leading-relaxed">
+                {valuationLabel}
+              </p>
+            </div>
+            <div className="bg-[#F8FAF9] border border-[#DCE2CF] p-4 space-y-1.5">
+              <h3 className="text-[14px] font-semibold uppercase tracking-wide text-[#5D726A]">
+                Klage på takst & offisiell kilde
+              </h3>
+              <p className="text-[15px] text-[#292823] leading-relaxed">
+                {appealGuideText}
+              </p>
+              <a
+                href={rule.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block pt-1 text-[14px] font-semibold text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
+              >
+                Offisiell informasjon hos {rule.name} kommune ↗
+              </a>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto border border-[#DCE2CF]">
+            <table className="w-full text-left border-collapse">
+              <caption className="text-left px-4 py-2.5 text-[13px] font-semibold uppercase tracking-wide text-[#5D726A] bg-[#F8FAF9] border-b border-[#DCE2CF]">
+                Sammenligning: {rule.name} mot andre kommuner (bolig verdt 8 500 000 kr i 2026)
+              </caption>
+              <thead>
+                <tr className="border-b border-[#DCE2CF] bg-[#FFFFFF]">
+                  <th className="py-2.5 px-4 text-[14px] font-semibold text-[#000000]">
+                    Kommune
+                  </th>
+                  <th className="py-2.5 px-4 text-[14px] font-semibold text-[#000000] text-right">
+                    Promille
+                  </th>
+                  <th className="py-2.5 px-4 text-[14px] font-semibold text-[#000000] text-right">
+                    Bunnfradrag
+                  </th>
+                  <th className="py-2.5 px-4 text-[14px] font-semibold text-[#000000] text-right">
+                    Årlig skatt (8,5 mill.)
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EDF0E7]">
+                {[rule, ...peerMunicipalities].map((m) => {
+                  const calc = calculatePropertyTax(m, 8_500_000, "home");
+                  const isCurrent = m.id === rule.id;
+                  return (
+                    <tr
+                      key={m.id}
+                      className={isCurrent ? "bg-[#EDF0E7]/70 font-medium" : "hover:bg-[#EDF0E7]/35"}
+                    >
+                      <td className="py-2.5 px-4 text-[15px]">
+                        {isCurrent ? (
+                          <strong className="text-[#000000]">{m.name} (valgt)</strong>
+                        ) : (
+                          <Link
+                            href={`/verktoy/eiendomsskatt/${encodeURIComponent(m.id)}`}
+                            className="text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
+                          >
+                            Eiendomsskatt {m.name}
+                          </Link>
+                        )}
+                      </td>
+                      <td className="py-2.5 px-4 text-[14px] text-[#292823] text-right tabular-nums">
+                        {m.hasResidentialTax
+                          ? `${m.promilleHome.toFixed(2).replace(".", ",")} ‰`
+                          : "0 ‰"}
+                      </td>
+                      <td className="py-2.5 px-4 text-[14px] text-[#292823] text-right tabular-nums">
+                        {m.hasResidentialTax
+                          ? m.bunnfradragHome > 0
+                            ? formatNok(m.bunnfradragHome)
+                            : "0 kr"
+                          : "Fritatt"}
+                      </td>
+                      <td className="py-2.5 px-4 text-[15px] font-semibold text-[#000000] text-right tabular-nums">
+                        {formatNok(calc.annualTax)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div className="flex flex-wrap gap-3 pt-1">
           <Link
             href={`/koble-til-megler?source=property-tax&municipality=${encodeURIComponent(
@@ -692,8 +897,14 @@ export function MunicipalityTaxSeoBrief({
             Få fersk verdivurdering i {rule.name}
           </Link>
           <Link
-            href="/verktoy/gevinstskatt"
+            href="/verktoy/eiendomsskatt"
             className="min-h-[52px] inline-flex items-center justify-center px-5 py-3 bg-[#FFFFFF] border border-[#5D726A] hover:bg-[#DCE2CF]/50 text-[#000000] text-[15px] font-medium transition-colors"
+          >
+            Sammenlign alle 20 kommuner
+          </Link>
+          <Link
+            href="/verktoy/gevinstskatt"
+            className="min-h-[52px] inline-flex items-center justify-center px-5 py-3 bg-[#FFFFFF] border border-[#BFBFBD] hover:border-[#5D726A] text-[#000000] text-[15px] font-medium transition-colors"
           >
             Beregn gevinstskatt ved salg
           </Link>
@@ -701,7 +912,7 @@ export function MunicipalityTaxSeoBrief({
 
         <div className="pt-4 border-t border-[#DCE2CF] space-y-2">
           <h3 className="text-[14px] font-semibold uppercase tracking-wide text-[#5D726A]">
-            Sjekk eiendomsskatt i andre norske kommuner
+            Sjekk eiendomsskatt i andre norske kommuner (2026)
           </h3>
           <div className="flex flex-wrap gap-2">
             {siblings.map((m) => (
@@ -710,7 +921,7 @@ export function MunicipalityTaxSeoBrief({
                 href={`/verktoy/eiendomsskatt/${encodeURIComponent(m.id)}`}
                 className="px-3 py-1.5 text-[14px] bg-[#FFFFFF] hover:bg-[#DCE2CF]/60 text-[#000000] border border-[#DCE2CF] transition-colors"
               >
-                {m.name}
+                Eiendomsskatt {m.name}
               </Link>
             ))}
           </div>

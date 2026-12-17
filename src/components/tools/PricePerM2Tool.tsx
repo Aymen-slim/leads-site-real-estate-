@@ -88,6 +88,8 @@ export function PricePerM2Tool({
     </section>
   );
 
+  const isSubpage = Boolean(initialCityId || initialAreaId);
+
   if (isModern) {
     return (
       <div className="bg-[#F8FAF9] pb-12">
@@ -97,7 +99,7 @@ export function PricePerM2Tool({
         />
         <div className="px-3 sm:px-6">
           {localDirectory}
-          <ToolSeoGuide slug="price-per-m2" />
+          {!isSubpage && <ToolSeoGuide slug="price-per-m2" />}
         </div>
       </div>
     );
@@ -111,7 +113,7 @@ export function PricePerM2Tool({
       />
       <div className="px-4 sm:px-6">
         {localDirectory}
-        <ToolSeoGuide slug="price-per-m2" />
+        {!isSubpage && <ToolSeoGuide slug="price-per-m2" />}
       </div>
     </div>
   );

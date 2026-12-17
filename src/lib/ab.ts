@@ -87,6 +87,13 @@ export const KNOWN_SOURCES: { source: string; group: string; label: string }[] =
   { source: "contact", group: "Contact", label: "Contact Us page (normal form)" },
   { source: "hero-a", group: "Home", label: "Home A / Modern — hero button" },
   { source: "landing-b", group: "Home", label: "Home B — hero button" },
+  { source: "hero-funnel-a", group: "Home", label: "Home A — hero estimate funnel" },
+  { source: "hero-funnel-b", group: "Home", label: "Home B — hero estimate funnel" },
+  { source: "hero-funnel-m", group: "Home", label: "Modern Home — hero estimate funnel" },
+  { source: "home-calc-net", group: "Home", label: "Home — broker fee & net cash calculator" },
+  { source: "home-calc-m2", group: "Home", label: "Home — price per m² calculator" },
+  { source: "home-calc-bridge", group: "Home", label: "Home — bridge loan calculator" },
+  { source: "home-calc-tax", group: "Home", label: "Home — property tax calculator" },
   { source: "growth-calc", group: "Home", label: "Home — price growth calculator" },
   { source: "recipe-banner", group: "Home", label: "Modern home — fjord recipe banner CTA" },
   { source: "cabin-value", group: "Home", label: "Home — home & cabin value section" },
@@ -110,7 +117,8 @@ export const KNOWN_SOURCES: { source: string; group: string; label: string }[] =
   { source: "document-fee", group: "Calculators", label: "Tool 11 — 2.5% document fee & costs" },
   { source: "cabin-cost", group: "Calculators", label: "Tool 12 — cabin annual cost & sale" },
   { source: "energy-rating", group: "Calculators", label: "Tool 13 — energy rating (A–G)" },
-  { source: "sun-conditions", group: "Calculators", label: "Tool 14 — sun conditions (solforhold)" },
+  { source: "ground-lease", group: "Calculators", label: "Tool 14 — ground lease (tomtefeste)" },
+  { source: "sun-conditions", group: "Calculators", label: "Tool 15 — sun conditions (solforhold)" },
 ];
 
 export const KNOWN_PAGES: { path: string; title: string }[] = [
@@ -129,9 +137,10 @@ export const KNOWN_PAGES: { path: string; title: string }[] = [
   { path: "/verktoy/dokumentavgift", title: "Tool 11: Document Fee (2.5%)" },
   { path: "/verktoy/hyttekostnad", title: "Tool 12: Cabin Cost & Sale" },
   { path: "/verktoy/energimerking", title: "Tool 13: Energy Rating (A–G)" },
-  { path: "/verktoy/solforhold", title: "Tool 14: Sun Conditions (Solforhold)" },
+  { path: "/verktoy/tomtefeste", title: "Tool 14: Ground Lease (Tomtefeste)" },
+  { path: "/verktoy/solforhold", title: "Tool 15: Sun Conditions (Solforhold)" },
   { path: "/koble-til-megler", title: "Connect Agency (Seller Funnel)" },
-  { path: "/selg", title: "Sell (Seller Funnel Alias)" },
+  { path: "/om-oss", title: "About & Editorial Methodology" },
   { path: "/kontakt", title: "Contact Us (Normal Form)" },
   { path: "/personvern", title: "Privacy Policy" },
 ];

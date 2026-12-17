@@ -13,7 +13,6 @@ import { isFunnelVariant, isLandingVariant } from "@/lib/ab";
 import { Language } from "@/data/translations";
 import {
   GA_MEASUREMENT_ID,
-  GOOGLE_ADS_CONVERSION_SEND_TO,
   GOOGLE_ADS_GTM_ID,
   GOOGLE_ADS_ID,
   GTM_TAG_ID,
@@ -66,7 +65,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "14 gratis norske boligkalkulatorer: pris per m², netto utbetalt, gevinstskatt, meglerkostnad og eiendomsskatt. Få gratis lokal verdivurdering.",
+    "15 gratis norske boligkalkulatorer: pris per m², netto utbetalt, gevinstskatt, meglerkostnad, tomtefeste og eiendomsskatt. Få gratis lokal verdivurdering.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -93,7 +92,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "VurderBoligen — Boligkalkulatorer og verdivurdering",
     description:
-      "14 gratis norske boligkalkulatorer og gratis lokal verdivurdering i Norge.",
+      "15 gratis norske boligkalkulatorer og gratis lokal verdivurdering i Norge.",
     images: [OG_IMAGE_URL],
   },
 };
@@ -121,7 +120,12 @@ export default async function RootLayout({
   const isModern = initialLandingVariant === "M";
 
   const currentPath = hdrs.get("x-kr-pathname") || "";
-  const isConversionPage = currentPath === "/takk";
+  const isFunnelFocusedPage =
+    currentPath === "/selg" ||
+    currentPath === "/koble-til-megler" ||
+    currentPath === "/sell" ||
+    currentPath === "/connect-agency" ||
+    currentPath === "/takk";
   const hasAnalyticsConsent = !isPreview && cks.get("kr_consent")?.value === "all";
   const googleAdsTagScriptId = GOOGLE_ADS_GTM_ID || GOOGLE_ADS_ID;
   const googleAdsTagScriptSrc = googleAdsTagScriptId
@@ -132,11 +136,15 @@ export default async function RootLayout({
     (!googleAdsTagScriptId.startsWith("GTM-") ? googleAdsTagScriptId : "");
   const analyticsGtmId =
     GTM_TAG_ID && GTM_TAG_ID !== googleAdsTagScriptId ? GTM_TAG_ID : "";
+  const shouldPushGtmStart =
+    googleAdsTagScriptId.startsWith("GTM-") || analyticsGtmId.startsWith("GTM-");
 
   const gaConsentDefault = `
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     window.__krGaConsentInit = true;
+    gtag('set', 'url_passthrough', true);
+    gtag('set', 'ads_data_redaction', true);
     gtag('consent', 'default', {
       analytics_storage: 'denied',
       ad_storage: 'denied',
@@ -156,6 +164,11 @@ export default async function RootLayout({
     }`
         : ""
     }
+    ${
+      shouldPushGtmStart
+        ? `window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });`
+        : ""
+    }
   `;
 
   const gtagInit = `
@@ -165,21 +178,13 @@ export default async function RootLayout({
 `;
 
   const gaConfig = [
-    googleAdsConfigId ? `gtag('config', '${googleAdsConfigId}');` : "",
+    googleAdsConfigId ? `gtag('config', '${googleAdsConfigId}', { allow_enhanced_conversions: true });` : "",
     GA_MEASUREMENT_ID
       ? `gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });`
-      : "",
-    analyticsGtmId
-      ? `window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });`
       : "",
   ]
     .filter(Boolean)
     .join("\n    ");
-
-  const googleAdsConversionSnippet =
-    isConversionPage && !isPreview && GOOGLE_ADS_CONVERSION_SEND_TO
-      ? `gtag('event', 'conversion', {'send_to': '${GOOGLE_ADS_CONVERSION_SEND_TO}'});`
-      : "";
 
   const siteJsonLd = buildSiteJsonLd();
 
@@ -199,15 +204,14 @@ export default async function RootLayout({
         {googleAdsTagScriptSrc && <script async src={googleAdsTagScriptSrc} />}
         <script dangerouslySetInnerHTML={{ __html: gtagInit }} />
         {gaConfig && <script dangerouslySetInnerHTML={{ __html: gaConfig }} />}
-        {googleAdsConversionSnippet && (
-          <script dangerouslySetInnerHTML={{ __html: googleAdsConversionSnippet }} />
-        )}
         {analyticsGtmId && (
           <script async src={getGoogleTagScriptSrc(analyticsGtmId)} />
         )}
       </head>
       <body
-        className={`min-h-screen flex flex-col antialiased font-normal pb-[84px] md:pb-0 ${
+        className={`min-h-screen flex flex-col antialiased font-normal ${
+          isFunnelFocusedPage ? "pb-0" : "pb-[84px] md:pb-0"
+        } ${
           isModern ? "bg-[#F4F5F0] text-[#1D281C]" : "bg-[#FFFFFF] text-[#292823]"
         }`}
       >

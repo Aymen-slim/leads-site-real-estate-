@@ -78,6 +78,7 @@ export function PropertyTaxTool({
       title={headingTitle}
       subtitle={headingSub}
       ctaSource="property-tax"
+      hideSeoGuide={Boolean(initialMunicipalityId)}
       ctaHref={`/koble-til-megler?source=property-tax&type=house${
         rule.cityMatchId ? `&city=${rule.cityMatchId}` : ""
       }&price=${marketValue}&propTax=${annualTax}&municipality=${rule.id}`}
@@ -429,6 +430,99 @@ export function PropertyTaxTool({
         </ul>
       </div>
 
+      {/* Hub-only 20-Municipality Comparison Table (captures "kommuner med eiendomsskatt") */}
+      {!initialMunicipalityId && (
+        <div
+          className={`overflow-hidden ${
+            isModern
+              ? "bg-[#FFFFFF] border border-[#DCE5DF] rounded-2xl"
+              : "bg-[#FFFFFF] border border-[#DCE2CF] rounded-none"
+          }`}
+        >
+          <div
+            className={`px-4 py-4 sm:px-6 border-b ${
+              isModern
+                ? "bg-[#F8FAF9] border-[#DCE5DF]"
+                : "bg-[#EDF0E7] border-[#DCE2CF]"
+            }`}
+          >
+            <h2
+              className={`text-[18px] sm:text-[20px] font-semibold ${
+                isModern ? "text-[#121C17]" : "text-[#000000]"
+              }`}
+            >
+              {lang === "no"
+                ? "Oversikt: Kommuner med og uten eiendomsskatt på bolig (2026)"
+                : "Overview: 2026 Residential Property Tax Across 20 Norwegian Municipalities"}
+            </h2>
+            <p
+              className={`text-[14px] mt-1 ${
+                isModern ? "text-[#3B4D44]" : "text-[#292823]"
+              }`}
+            >
+              {lang === "no"
+                ? "Sammenlign promillesats, bunnfradrag og estimert årlig skatt for en bolig verdt 8 500 000 kr. Klikk på kommunen for lokal kalkulator og klageregler."
+                : "Compare promille rates, thresholds, and estimated annual tax on an 8.5M kr home. Select any municipality for its dedicated calculator."}
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-[14px] sm:text-[15px]">
+              <thead>
+                <tr className="border-b border-[#DCE2CF] bg-[#F8FAF9]">
+                  <th className="py-3 px-4 font-semibold text-[#000000]">
+                    {lang === "no" ? "Kommune" : "Municipality"}
+                  </th>
+                  <th className="py-3 px-4 font-semibold text-[#000000] text-right">
+                    {lang === "no" ? "Sats (2026)" : "Rate (2026)"}
+                  </th>
+                  <th className="py-3 px-4 font-semibold text-[#000000] text-right">
+                    {lang === "no" ? "Bunnfradrag" : "Threshold"}
+                  </th>
+                  <th className="py-3 px-4 font-semibold text-[#000000] text-right">
+                    {lang === "no" ? "Skatt (8,5 mill.)" : "Tax (8.5M kr)"}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EDF0E7]">
+                {NORWAY_MUNICIPALITIES_TAX.map((m) => {
+                  const sample = calculatePropertyTax(m, 8_500_000, "home");
+                  const rateLabel = m.hasResidentialTax
+                    ? `${m.promilleHome.toFixed(2).replace(".", lang === "no" ? "," : ".")} ‰`
+                    : "0 ‰";
+                  return (
+                    <tr key={m.id} className="hover:bg-[#EDF0E7]/40">
+                      <td className="py-3 px-4 font-medium">
+                        <Link
+                          href={`/verktoy/eiendomsskatt/${m.id}`}
+                          className="text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
+                        >
+                          {lang === "no" ? `Eiendomsskatt ${m.name}` : m.name}
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4 text-right tabular-nums text-[#292823]">
+                        {rateLabel}
+                      </td>
+                      <td className="py-3 px-4 text-right tabular-nums text-[#292823]">
+                        {m.hasResidentialTax
+                          ? m.bunnfradragHome > 0
+                            ? formatNok(m.bunnfradragHome)
+                            : "0 kr"
+                          : lang === "no"
+                          ? "Fritatt"
+                          : "Exempt"}
+                      </td>
+                      <td className="py-3 px-4 text-right tabular-nums font-semibold text-[#000000]">
+                        {formatNok(sample.annualTax)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {/* Programmatic SEO Internal Links to All 20 Norwegian Municipalities */}
       <div
         className={`p-4 sm:p-6 space-y-3 ${
@@ -443,8 +537,8 @@ export function PropertyTaxTool({
           }`}
         >
           {lang === "no"
-            ? "Se satser for eiendomsskatt i andre norske kommuner:"
-            : "Check property tax rates by Norwegian municipality:"}
+            ? "Se satser for eiendomsskatt i norske kommuner (2026):"
+            : "Check 2026 property tax rates by Norwegian municipality:"}
         </h2>
         <div className="flex flex-wrap gap-2">
           {NORWAY_MUNICIPALITIES_TAX.map((m) => (
@@ -461,7 +555,7 @@ export function PropertyTaxTool({
                   : "bg-[#FFFFFF] border-[#BFBFBD] hover:border-[#5D726A] text-[#000000] rounded-none"
               }`}
             >
-              {m.name}
+              {lang === "no" ? `Eiendomsskatt ${m.name}` : m.name}
             </Link>
           ))}
         </div>

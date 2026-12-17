@@ -80,7 +80,7 @@ export const NORWAY_CITIES: CityData[] = [
         lng: 10.7889,
       },
       {
-        id: "østensjø",
+        id: "ostensjo",
         name: "Østensjø / Oppsal",
         housePriceM2: 76400,
         avgDaysToSell: 33,
@@ -100,7 +100,7 @@ export const NORWAY_CITIES: CityData[] = [
         lng: 10.7586,
       },
       {
-        id: "sagene-bjølsen",
+        id: "sagene-bjolsen",
         name: "Sagene / Bjølsen",
         housePriceM2: 101200,
         avgDaysToSell: 28,
@@ -426,7 +426,7 @@ export const NORWAY_CITIES: CityData[] = [
         lng: 10.3512,
       },
       {
-        id: "øya-singsaker",
+        id: "oya-singsaker",
         name: "Øya / Singsaker / Midtbyen",
         housePriceM2: 79800,
         avgDaysToSell: 42,
@@ -505,7 +505,7 @@ export const NORWAY_CITIES: CityData[] = [
         lng: 10.1542,
       },
       {
-        id: "åssiden-lier",
+        id: "assiden-lier",
         name: "Åssiden / Lierstranda",
         housePriceM2: 53200,
         avgDaysToSell: 64,
@@ -740,7 +740,7 @@ export const NORWAY_CITIES: CityData[] = [
         lng: 10.9298,
       },
       {
-        id: "gressvik-onsøy",
+        id: "gressvik-onsoy",
         name: "Gressvik / Onsøy / Hvaler-veien",
         housePriceM2: 51200,
         avgDaysToSell: 75,

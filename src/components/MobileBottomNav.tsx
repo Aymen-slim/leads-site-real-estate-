@@ -16,6 +16,15 @@ export function MobileBottomNav() {
   const { lang, isModern, trackClick } = useApp();
 
   if (pathname.startsWith("/admin")) return null;
+  // Hide distracting exit nav bar on focused lead-capture funnel & thank-you pages
+  // so mobile ad visitors see all property cards clearly without bottom occlusion.
+  const isFunnelFocused =
+    pathname === "/koble-til-megler" ||
+    pathname === "/selg" ||
+    pathname === "/connect-agency" ||
+    pathname === "/sell" ||
+    pathname === "/takk";
+  if (isFunnelFocused) return null;
   if (isModern) return <ModernMobileBottomNav />;
 
   const isHome = pathname === "/";

@@ -111,19 +111,34 @@ export async function POST(req: NextRequest) {
   const source = rawSource ?? NAV_SOURCE;
   const consent = req.cookies.get("kr_consent")?.value === "all";
 
+  const gclid = cleanStr(body.gclid, 160);
+  const gbraid = cleanStr(body.gbraid, 160);
+  const wbraid = cleanStr(body.wbraid, 160);
+  const conversionId = cleanStr(body.conversionId, 80);
+
   const baseDetails =
     body.details && typeof body.details === "object" && !Array.isArray(body.details)
       ? (body.details as Record<string, unknown>)
       : {};
+  const clickAttributionDetails: Record<string, unknown> = {
+    ...(gclid ? { gclid } : {}),
+    ...(gbraid ? { gbraid } : {}),
+    ...(wbraid ? { wbraid } : {}),
+    ...(conversionId ? { conversionId } : {}),
+  };
   const detailsObj: Record<string, unknown> = isContactForm
     ? {
         ...baseDetails,
+        ...clickAttributionDetails,
         contactForm: true,
         ...(email ? { email } : {}),
         ...(subject ? { subject } : {}),
         ...(message ? { message } : {}),
       }
-    : baseDetails;
+    : {
+        ...baseDetails,
+        ...clickAttributionDetails,
+      };
 
   const row = {
     name,

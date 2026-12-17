@@ -6,8 +6,9 @@ import { useApp } from "@/context/AppContext";
 import { ABVariant } from "@/data/translations";
 import { NORWAY_CITIES, formatNok } from "@/data/norwayData";
 import { getConsent } from "@/lib/consent";
-import { sendGaEvent } from "@/lib/ga";
+import { sendGaEvent, setGoogleAdsEnhancedUserData } from "@/lib/ga";
 import {
+  buildTakkUrl,
   captureAttribution,
   getOrCreateSessionId,
   getOrCreateVisitorId,
@@ -401,6 +402,10 @@ function ModernSellerFunnelInner({
     }
 
     try {
+      const conversionId =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -425,6 +430,10 @@ function ModernSellerFunnelInner({
           utmSource: attr.utmSource,
           utmMedium: attr.utmMedium,
           utmCampaign: attr.utmCampaign,
+          gclid: attr.gclid,
+          gbraid: attr.gbraid,
+          wbraid: attr.wbraid,
+          conversionId,
           lang,
           details,
         }),
@@ -443,6 +452,7 @@ function ModernSellerFunnelInner({
 
       emitFunnelStep("submit");
       if (getConsent().analytics && !isPreview) {
+        setGoogleAdsEnhancedUserData({ phone: phone.trim() });
         sendGaEvent("generate_lead", {
           source: activeSource,
           landing_page: attr.landingPage,
@@ -451,6 +461,7 @@ function ModernSellerFunnelInner({
           routed: isRouted,
           property_type: payload.propertyType || "typed",
           city: payload.city || payload.locationText || "",
+          transaction_id: conversionId,
         });
       }
       if (isPreview) {
@@ -472,12 +483,13 @@ function ModernSellerFunnelInner({
                 ? payload.propertyText
                 : "",
             returnTo: pathname,
+            conversionId,
           })
         );
       } catch {
         // Ignore storage errors in private browsing.
       }
-      window.location.assign("/takk");
+      window.location.assign(buildTakkUrl(attr));
     } catch {
       setSubmitError(
         lang === "no"
@@ -591,19 +603,43 @@ function ModernSellerFunnelInner({
   if (step >= 4) chips.push(`${currentCity.name} · ${currentArea.name}`);
 
   return (
-    <main className="bg-[#F8FAF9] min-h-[calc(100vh-140px)] py-6 px-3 sm:py-10 sm:px-6">
-      <div className="max-w-4xl mx-auto space-y-5">
+    <main className="bg-[#F8FAF9] min-h-[calc(100vh-140px)] py-4 px-3 sm:py-10 sm:px-6">
+      <div className="max-w-4xl mx-auto space-y-4 sm:space-y-5">
         <div>
           <h1 className="nm-h1">
             {lang === "no"
-              ? "Finn riktig megler for ditt boligsalg"
-              : "Find the right agent for your home sale"}
+              ? "Få gratis verdivurdering av boligen din"
+              : "Get a free valuation of your property"}
           </h1>
           <p className="nm-body-lg mt-2 max-w-2xl">
             {lang === "no"
-              ? "Svar på fire raske spørsmål, så finner vi meglerne som kjenner nabolaget ditt best – og har aktive boligkjøpere i ditt nabolag."
-              : "Answer four quick questions and we will match you with the agents who know your neighborhood best and have active buyers in your area."}
+              ? "Svar på 4 raske valg om boligen din, så kobler vi deg med lokalkjente meglere for en uforpliktende verdivurdering – ferdig på under 60 sekunder."
+              : "Make 4 quick selections about your property and we will connect you with local agents for a free, non-binding valuation in under 60 seconds."}
           </p>
+          <ul
+            aria-label={lang === "no" ? "Fordeler" : "Key benefits"}
+            className="mt-2.5 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1.5 text-[13px] sm:text-[15px] font-medium text-[#2A3B32]"
+          >
+            {(lang === "no"
+              ? [
+                  "100 % gratis",
+                  "Ingen binding",
+                  "Lokalkjente meglere",
+                  "Kun telefon – ingen e-post",
+                ]
+              : [
+                  "100% free",
+                  "No obligation",
+                  "Local agents",
+                  "Phone only – no email",
+                ]
+            ).map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <CheckMarkIcon className="w-4 h-4 text-[#147A53] shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {prefillBanner && (
@@ -935,34 +971,39 @@ function ModernSellerFunnelInner({
             </section>
           ) : (
             <>
-              <div className="flex items-center justify-between gap-2 pb-5 mb-6 border-b border-[#DCE5DF]">
+              <div className="flex items-center justify-between gap-2 pb-4 sm:pb-5 mb-5 sm:mb-6 border-b border-[#DCE5DF]">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={() => setStep((s) => Math.max(1, s - 1))}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-xl bg-[#F1F5F3] hover:bg-[#E6F2EC] active:scale-[0.985] text-[#0F3D2E] text-[15px] sm:text-[16px] font-semibold cursor-pointer shrink-0"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-xl bg-[#F1F5F3] hover:bg-[#E6F2EC] active:scale-[0.985] text-[#0F3D2E] text-[14px] sm:text-[16px] font-semibold cursor-pointer shrink-0"
                   >
                     <ArrowLeftIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span>{t.funnel.backBtn}</span>
                   </button>
                 ) : (
-                  <span className="text-[15px] sm:text-[17px] font-semibold text-[#147A53] shrink-0">
-                    {lang === "no" ? "Koble til megler" : "Agency Match"}
+                  <span className="text-[14px] sm:text-[17px] font-semibold text-[#147A53] shrink-0">
+                    <span className="sm:hidden">
+                      {lang === "no" ? "Verdivurdering" : "Valuation"}
+                    </span>
+                    <span className="hidden sm:inline">
+                      {lang === "no" ? "Gratis verdivurdering" : "Free valuation"}
+                    </span>
                   </span>
                 )}
 
                 <nav aria-label="Funnel progress">
-                  <ol className="flex items-center gap-1.5 sm:gap-2">
+                  <ol className="flex items-center gap-1 sm:gap-2">
                     {[1, 2, 3, 4, 5].map((idx) => (
                       <li
                         key={idx}
                         aria-current={step === idx ? "step" : undefined}
                         className={`h-2.5 sm:h-3 rounded-full transition-all ${
                           step === idx
-                            ? "w-7 sm:w-10 bg-[#147A53]"
+                            ? "w-5 sm:w-10 bg-[#147A53]"
                             : step > idx
-                            ? "w-4 sm:w-6 bg-[#0F3D2E]"
-                            : "w-4 sm:w-6 bg-[#DCE5DF]"
+                            ? "w-3 sm:w-6 bg-[#0F3D2E]"
+                            : "w-3 sm:w-6 bg-[#DCE5DF]"
                         }`}
                       >
                         <span className="sr-only">
@@ -973,7 +1014,7 @@ function ModernSellerFunnelInner({
                   </ol>
                 </nav>
 
-                <span className="text-[15px] sm:text-[16px] font-semibold text-[#121C17] tabular-nums whitespace-nowrap shrink-0">
+                <span className="text-[14px] sm:text-[16px] font-semibold text-[#121C17] tabular-nums whitespace-nowrap shrink-0">
                   {t.funnel.stepCounter} {step} {t.funnel.of} 5
                 </span>
               </div>

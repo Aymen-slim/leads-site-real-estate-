@@ -10,29 +10,45 @@ import {
 } from "@/lib/seo";
 import { SellerFunnel } from "@/components/SellerFunnel";
 
-export const metadata: Metadata = {
-  title: "Gratis verdivurdering av bolig — Finn megler | VurderBoligen",
-  description:
-    "Få en gratis og uforpliktende verdivurdering og sammenlign tilbud fra lokale eiendomsmeglere i Norge på under 60 sekunder.",
-  alternates: { canonical: `${SITE_URL}/koble-til-megler` },
-  openGraph: {
+interface PageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const hasParams = Object.keys(params).length > 0;
+  return {
     title: "Gratis verdivurdering av bolig — Finn megler | VurderBoligen",
     description:
-      "Sammenlign lokale eiendomsmeglere i Norge og få gratis, uforpliktende verdivurdering.",
-    url: `${SITE_URL}/koble-til-megler`,
-    siteName: "VurderBoligen",
-    locale: "nb_NO",
-    type: "website",
-    images: DEFAULT_OG_IMAGES,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Gratis verdivurdering av bolig — Finn megler | VurderBoligen",
-    description:
-      "Sammenlign lokale eiendomsmeglere i Norge og få uforpliktende verdivurdering på under 60 sekunder.",
-    images: [OG_IMAGE_URL],
-  },
-};
+      "Få en gratis og uforpliktende verdivurdering og sammenlign tilbud fra lokale eiendomsmeglere i Norge på under 60 sekunder.",
+    alternates: { canonical: `${SITE_URL}/koble-til-megler` },
+    ...(hasParams
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
+    openGraph: {
+      title: "Gratis verdivurdering av bolig — Finn megler | VurderBoligen",
+      description:
+        "Sammenlign lokale eiendomsmeglere i Norge og få gratis, uforpliktende verdivurdering.",
+      url: `${SITE_URL}/koble-til-megler`,
+      siteName: "VurderBoligen",
+      locale: "nb_NO",
+      type: "website",
+      images: DEFAULT_OG_IMAGES,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Gratis verdivurdering av bolig — Finn megler | VurderBoligen",
+      description:
+        "Sammenlign lokale eiendomsmeglere i Norge og få uforpliktende verdivurdering på under 60 sekunder.",
+      images: [OG_IMAGE_URL],
+    },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
