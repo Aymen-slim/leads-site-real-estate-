@@ -98,9 +98,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Select City and Neighborhood from two large menus",
     sampleMetricNo: "108 200 kr / m²",
     sampleMetricEn: "108 200 kr / m²",
-    seoTitleNo: "Pris per m² i ditt nabolag (2026) | VurderBoligen",
+    seoTitleNo: "Kvadratmeterpris 2026 – sammenlign 21 kommuner",
     seoDescNo:
-      "Sjekk oppdatert kvadratmeterpris (BRA-i) for bolig og hytte i 2026. Sammenlign bydeler, salgstid og prisvekst før du bestiller verdivurdering.",
+      "Hvor mange m² får du for 5 millioner? Se priser på blokkleiligheter fra SSB, sammenlign 21 kommuner og sjekk anslag for ditt område.",
     seoKeywordsNo: [
       "pris per m2",
       "kvadratmeterpris bolig",
@@ -110,7 +110,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     ],
     guideHeadingNo: "Slik leser du kvadratmeterpris (BRA-i) for bolig og hytte",
     guideBodyNo:
-      "Kvadratmeterprisen for bolig i Norge måles per m² internt bruksareal (BRA-i), mens hyttepris vises som veiledende regionssnitt per m² for fritidsbolig i 2026. Bydelssnittet fra SSB og Eiendom Norge er et veiledende utgangspunkt, men enkeltboliger selges jevnlig 15–25 % over eller under snittet. Årsaken er lokale forskjeller i boligtype, solforhold, utsikt, planløsning og tilstandsgrader (TG2/TG3). Bruk tallene som en realistisk prisramme før du innhenter en uforpliktende lokal verdivurdering fra eiendomsmeglere som kjenner de siste salgene i din gate.",
+      "Kvadratmeterprisen for bolig i Norge måles per m² internt bruksareal (BRA-i), mens hyttepris vises som veiledende regionssnitt per m² for fritidsbolig i 2026. SSB viser faktiske salg på kommunenivå. Områdetallene i kalkulatoren er våre egne anslag, og prisen på den enkelte boligen kan avvike betydelig. Årsaken er lokale forskjeller i boligtype, solforhold, utsikt, planløsning og tilstandsgrader (TG2/TG3). Bruk tallene som en realistisk prisramme før du innhenter en uforpliktende lokal verdivurdering fra eiendomsmeglere som kjenner de siste salgene i din gate.",
     guideHeadingEn: "How to interpret neighborhood price per m² (BRA-i) and cabin benchmarks",
     guideBodyEn:
       "Residential price per m² is measured per m² of internal floor area (BRA-i), paired with indicative regional benchmarks for Norwegian cabins (fritidsbolig). District averages from SSB and Eiendom Norge are indicative baselines — individual properties routinely sell 15–25% higher or lower depending on property type, sun exposure, condition grades (TG), and street micro-location.",
@@ -458,9 +458,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Tap property type, residency rule & adjust price sliders",
     sampleMetricNo: "0 kr skatt",
     sampleMetricEn: "0 kr tax",
-    seoTitleNo: "Gevinstskatt bolig kalkulator 2026 — Beregn 22 % skatt",
+    seoTitleNo: "Gevinstskatt ved boligsalg – kalkulator og fradrag",
     seoDescNo:
-      "Beregn 22 % gevinstskatt eller sjekk om bolig, sekundærbolig eller hytte kan selges skattefritt i 2026. Test 12/24 mnd og 5/8 år regler.",
+      "Beregn mulig skatt på gevinst ved salg av bolig, sekundærbolig eller hytte. Se hvordan eiertid, botid og kostnader påvirker anslaget.",
     seoKeywordsNo: [
       "skatt ved salg av bolig kalkulator",
       "bo- og eiertid kalkulator",
@@ -628,9 +628,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Pick property type, sale price, commission (0.8%–2.5%), marketing & optional insurance",
     sampleMetricNo: "111 800 kr totalt",
     sampleMetricEn: "111 800 kr total",
-    seoTitleNo: "Meglerkostnad kalkulator 2026 — Beregn provisjon & totalpris",
+    seoTitleNo: "Meglerkostnader – kalkulator for provisjon og totalpris",
     seoDescNo:
-      "Beregn total meglerkostnad på 10 sekunder: sammenlign provisjon (1–3,6 %), fastpris, tilretteleggingsgebyr og selge-selv mot full meglerpakke.",
+      "Legg inn salgssum og provisjon. Se hvordan minstepris, markedsføring og andre gebyrer påvirker regningen, og sammenlign med fastpris.",
     seoKeywordsNo: [
       "hva koster eiendomsmegler kalkulator",
       "meglerprovisjon kalkulator",
@@ -722,9 +722,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Adjust home value, remaining loan, rate, housing costs & overlap (1–6 mo)",
     sampleMetricNo: "28 369 kr / mnd totalt",
     sampleMetricEn: "28 369 kr / mo total",
-    seoTitleNo: "Mellomfinansiering kalkulator 2026 — Beregn rente & kostnad",
+    seoTitleNo: "Mellomfinansiering – kalkulator for kostnad per måned",
     seoDescNo:
-      "Beregn hva mellomfinansiering koster per måned etter 22 % rentefradrag i 2026. Sjekk bankens 10–15 % sikkerhetsmargin og om du bør selge først.",
+      "Hva koster det å eie to boliger samtidig? Legg inn boligverdi, restlån, rente og antall måneder for å anslå kostnaden ved mellomfinansiering.",
     seoKeywordsNo: [
       "mellomfinansiering kalkulator",
       "hva koster mellomfinansiering",
@@ -809,9 +809,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Adjust value, monthly rent, mortgage & residency tax status",
     sampleMetricNo: "2,4 % netto yield",
     sampleMetricEn: "2.4% net yield",
-    seoTitleNo: "Leie ut eller selge bolig? Kalkulator (2026) — Regn ut fasit",
+    seoTitleNo: "Leie ut eller selge bolig? Sammenlign med kalkulator",
     seoDescNo:
-      "Regn ut om utleie eller skattefritt salg lønner seg i 2026. Beregn netto kontantstrøm, 22 % utleieskatt, formuesskatt og 12-måneders botidsfelle.",
+      "Sammenlign anslått netto leieinntekt med det du kan sitte igjen med ved salg. Test hvordan leiepris, utgifter og skatt påvirker valget.",
     seoKeywordsNo: [
       "leie ut eller selge bolig kalkulator",
       "utleiekalkulator bolig norge",
@@ -904,9 +904,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Pick municipality, property type & slide market value",
     sampleMetricNo: "1 785 kr / år",
     sampleMetricEn: "1 785 kr / yr",
-    seoTitleNo: "Eiendomsskatt kalkulator 2026 — Satser i norske kommuner",
+    seoTitleNo: "Eiendomsskatt 2026 – kalkulator for 20 kommuner",
     seoDescNo:
-      "Sjekk hvilke norske kommuner som har eiendomsskatt i 2026, sammenlign promillesats og bunnfradrag, og beregn din årlige skatt på bolig og hytte.",
+      "Velg kommune og boligverdi for å beregne eiendomsskatt i 2026. Se bunnfradrag, lokal sats og hvilke kommuner som har null skatt på bolig.",
     seoKeywordsNo: [
       "eiendomsskatt kalkulator",
       "eiendomsskatt oslo kalkulator",
@@ -954,7 +954,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
         name: "Oslo kommune / Kommunenes 2026-vedtak",
         detailNo: "Vedtatt 2026-sats i Oslo (1,7 ‰ og 4,9 mill. kr bunnfradrag) og øvrige storbyer",
         detailEn: "Official 2026 resolutions including Oslo (1.7‰, 4.9M kr threshold) and peers",
-        url: "https://www.oslo.kommune.no/skatt-og-naring/skatt-og-avgift/eiendomsskatt/",
+        url: "https://www.oslo.kommune.no/skatt-og-naring/eiendomsskatt-og-avgift/eiendomsskatt/hvor-mye-skal-du-betale-i-eiendomsskatt/",
       },
     ],
     faqs: [
@@ -1348,9 +1348,9 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     controlHintEn: "Pick city (or GPS/address), compass direction & horizon",
     sampleMetricNo: "9,0 t sommersol",
     sampleMetricEn: "9.0h summer sun",
-    seoTitleNo: "Solforhold kalkulator terrasse & hage 2026 | VurderBoligen",
+    seoTitleNo: "Solforhold på adressen din – soltimer og solnedgang",
     seoDescNo:
-      "Beregn soltimer og solnedgang på balkong, terrasse og hage i hele Norge (2026) med gratis adresseoppslag. Se hvordan kveldssol påvirker boligverdi.",
+      "Søk på adressen din. Sammenlign soltimer og solnedgang i mars, juni, september og desember, og se anslått soltid på terrasse og balkong.",
     seoKeywordsNo: [
       "solforhold kalkulator",
       "når går solen ned på terrassen",
@@ -1454,7 +1454,7 @@ export const NORWAY_MUNICIPALITIES_TAX: MunicipalityTaxRule[] = [
     cityMatchId: "oslo",
     hasResidentialTax: true,
     valuationMethod: "skatteetaten",
-    officialUrl: "https://www.oslo.kommune.no/skatt-og-naring/skatt-og-avgift/eiendomsskatt/",
+    officialUrl: "https://www.oslo.kommune.no/skatt-og-naring/eiendomsskatt-og-avgift/eiendomsskatt/hvor-mye-skal-du-betale-i-eiendomsskatt/",
     promilleHome: 1.7,
     promilleCabin: 1.7,
     bunnfradragHome: 4_900_000,

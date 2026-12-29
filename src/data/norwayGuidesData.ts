@@ -67,12 +67,12 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     slug: "verdivurdering-og-e-takst",
     categoryLabel: "Verdisetting og salg",
     shortTitleNo: "Verdivurdering og E-takst",
-    titleNo: "Verdivurdering vs. E-takst i Norge 2026",
+    titleNo: "Hva koster en verdivurdering eller e-takst?",
     subtitleNo:
-      "Alt du må vite om forskjellen på gratis verdivurdering, bankgodkjent E-takst, kostnader og konkrete grep som løfter verdivurderingen før boligsalg eller refinansiering.",
-    seoTitleNo: "Verdivurdering og E-takst pris (2026): Gratis vs. bankkrav",
+      "Skal du selge, refinansiere eller kjøpe ut en samboer? Se hva slags vurdering du trenger, og hvilke spørsmål du bør stille før du bestiller.",
+    seoTitleNo: "Verdivurdering og e-takst – pris og når det er gratis",
     seoDescNo:
-      "Hva koster verdivurdering og E-takst i 2026? Se når du får den gratis, pris ved refinansiering (2–5 000 kr), forskjell på takst og sjekkliste før befaring.",
+      "En verdivurdering før salg kan være gratis. Se et priseksempel på 3 000–5 000 kr for e-takst og hva du bør avklare med banken før befaring.",
     seoKeywordsNo: [
       "verdivurdering bolig",
       "e-takst pris 2026",
@@ -82,65 +82,56 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     ],
     readingMinutes: 6,
     publishedAt: "2026-01-15",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-29",
     updatedLabelNo: "Oppdatert desember 2026",
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
-      "En verdivurdering er eiendomsmeglerens uforpliktende prisanslag før boligsalg og er som regel helt gratis. En E-takst er bransjestandarden bankene krever for refinansiering, skifte eller arveoppgjør, og koster typisk 2 000 til 5 000 kr hvis du ikke samtidig skal selge boligen. Begge krever fysisk befaring og bygger på sammenlignbare salg fra Eiendomsverdi og Kartverket.",
+      "Ved planlagt salg tilbyr mange meglere gratis verdivurdering. Trenger du skriftlig dokumentasjon til banken, kan du bli bedt om en e-takst. EiendomsMegler 1 oppgir 3 000–5 000 kr som vanlig pris. Spør banken hva den trenger før du betaler for en befaring.",
     keyFacts: [
-      { label: "Verdivurdering før salg", value: "0 kr (uforpliktende)" },
-      { label: "Bankgodkjent E-takst", value: "2 000 – 5 000 kr" },
-      { label: "Gyldighet hos bank", value: "Normalt 6 måneder" },
-      { label: "Krav til befaring", value: "Fysisk besøk + foto" },
+      { label: "Før salg", value: "Kan være gratis" },
+      { label: "E-takst, priseksempel", value: "3 000–5 000 kr" },
+      { label: "Til banken", value: "Avklar krav og dato" },
+      { label: "Før befaring", value: "Be om skriftlig pris" },
     ],
     sections: [
       {
         id: "hva-er-forskjellen",
-        heading: "Hva er forskjellen på verdivurdering og E-takst?",
+        heading: "Hva er forskjellen på verdivurdering, e-takst og verditakst?",
         paragraphs: [
-          "Mange boligeiere bruker begrepene verdivurdering og E-takst om hverandre, men i det norske boligmarkedet har de to ulike juridiske og praktiske funksjoner. En vanlig verdivurdering er en muntlig eller skriftlig vurdering fra en lokal eiendomsmegler av hva boligen din forventes å oppnå i dagens marked. Denne brukes primært når du planlegger å selge, sammenligner meglere eller vil vite egenkapitalen din.",
-          "E-takst er derimot en standardisert, skriftlig verdivurdering utviklet av Eiendom Norge i samarbeid med Eiendomsverdi og norske banker. Siden 2016 har E-takst vært kravet fra bankene ved opptak av nytt boliglån, refinansiering til lavere rente eller sletting av kausjonist. Megleren registrerer nøkkeldata, sammenlignbare tinglyste salg fra Kartverket og minimum fire fotografier av boligen direkte i Eiendomsverdi-databasen.",
-          "Ved et rent salg trenger du ikke betale separat for E-takst med mindre banken krever det til mellomfinansiering. Planlegger du derimot et familieoppgjør, utkjøp av samboer eller å reforhandle boliglånsrenten, er det E-takst som gjelder som dokumentasjon.",
+          "En verdivurdering er et anslag på hva boligen kan selges for. Vurderer du salg, kan en megler komme på befaring og forklare hvilke salg i nabolaget som er mest relevante for deg.",
+          "En e-takst er en standardisert verdivurdering som megleren dokumenterer med blant annet bilder og sammenlignbare salg. En verditakst utarbeides av en takstperson. Avklar med den som skal bruke vurderingen hvilken dokumentasjon som passer.",
+          "En tilstandsrapport beskriver den tekniske tilstanden til boligen. Har du fått tilbud på både takst og tilstandsrapport, bør du be om en egen pris for hver tjeneste.",
         ],
         table: {
-          caption: "Sammenligning av verdivurdering, E-takst og tilstandsrapport i 2026",
-          headers: ["Egenskap", "Verdivurdering", "E-takst", "Tilstandsrapport"],
+          caption: "Hva bør du be om?",
+          headers: ["Situasjon", "Start her", "Spør før du bestiller"],
           rows: [
-            ["Utføres av", "Eiendomsmegler", "Eiendomsmegler", "Bygningssakkyndig (takstmann)"],
-            ["Typisk pris (2026)", "0 kr (gratis før salg)", "2 000 – 5 000 kr", "12 000 – 25 000 kr"],
-            ["Godkjent av bank", "Som regel nei", "Ja (bransjestandard)", "Ikke prisfastsettelse alene"],
-            ["Krever befaring", "Ja", "Ja, med bildekrav", "Ja, grundig teknisk sjekk"],
-            ["Hovedformål", "Planlegge salg og prisantydning", "Refinansiering, skifte, arv", "Dokumentere teknisk stand (TG)"],
+            ["Planlagt salg", "Lokal megler", "Er befaringen gratis hvis jeg velger en annen megler?"],
+            ["Refinansiering", "Banken", "Trenger dere ny e-takst, og hvor fersk må den være?"],
+            ["Utkjøp av samboer", "Avtal med medeieren", "Hvilken dato og vurderingsmetode skal vi bruke?"],
           ],
         },
       },
       {
         id: "hva-koster-e-takst",
-        heading: "Hva koster verdivurdering og E-takst i 2026? (Pris per boligtype)",
+        heading: "Hva er inkludert i prisen på en e-takst?",
         paragraphs: [
-          "Skal du selge boligen din i løpet av de neste månedene, tilbyr nesten alle norske meglerkjeder gratis og uforpliktende verdivurdering på hjemmebesøk. For megleren er befaringen en mulighet til å vise sin lokalkunnskap og gi deg et konkret tilbud på salgsoppdraget.",
-          "Bestiller du en formell E-takst til refinansiering uten planer om salg, tar meglerkontorene vanligvis mellom 2 000 og 5 000 kroner inkludert merverdiavgift. Prisen varierer med boligtype og geografi: en standard leilighet i Oslo, Bergen eller Trondheim ligger ofte rundt 2 500–3 500 kr, mens en stor enebolig, hytte med sjø- eller fjellbeliggenhet eller eiendom med utleiedel ofte prises mellom 3 500 og 5 000 kr.",
-          "Flere meglerkontorer trekker beløpet for E-takst fra meglerregningen dersom du likevel velger å selge gjennom dem innen 6 til 12 måneder. Etter Forbrukerrådets anbefalinger bør du alltid spørre om pris skriftlig før befaring, og be om at et eventuelt fradrag ved senere salg bekreftes på e-post.",
+          "EiendomsMegler 1 oppgir et vanlig prisintervall på 3 000–5 000 kroner for e-takst. Det er et eksempel fra én meglerkjede. Be om en samlet pris for befaring, reise, fotografering og skriftlig dokumentasjon.",
+          "Hvis du vurderer å selge senere, spør om du får trukket kostnaden fra meglerhonoraret. Få eventuelle vilkår og frister skriftlig.",
         ],
-        table: {
-          caption: "Pris på verdivurdering, E-takst (refinansiering) og takst etter boligtype i 2026",
-          headers: ["Tjeneste og boligtype", "Typisk pris (2026)", "Når trenger du denne?"],
-          rows: [
-            ["Verdivurdering før boligsalg (alle boligtyper)", "0 kr (gratis)", "Planlegger salg eller sammenligner meglere"],
-            ["E-takst leilighet (refinansiering i bank)", "2 000 – 3 500 kr", "Lavere boliglånsrente eller økt låneramme"],
-            ["E-takst rekkehus / enebolig", "3 000 – 4 500 kr", "Refinansiering, mellomfinansiering eller samlivsbrudd"],
-            ["E-takst hytte / fritidsbolig eller stor eiendom", "3 500 – 5 500 kr", "Belåning, arveoppgjør eller større kjørelengde"],
-            ["Tilstandsrapport (takstmann / bygningssakkyndig)", "12 000 – 25 000 kr", "Lovpålagt teknisk dokumentasjon før boligsalg"],
-          ],
-        },
+        bullets: [
+          "Hva blir totalprisen inkludert merverdiavgift og reise?",
+          "Når er vurderingen klar, og hvordan får banken tilgang til den?",
+          "Hva må jeg betale hvis jeg ombestemmer meg etter befaringen?",
+        ],
       },
       {
         id: "slik-regner-megleren",
         heading: "Slik beregner megleren verdien på boligen din",
         paragraphs: [
-          "Grunnmuren i både verdivurdering og E-takst er dokumenterte salgstall fra nærområdet ditt. Megleren henter statistikk fra SSB (Boligprisindeksen), Eiendom Norge og tinglyste eiendomsoverdragelser hos Kartverket for å finne en representativ kvadratmeterpris på internt bruksareal (BRA-i).",
-          "Tallene på gatenivå er likevel bare utgangspunktet. To like store boliger i samme bydel selges rutinemessig med 15 til 25 prosent prisforskjell. Under befaringen justerer megleren ut fra konkrete verdidrivere som automatiske nettmodeller ikke kan se fra satellittbilder eller offentlige registre.",
+          "Grunnmuren i både verdivurdering og E-takst er dokumenterte salgstall fra nærområdet ditt. Megleren henter statistikk fra Statistisk sentralbyrå, Eiendom Norge og tinglyste eiendomsoverdragelser hos Kartverket for å finne en representativ kvadratmeterpris på internt bruksareal (BRA-i).",
+          "Tallene på gatenivå er likevel bare utgangspunktet. To like store boliger i samme bydel kan oppnå svært ulike priser. Under befaringen justerer megleren ut fra konkrete verdidrivere som automatiske nettmodeller ikke kan se fra satellittbilder eller offentlige registre.",
         ],
         bullets: [
           "Solforhold, utsikt, etasje og skjermet uteplass — spesielt viktig for terrasse, balkong og hage.",
@@ -168,8 +159,8 @@ export const NORWAY_GUIDES: GuideEntry[] = [
         id: "nar-lonner-det-seg-a-hente-inn-flere",
         heading: "Når bør du bestille verdivurdering — og hvorfor sammenligne flere?",
         paragraphs: [
-          "Det beste tidspunktet å hente inn verdivurdering er to til seks måneder før du planlegger å selge. Da får du ro til å vurdere om du skal selge før eller etter du kjøper nytt, beregne behovet for mellomfinansiering og ta stilling til om små kosmetiske grep lønner seg før fotografering.",
-          "Vær obs på at den høyeste verdivurderingen ikke automatisk er den beste megleren. Enkelte meglere gir optimistiske anslag for å vinne oppdraget, såkalt lokkeprising, noe som kan føre til færre på visning og lengre salgstid. Be alltid megleren vise deg tre konkrete referansesalg i nærheten som begrunner prisantydningen.",
+          "Hent gjerne inn vurderinger før du bestemmer deg for når du vil selge. Da får du ro til å vurdere om du skal selge før eller etter du kjøper nytt, beregne behovet for mellomfinansiering og ta stilling til om små kosmetiske grep lønner seg før fotografering.",
+          "Hvis to meglere gir ulike anslag, spør hvilke forskjeller i standard, etasje og beliggenhet de har lagt vekt på. Be alltid megleren vise deg tre konkrete referansesalg i nærheten som begrunner prisantydningen.",
           "Ved å sammenligne to til tre uavhengige lokale meglere får du både et realistisk verdibilde og et langt bedre forhandlingskort på meglerprovisjon og markedspakke. Bruk kalkulatorene våre nedenfor for å sjekke veiledende kvadratmeterpris og estimert netto utbetalt før befaringen.",
         ],
       },
@@ -178,34 +169,39 @@ export const NORWAY_GUIDES: GuideEntry[] = [
       {
         question: "Hva er forskjellen på en nettbasert boligkalkulator og en E-takst?",
         answer:
-          "En nettbasert boligkalkulator estimerer verdi ut fra gjennomsnittlige kvadratmeterpriser i bydelen og historiske salg. En E-takst krever fysisk befaring av en eiendomsmegler som vurderer standard, solforhold, utsikt, planløsning og oppussingsbehov, og er det eneste dokumentet norske banker godtar ved refinansiering.",
+          "En nettbasert boligkalkulator estimerer verdi ut fra gjennomsnittlige kvadratmeterpriser i bydelen og historiske salg. En E-takst krever fysisk befaring av en eiendomsmegler som vurderer standard, solforhold, utsikt, planløsning og oppussingsbehov, og gir en skriftlig vurdering som banken kan be om ved refinansiering.",
       },
       {
         question: "Kan jeg få gratis E-takst i 2026?",
         answer:
-          "Hvis du skal selge boligen gjennom megleren, inngår verdivurdering og ofte også E-takst i prosessen eller trekkes fra honoraret. Skal du kun bruke E-taksten til å reforhandle boliglånet i banken uten å selge, koster den normalt mellom 2 000 og 5 000 kr.",
+          "Noen meglere inkluderer e-takst ved salg eller tilbyr medlemsfordeler. Be om skriftlig bekreftelse på hva som er inkludert, også dersom du velger å vente med salget.",
       },
       {
         question: "Hvor lenge er en E-takst gyldig?",
         answer:
-          "De fleste norske banker godtar en E-takst som er inntil 6 måneder gammel. Ved store svingninger i boligmarkedet eller etter omfattende oppussing kan banken be om en ny befaring.",
+          "Spør banken hvor gammel vurderingen kan være når den skal brukes. Ved store svingninger i boligmarkedet eller etter omfattende oppussing kan banken be om en ny befaring.",
       },
       {
         question: "Kan jeg bruke E-takst til å klage på kommunal eiendomsskatt eller formuesverdi?",
         answer:
-          "Ja. Skatteetaten godtar dokumentert markedsverdi i form av E-takst, verdivurdering fra eiendomsmegler eller verdiberegning fra takstmann dersom formuesverdien overstiger sikkerhetsventilen. Flere kommuner godtar også E-takst som grunnlag ved klage på kommunal eiendomsskatt.",
+          "Sjekk hvem som har fastsatt verdien og hvilken dato den gjelder. Be kommunen eller Skatteetaten avklare hvilke dokumenter de trenger før du bestiller en ny vurdering.",
       },
     ],
     sources: [
+      {
+        name: "EiendomsMegler 1",
+        detail: "Priseksempel og dokumentasjon ved e-takst",
+        url: "https://www.eiendomsmegler1.no/selge/hva-er-etakst",
+      },
       {
         name: "Eiendom Norge",
         detail: "Bransjestandard for E-takst og månedlig norsk boligprisstatistikk",
         url: "https://eiendomnorge.no/boligprisstatistikk/",
       },
       {
-        name: "SSB (Boligprisindeksen)",
+        name: "Statistisk sentralbyrå",
         detail: "Offisiell kvadratmeterpris- og boligprisstatistikk i Norge (tabell 14310)",
-        url: "https://www.ssb.no/priser-og-prisindekser/boligpriser-og-boligprisindekser",
+        url: "https://www.ssb.no/statbank/table/14310/",
       },
       {
         name: "Kartverket",
@@ -215,7 +211,7 @@ export const NORWAY_GUIDES: GuideEntry[] = [
       {
         name: "Forbrukerrådet",
         detail: "Råd om boligsalg, verdivurdering og valg av eiendomsmegler",
-        url: "https://www.forbrukerradet.no/forside/bolig/selge-bolig/",
+        url: "https://www.forbrukerradet.no/forside/bolig/kjop-og-salg-av-bolig/sjekkliste-megler/",
       },
     ],
     relatedToolSlugs: ["price-per-m2", "net-cash", "broker-fee"],
@@ -237,12 +233,12 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     slug: "hva-koster-eiendomsmegler",
     categoryLabel: "Megler og salgsomkostninger",
     shortTitleNo: "Hva koster eiendomsmegler?",
-    titleNo: "Hva koster eiendomsmegler i 2026? Provisjon, pakker og prutetips",
+    titleNo: "Hva koster en eiendomsmegler? Se hele regningen ved salg",
     subtitleNo:
-      "Komplett prisoversikt over meglerprovisjon, fastpris, markedspakker, tilstandsrapport og 7 konkrete prutetips som kan spare deg 10 000 til 25 000 kroner ved boligsalg.",
-    seoTitleNo: "Hva koster eiendomsmegler i 2026? Provisjon, honorar & tips",
+      "Sammenlign provisjon, fastpris og utlegg med det samme regneeksemplet. Da ser du hva megleren tar og hvilke kostnader som kommer i tillegg.",
+    seoTitleNo: "Hva koster en eiendomsmegler? Priseksempel og sjekkliste",
     seoDescNo:
-      "Komplett 2026-prisliste for eiendomsmegler: vanlig provisjon (1–3,6 %), tilretteleggingsgebyr, sammenligning av kjeder og 7 prutetips som sparer 10–25 000 kr.",
+      "Ved salg for 5,5 millioner blir 1,25 % provisjon 68 750 kr. Se hva foto, visning og oppgjør koster i eksemplet, og sammenlign tilbud.",
     seoKeywordsNo: [
       "hva koster eiendomsmegler",
       "meglerprovisjon 2026",
@@ -252,17 +248,17 @@ export const NORWAY_GUIDES: GuideEntry[] = [
     ],
     readingMinutes: 7,
     publishedAt: "2026-01-18",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-29",
     updatedLabelNo: "Oppdatert desember 2026",
     authorName: "VurderBoligen Redaksjon",
     authorRole: "Norsk boligmarked, verdisetting og regelverk",
     summaryNo:
-      "I 2026 koster et fullverdig boligsalg med eiendomsmegler i Norge typisk mellom 95 000 og 185 000 kroner totalt. Meglerprovisjonen ligger normalt på 1,0 til 3,6 prosent av salgssummen (ofte med minsteprovisjon på 40 000–55 000 kr), i tillegg kommer tilrettelegging, markedspakke, oppgjør, tilstandsrapport og eventuell boligselgerforsikring. Å sammenligne tre tilbud gir ofte 10 000–25 000 kr i besparelse.",
+      "Ved en salgssum på 5 500 000 kr og 1,25 % provisjon får megleren 68 750 kr i provisjon. Med de øvrige postene i eksemplet nedenfor blir samlet salgskostnad 137 050 kr uten boligselgerforsikring og 161 050 kr med forsikring. Bruk tallene i dine egne tilbud for å finne din totalpris.",
     keyFacts: [
-      { label: "Vanlig provisjon (2026)", value: "1,0 % – 3,6 %" },
-      { label: "Minsteprovisjon", value: "40 000 – 55 000 kr" },
-      { label: "Markedspakke og foto", value: "15 000 – 32 000 kr" },
-      { label: "Total salgskostnad (5 mill.)", value: "ca. 115 000 – 160 000 kr" },
+      { label: "Eksempel på salgssum", value: "5 500 000 kr" },
+      { label: "Provisjon på 1,25 %", value: "68 750 kr" },
+      { label: "Øvrige kostnader", value: "68 300 kr" },
+      { label: "Sum uten forsikring", value: "137 050 kr" },
     ],
     sections: [
       {
@@ -280,10 +276,12 @@ export const NORWAY_GUIDES: GuideEntry[] = [
             ["Tilretteleggingsgebyr", "12 000 – 19 000 kr", "15 900 kr"],
             ["Markedspakke (FINN, foto, stylingråd)", "15 000 – 32 000 kr", "21 500 kr"],
             ["Oppgjørshonorar", "5 900 – 9 900 kr", "6 900 kr"],
-            ["Visningshonorar (per visning)", "0 – 3 900 kr", "3 000 kr (inkludert / 1 stk)"],
+            ["Visningshonorar (per visning)", "0 – 3 900 kr", "3 000 kr (én visning)"],
             ["Tilstandsrapport (takstmann)", "12 000 – 24 000 kr", "16 500 kr"],
             ["Offentlige opplysninger og tinglysing", "3 500 – 7 500 kr", "4 500 kr"],
+            ["Sum før forsikring", "Eksempel", "137 050 kr"],
             ["Boligselgerforsikring (valgfri)", "ca. 0,35 % – 0,65 % av salgssum", "24 000 kr (valgfritt)"],
+            ["Sum med forsikring", "Eksempel", "161 050 kr"],
           ],
         },
       },
@@ -308,15 +306,15 @@ export const NORWAY_GUIDES: GuideEntry[] = [
       },
       {
         id: "syv-prutetips",
-        heading: "7 konkrete prutetips som kan spare deg 10 000 til 25 000 kroner",
+        heading: "7 spørsmål når du sammenligner meglertilbud",
         paragraphs: [
-          "Meglerbransjen i Norge har sterk konkurranse, og veilende prislister er nesten alltid et utgangspunkt for forhandling. Det viktigste verktøyet ditt er å innhente skriftlige tilbud fra tre ulike kontorer — meglere vet at de konkurrerer og kutter ofte både provisjon og tilleggsgebyrer når de vet du sammenligner.",
+          "Meglerbransjen i Norge har sterk konkurranse, og veiledende prislister er nesten alltid et utgangspunkt for forhandling. Det viktigste verktøyet ditt er å innhente skriftlige tilbud fra tre ulike kontorer — meglere vet at de konkurrerer og kutter ofte både provisjon og tilleggsgebyrer når de vet du sammenligner.",
         ],
         bullets: [
           "1. Forhandle på totalsummen, ikke bare prosentsatsen: Be om skriftlig totalpris inkludert alle gebyrer, foto, FINN-annonse og to visninger.",
           "2. Kutt eller fjern tilretteleggingsgebyret: Mange kontorer legger på 15 000–18 000 kr i tilrettelegging; her er det ofte rom for 3 000–6 000 kr i rabatt.",
           "3. Inkluder visninger i fastbeløpet: Krev at minst to fellesvisninger og privatvisninger inngår uten ekstra gebyr per oppmøte.",
-          "4. Avtal progressiv provisjon (trappemodell): Tilby for eksempel 1,0 % opp til prisantydning og 3–5 % kun på beløpet som oppnås over prisantydning.",
+          "4. Be om en sammenligning av fastpris, timepris og provisjon ved samme forventede salgssum.",
           "5. Vurder innholdet i markedspakken: Betal for profesjonell fotograf, plantegning og FINN-annonse, men dropp dyre printannonser som sjelden gir ekstra budgivere.",
           "6. Krev salgsgaranti (ingen salg, ingen regning): Sørg for skriftlig avtale om at meglerhonorar kun betales ved gjennomført salg, og sjekk hva som skjer med utlegg til foto/annonsering.",
           "7. Sjekk medlemsfordeler: Fagforeninger (LO, Akademikerne, Tekna), boligbyggelag (OBOS, USBL) og enkelte banker har ferdigforhandlede rabatter som gir et sterkt gulv i forhandlingene.",
@@ -360,14 +358,14 @@ export const NORWAY_GUIDES: GuideEntry[] = [
       {
         question: "Hvor mange meglere bør jeg innhente tilbud fra?",
         answer:
-          "Forbrukerrådet anbefaler å hente inn skriftlige tilbud fra minst tre lokale eiendomsmeglere. Da får du sammenlignet både totalpris, foreslått prisantydning, salgsstrategi og personlig kjemi før du signerer oppdragsavtale.",
+          "Forbrukerrådet anbefaler å be om tilbud fra flere meglere. Da får du sammenlignet både totalpris, foreslått prisantydning, salgsstrategi og personlig kjemi før du signerer oppdragsavtale.",
       },
     ],
     sources: [
       {
         name: "Forbrukerrådet",
         detail: "Veiledning om boligsalg, meglervalg og sammenligning av pristilbud",
-        url: "https://www.forbrukerradet.no/forside/bolig/selge-bolig/",
+        url: "https://www.forbrukerradet.no/forside/bolig/kjop-og-salg-av-bolig/sjekkliste-megler/",
       },
       {
         name: "Lovdata (Eiendomsmeglingsloven)",

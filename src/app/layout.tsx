@@ -61,11 +61,11 @@ import {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "VurderBoligen — Boligkalkulatorer og verdivurdering",
+    default: "Hva er boligen verdt? Gratis verdivurdering | VurderBoligen",
     template: "%s",
   },
   description:
-    "15 gratis norske boligkalkulatorer: pris per m², netto utbetalt, gevinstskatt, meglerkostnad, tomtefeste og eiendomsskatt. Få gratis lokal verdivurdering.",
+    "Sjekk kvadratmeterpriser i 21 kommuner, beregn hva du sitter igjen med etter salg og be om gratis verdivurdering fra en lokal megler.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -83,14 +83,14 @@ export const metadata: Metadata = {
     locale: "nb_NO",
     url: SITE_URL,
     siteName: "VurderBoligen",
-    title: "VurderBoligen — Boligkalkulatorer og verdivurdering",
+    title: "Hva er boligen verdt? Gratis verdivurdering | VurderBoligen",
     description:
       "Gratis norske boligkalkulatorer og direkte kobling til lokale eiendomsmeglere for beste salgspris.",
     images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
-    title: "VurderBoligen — Boligkalkulatorer og verdivurdering",
+    title: "Hva er boligen verdt? Gratis verdivurdering | VurderBoligen",
     description:
       "15 gratis norske boligkalkulatorer og gratis lokal verdivurdering i Norge.",
     images: [OG_IMAGE_URL],

@@ -25,10 +25,10 @@ const SCENARIOS: ScenarioOption[] = [
     id: "sell",
     label: "Skal selge bolig eller hytte",
     recommendation: "Gratis verdivurdering fra 2–3 lokale meglere",
-    typicalPrice: "0 kr (uforpliktende)",
-    bankApproved: "Holder til salgsplanlegging — E-takst trengs kun ved mellomfinansiering",
+    typicalPrice: "Kan være gratis før salg",
+    bankApproved: "Avklar dokumentasjon med banken ved lånebehov",
     summary:
-      "Når du planlegger salg innen 2–12 måneder tilbyr nesten alle meglerkontorer gratis befaring og verdivurdering. Inviter 2–3 lokale meglere så ser du både realistisk prisspenn og hvem som gir best provisjon og salgsplan.",
+      "Spør lokale meglere om gratis befaring før et mulig salg. Be dem forklare hvilke salg de bygger anslaget på og hva hele salgsoppdraget vil koste.",
     tip: "Be alltid megleren vise tre konkrete referansesalg i nærheten som begrunner prisantydningen.",
     toolHref: "/verktoy/pris-per-m2",
     toolLabel: "Sjekk veiledende m²-pris først",
@@ -38,12 +38,12 @@ const SCENARIOS: ScenarioOption[] = [
   {
     id: "refinance",
     label: "Refinansiere boliglån i banken",
-    recommendation: "Bankgodkjent E-takst (Eiendomsverdi)",
-    typicalPrice: "2 000 – 5 000 kr inkl. mva.",
-    bankApproved: "Ja — påkrevd av norske banker (gyldig ca. 6 mnd.)",
+    recommendation: "Avklar med banken om du trenger e-takst",
+    typicalPrice: "3 000–5 000 kr hos EiendomsMegler 1",
+    bankApproved: "Krav og gyldighet avhenger av banken",
     summary:
-      "Skal du reforhandle boliglånsrenten, øke lånerammen eller slette kausjonist uten å selge, krever banken en skriftlig E-takst med fysisk befaring og minimum fire bilder registrert i Eiendomsverdi.",
-    tip: "Spør skriftlig før befaring om meglerkontoret trekker prisen for E-takst fra honoraret dersom du selger innen 6–12 måneder.",
+      "Spør banken om den har et oppdatert verdianslag fra før. Dersom du trenger en e-takst, be megleren gi en samlet pris for befaring og dokumentasjon.",
+    tip: "Be om skriftlig pris og spør om kostnaden trekkes fra hvis du senere selger gjennom samme megler.",
     toolHref: "/verktoy/mellomfinansiering",
     toolLabel: "Beregn lån og egenkapital",
     ctaHref: "/koble-til-megler?source=guide-etakst-refinance",
@@ -52,12 +52,12 @@ const SCENARIOS: ScenarioOption[] = [
   {
     id: "estate",
     label: "Arveoppgjør eller kjøpe ut samboer",
-    recommendation: "Skriftlig E-takst (gjerne snitt av 2 uavhengige)",
-    typicalPrice: "2 500 – 5 000 kr per vurdering",
-    bankApproved: "Ja — brukes både av bank, Skatteetaten og ved privat skifte",
+    recommendation: "Avtal en felles metode for verdivurdering",
+    typicalPrice: "Be om skriftlig pris per vurdering",
+    bankApproved: "Avklar med bank og medeiere",
     summary:
-      "Ved skifte mellom søsken eller utkjøp av samboer gir en nøytral E-takst et etterprøvbart markedsgrunnlag. Ved arvefall dokumenterer den også oppregulert inngangsverdi overfor Skatteetaten (§ 9-7).",
-    tip: "Ved uenighet om verdi er det vanlig å bestille to uavhengige E-takster og bruke gjennomsnittet som oppgjørspris.",
+      "Bli enige om hvilken dato vurderingen skal gjelde, hvem som skal utføre den og hvordan dere håndterer ulike anslag.",
+    tip: "Be om en begrunnelse for valg av sammenlignbare salg før dere avtaler en oppgjørspris.",
     toolHref: "/verktoy/kjope-ut-samboer",
     toolLabel: "Åpne utkjøps- og arvekalkulator",
     ctaHref: "/koble-til-megler?source=guide-etakst-estate",
@@ -66,12 +66,12 @@ const SCENARIOS: ScenarioOption[] = [
   {
     id: "tax",
     label: "Klage på eiendomsskatt eller formuesverdi",
-    recommendation: "E-takst eller skriftlig verdivurdering fra megler",
-    typicalPrice: "2 000 – 4 500 kr",
-    bankApproved: "Godkjent dokumentasjon hos Skatteetaten og kommunene",
+    recommendation: "Sjekk først hvem som har fastsatt verdien",
+    typicalPrice: "Avklar dokumentasjonskrav før bestilling",
+    bankApproved: "Sjekk krav hos kommunen eller Skatteetaten",
     summary:
-      "Ligger Skatteetatens beregnede boligverdi eller kommunens eiendomsskattetakst over reell markedsverdi, kan du bruke en fersk E-takst eller skriftlig meglervurdering til å få nedjustert grunnlaget.",
-    tip: "Husk 6 ukers klagefrist ved kommunal taksering — ved Skatteetatens boligverdi endrer du grunnlaget direkte i skattemeldingen.",
+      "Se på skatteseddelen hvilket grunnlag som er brukt. Spør hvilken dato en vurdering skal gjelde og hvilke vedlegg som trengs.",
+    tip: "Kontroller fristen i brevet eller vedtaket du har fått.",
     toolHref: "/verktoy/eiendomsskatt",
     toolLabel: "Sjekk eiendomsskatt i din kommune",
     ctaHref: "/koble-til-megler?source=guide-etakst-tax",
@@ -127,7 +127,7 @@ export function GuideValuationPicker() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="bg-[#FFFFFF] border border-[#DCE2CF] p-3.5">
             <span className="block text-[12px] font-semibold uppercase tracking-wide text-[#5D726A]">
-              Anbefalt dokument
+              Første steg
             </span>
             <span className="mt-1 block text-[15px] font-semibold text-[#000000]">
               {current.recommendation}
@@ -135,7 +135,7 @@ export function GuideValuationPicker() {
           </div>
           <div className="bg-[#FFFFFF] border border-[#DCE2CF] p-3.5">
             <span className="block text-[12px] font-semibold uppercase tracking-wide text-[#5D726A]">
-              Typisk pris (2026)
+              Pris og vilkår
             </span>
             <span className="mt-1 block text-[16px] font-semibold text-[#000000] tabular-nums">
               {current.typicalPrice}
@@ -143,7 +143,7 @@ export function GuideValuationPicker() {
           </div>
           <div className="bg-[#FFFFFF] border border-[#DCE2CF] p-3.5">
             <span className="block text-[12px] font-semibold uppercase tracking-wide text-[#5D726A]">
-              Godkjent av bank?
+              Dokumentasjon
             </span>
             <span className="mt-1 block text-[14px] font-medium text-[#292823]">
               {current.bankApproved}

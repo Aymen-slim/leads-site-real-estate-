@@ -1,5 +1,6 @@
 "use client";
 
+import { CityPriceLead } from "@/components/PriceEvidence";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
@@ -49,7 +50,7 @@ export function ModernPricePerM2({
       : `Price per m² in ${currentArea.name} (${currentCity.name})`
     : initialCityId
     ? lang === "no"
-      ? `Boligpris i ${currentCity.name} — Pris per m² etter bydel`
+      ? `Boligpriser i ${currentCity.name} 2026`
       : `Price per m² in ${currentCity.name} by Neighborhood`
     : t.tools.tool1.title;
 
@@ -84,7 +85,22 @@ export function ModernPricePerM2({
           </span>
           <div className="min-w-0">
             <h1 className="nm-h1">{heading}</h1>
-            <p className="nm-body-lg mt-2">{t.tools.tool1.subtitle}</p>
+            {lang === "no" && initialCityId && !initialAreaId ? (
+              currentCity.id === initialCityId ? (
+                <CityPriceLead cityId={currentCity.id} />
+              ) : (
+                <Link className="mt-2 block underline underline-offset-4" href={`/boligpris/${currentCity.id}#boligtyper`}>
+                  Se SSB-tall for {currentCity.name} etter boligtype
+                </Link>
+              )
+            ) : (
+              <p className="nm-body-lg mt-2">{t.tools.tool1.subtitle}</p>
+            )}
+            {lang === "no" && !initialCityId && (
+              <a href="#sammenlign" className="mt-2 block font-semibold text-[#16593F] underline underline-offset-4">
+                Hvor mange m² får du for 5 millioner i 21 kommuner?
+              </a>
+            )}
           </div>
         </div>
 

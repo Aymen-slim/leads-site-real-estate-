@@ -89,6 +89,19 @@ export function PropertyTaxTool({
       }
     >
       <div className={panelClass}>
+        {rule.id === "oslo" && (
+          <aside className="border-l-4 border-[#147A53] bg-white p-4 text-[#23362D] leading-relaxed">
+            <strong>{lang === "no" ? "Oslo i 2027" : "Oslo in 2027"}</strong>
+            <p>
+              {lang === "no"
+                ? "Oslo kommune fjerner eiendomsskatten på bolig og fritidsbolig i 2027. Kalkulatoren viser 2026. Bruk boligverdien fra skatteseddelen når du sjekker beløpet."
+                : "Oslo will not levy property tax on homes or holiday homes in 2027. This calculator shows 2026. Use the property value on your tax notice."}
+              {" "}<a href={rule.officialUrl} className="underline underline-offset-4">
+                {lang === "no" ? "Se vedtak og satser hos Oslo kommune" : "See the City of Oslo’s rates"}
+              </a>
+            </p>
+          </aside>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <div>
             <label
@@ -368,10 +381,12 @@ export function PropertyTaxTool({
 
           <div className="flex justify-between items-baseline gap-4 pt-3">
             <span className={isModern ? "text-[#3B4D44]" : "text-[#292823]"}>
-              {lang === "no" ? "Per måned / Over 10 år" : "Per Month / Over 10 Years"}
+              {rule.id === "oslo"
+                ? (lang === "no" ? "Per måned i 2026" : "Monthly in 2026")
+                : (lang === "no" ? "Per måned / 10 år med samme sats" : "Per month / 10 years at this rate")}
             </span>
             <span className="font-semibold text-[#000000] tabular-nums whitespace-nowrap">
-              {formatNok(monthlyTax)} / {lang === "no" ? "mnd" : "mo"} · {formatNok(tenYearTax)}
+              {formatNok(monthlyTax)} / {lang === "no" ? "mnd" : "mo"}{rule.id !== "oslo" && ` · ${formatNok(tenYearTax)}`}
             </span>
           </div>
         </div>
@@ -389,7 +404,7 @@ export function PropertyTaxTool({
             }`}
           >
             {lang === "no"
-              ? `Estimert årlig eiendomsskatt i ${rule.name}`
+              ? `Estimert eiendomsskatt i ${rule.name} i 2026`
               : `Estimated Annual Property Tax in ${rule.name}`}
           </span>
           <span className="text-[32px] sm:text-5xl font-semibold text-[#000000] tabular-nums whitespace-nowrap">

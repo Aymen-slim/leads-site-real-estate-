@@ -16,6 +16,22 @@ export function ToolSeoGuide({ slug }: { slug: string }) {
     .map((s) => TOOL_CATALOG.find((item) => item.slug === s))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
+  const guides: Record<string, [string, string]> = {
+    "price-per-m2": ["verdivurdering-og-e-takst", "Hva koster en verdivurdering eller e-takst?"],
+    "bridge-loan": ["verdivurdering-og-e-takst", "Hva trenger banken når du kjøper før du selger?"],
+    "broker-fee": ["hva-koster-eiendomsmegler", "Se hele meglerregningen ved salg for 5,5 millioner"],
+    "net-cash": ["hva-koster-eiendomsmegler", "Hvilke utgifter kommer i tillegg til provisjonen?"],
+    "capital-gains-tax": ["skatt-ved-salg-av-bolig", "Når kan du selge boligen skattefritt?"],
+    "rent-or-sell": ["skatt-ved-salg-av-bolig", "Hvordan påvirker utleie botiden før salg?"],
+    "property-tax": ["verdivurdering-og-e-takst", "Hvordan dokumenterer du boligens verdi?"],
+  };
+  const guide = guides[slug];
+  const relatedGuide = lang === "no" && guide && (
+    <Link className="mt-4 block font-semibold text-[#16593F] underline underline-offset-4" href={`/guider/${guide[0]}`}>
+      {guide[1]}
+    </Link>
+  );
+
   const referenceYear = tool.referenceYear || "2026";
   const methodology = lang === "no" ? tool.methodologyNo : tool.methodologyEn;
   const disclaimer = lang === "no" ? tool.disclaimerNo : tool.disclaimerEn;
@@ -129,6 +145,7 @@ export function ToolSeoGuide({ slug }: { slug: string }) {
           <p className="text-[16px] sm:text-[17px] leading-relaxed text-[#3B4D44]">
             {lang === "no" ? tool.guideBodyNo : tool.guideBodyEn}
           </p>
+          {relatedGuide}
         </div>
 
         {/* FAQ Accordion */}
@@ -312,6 +329,7 @@ export function ToolSeoGuide({ slug }: { slug: string }) {
         <p className="text-[17px] leading-relaxed text-[#292823]">
           {lang === "no" ? tool.guideBodyNo : tool.guideBodyEn}
         </p>
+        {relatedGuide}
       </div>
 
       {/* FAQs */}

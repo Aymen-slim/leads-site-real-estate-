@@ -1,3 +1,4 @@
+import { PriceEvidence } from "@/components/PriceEvidence";
 import React from "react";
 import Link from "next/link";
 import {
@@ -145,9 +146,9 @@ export function LocalPriceSeoBrief({
     );
     const diffText =
       diffPct > 0
-        ? `${diffPct} % over snittet i ${city.name}`
+        ? `${diffPct} % over snittet av områdeanslagene i ${city.name}`
         : diffPct < 0
-        ? `${Math.abs(diffPct)} % under snittet i ${city.name}`
+        ? `${Math.abs(diffPct)} % under snittet av områdeanslagene i ${city.name}`
         : `på nivå med snittet i ${city.name}`;
     const priceRank = sortedByPrice.findIndex((n) => n.id === area.id) + 1;
     const sortedBySpeed = [...city.neighborhoods].sort(
@@ -201,19 +202,20 @@ export function LocalPriceSeoBrief({
               </strong>{" "}
               områder i {city.name} og{" "}
               <strong className="text-[#000000]">{diffText}</strong>.
-              Gjennomsnittlig salgstid er{" "}
+              Anslått salgstid er{" "}
               <strong className="text-[#000000] tabular-nums">
                 {area.avgDaysToSell} dager
               </strong>{" "}
-              (nr. {speedRank} raskest i byen), med{" "}
+              (nr. {speedRank} blant områdene vi dekker), med{" "}
               <strong className="text-[#000000] tabular-nums">
-                +{formatPctNo(area.yoyGrowthPct)} %
+                {area.yoyGrowthPct > 0 ? "+" : ""}{formatPctNo(area.yoyGrowthPct)} %
               </strong>{" "}
               årsvekst og etterspørselsscore{" "}
               <strong className="text-[#000000] tabular-nums">
                 {`${area.buyerDemandScore}/100`}
               </strong>{" "}
-              (SSB og Eiendom Norge).
+              i vår modell. Tallene gjelder anslag for området. Se{" "}
+              <Link className="underline underline-offset-4" href={`/boligpris/${city.id}#boligtyper`}>SSBs salgstall for {city.name} kommune</Link>{" "}for å sammenligne boligtyper.
             </p>
           </aside>
 
@@ -229,7 +231,7 @@ export function LocalPriceSeoBrief({
               <strong className="text-[#000000] tabular-nums">
                 {`${formatNok(area.housePriceM2)}/m²`}
               </strong>{" "}
-              mot bysnittet i {city.name} på{" "}
+              mot snittet av områdeanslagene i {city.name} på{" "}
               <strong className="text-[#000000] tabular-nums">
                 {`${formatNok(avgHouse)}/m²`}
               </strong>{" "}
@@ -239,9 +241,9 @@ export function LocalPriceSeoBrief({
               {area.avgDaysToSell < avgDays
                 ? `raskere omsetningstid (${avgDays - area.avgDaysToSell} dager kortere enn snittet i ${city.name})`
                 : area.avgDaysToSell > avgDays
-                ? `noe lengre omsetningstid (+${area.avgDaysToSell - avgDays} dager over snittet i ${city.name})`
+                ? `noe lengre omsetningstid (+${area.avgDaysToSell - avgDays} dager over snittet av områdeanslagene i ${city.name})`
                 : `omsetningstid på linje med snittet i ${city.name}`}.
-              {" "}Tabellen under viser både midtpunkt og typisk markedsspenn (±15 %)
+              {" "}Tabellen under viser både midtpunkt og et illustrativt spenn (±15 %)
               avhengig av standard, solforhold og tilstandsgrader (TG2/TG3).
             </p>
           </div>
@@ -441,20 +443,21 @@ export function LocalPriceSeoBrief({
       aria-label={`Boligpriser per bydel i ${city.name}`}
       className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 space-y-6"
     >
+      <PriceEvidence cityId={city.id} />
       <div className="bg-[#EDF0E7] border border-[#DCE2CF] p-6 sm:p-8 space-y-5">
         <aside
           aria-label={`Kort oppsummert om boligpriser i ${city.name}`}
           className="bg-[#FFFFFF] border border-[#DCE2CF] border-l-4 border-l-[#5D726A] p-5 space-y-1.5"
         >
           <p className="text-[12px] font-semibold uppercase tracking-wider text-[#5D726A]">
-            Kort oppsummert · {city.name} 2026
+            Lokale anslag · {city.name} 2026
           </p>
           <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#292823]">
-            I {city.name} ({city.regionNo}) er veiledende snittpris for bolig{" "}
+            I kalkulatoren vår er det uvektede snittet av områdeanslagene i {city.name}{" "}
             <strong className="text-[#000000] tabular-nums">
               {`${formatNok(avgHouse)}/m²`}
             </strong>{" "}
-            (BRA-i) i 2026. Blant {city.neighborhoods.length} bydeler
+            (BRA-i) i 2026. Hvert område teller likt uansett antall salg. For de {city.neighborhoods.length} områdene
             spenner prisene fra{" "}
             <strong className="text-[#000000] tabular-nums">
               {`${formatNok(lowest.housePriceM2)}/m²`}
@@ -467,11 +470,11 @@ export function LocalPriceSeoBrief({
             <strong className="text-[#000000] tabular-nums">
               {avgDays} dager
             </strong>{" "}
-            salgstid og{" "}
+            anslått salgstid og{" "}
             <strong className="text-[#000000] tabular-nums">
               +{formatPctNo(avgYoy)} %
             </strong>{" "}
-            årsvekst (SSB og Eiendom Norge).
+            anslått årsvekst.
           </p>
         </aside>
 
@@ -480,15 +483,15 @@ export function LocalPriceSeoBrief({
             Bydelsoversikt 2026 · {city.regionNo}
           </p>
           <h2 className="kr-h2-serif">
-            Alle bydeler i {city.name}: Kvadratmeterpris og salgstid
+            Anslått kvadratmeterpris og salgstid i {city.name}
           </h2>
           <p className="text-[16px] sm:text-[17px] leading-relaxed text-[#292823]">
-            Høyeste prisnivå i {city.name} ligger i{" "}
+            Blant områdene vi dekker i {city.name}, har vi høyest prisanslag for{" "}
             <strong className="text-[#000000]">{highest.name}</strong> (
             <span className="tabular-nums">
               {`${formatNok(highest.housePriceM2)}/m²`}
             </span>
-            ), mens raskeste omsetning er i{" "}
+            ), mens vi anslår kortest salgstid i{" "}
             <strong className="text-[#000000]">{fastest.name}</strong> (
             <span className="tabular-nums">{fastest.avgDaysToSell} dager</span>
             ). Velg din bydel i tabellen under for å se eksempelverdier for
@@ -573,11 +576,11 @@ export function LocalPriceSeoBrief({
         <dl className="space-y-4 divide-y divide-[#EDF0E7]">
           <div className="pt-1">
             <dt className="text-[17px] font-semibold text-[#000000]">
-              Hva er gjennomsnittlig boligpris per m² i {city.name} i 2026?
+              Hva er snittet for områdene i {city.name} i kalkulatoren?
             </dt>
             <dd className="mt-1.5 text-[15px] leading-relaxed text-[#292823]">
-              Snittprisen for bolig i {city.name} på tvers av{" "}
-              {city.neighborhoods.length} bydeler er ca.{" "}
+              Det uvektede snittet for{" "}
+              {city.neighborhoods.length} områdeanslag i {city.name} er ca.{" "}
               <span className="tabular-nums">{`${formatNok(avgHouse)}/m²`}</span>{" "}
               (BRA-i), fra{" "}
               <span className="tabular-nums">
@@ -595,7 +598,7 @@ export function LocalPriceSeoBrief({
               Hvor lang tid tar et boligsalg i {city.name}?
             </dt>
             <dd className="mt-1.5 text-[15px] leading-relaxed text-[#292823]">
-              Gjennomsnittlig salgstid i {city.name} ligger rundt{" "}
+              Anslått salgstid i {city.name} ligger rundt{" "}
               <span className="tabular-nums">{avgDays} dager</span>, men
               varierer etter bydel, boligtype, prissetting og lokal
               etterspørsel.
@@ -659,7 +662,7 @@ export function MunicipalityTaxSeoBrief({
           className="bg-[#FFFFFF] border border-[#DCE2CF] border-l-4 border-l-[#5D726A] p-5 space-y-1.5"
         >
           <p className="text-[12px] font-semibold uppercase tracking-wider text-[#5D726A]">
-            Kort oppsummert · Eiendomsskatt {rule.name} 2026
+            Eiendomsskatt på bolig · {rule.name} 2026
           </p>
           <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#292823]">
             {rule.hasResidentialTax ? (
@@ -715,6 +718,11 @@ export function MunicipalityTaxSeoBrief({
                 salgsoppgaven.
               </>
             )}
+          </p>
+          <p className="text-sm text-[#37483F]">
+            Sammenlign sats og bunnfradrag for 2026 i{" "}
+            <a className="underline underline-offset-4" href="https://www.ssb.no/statbank/table/14674/">SSBs kommunetabell 14674</a>.
+            Kommunale gebyrer for vann, avløp og renovasjon kommer utenom.
           </p>
         </aside>
 

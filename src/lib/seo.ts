@@ -1,3 +1,4 @@
+import { marketFor } from "@/lib/ssbPrices";
 import type { Metadata } from "next";
 import {
   getMunicipalityTax,
@@ -89,10 +90,6 @@ function formatPromilleNo(value: number): string {
     ? value.toFixed(1)
     : value.toFixed(2);
   return fixed.replace(".", ",");
-}
-
-function formatPctNo(value: number): string {
-  return value.toFixed(1).replace(".", ",");
 }
 
 function fitAreaDisplayName(areaName: string, prefix: string, suffix: string, maxLen = 60): string {
@@ -274,9 +271,7 @@ export function buildLocalPriceMetadata(
       60
     );
     const description = trimMeta(
-      `Sjekk oppdaterte 2026-boligpriser i ${area.name}, ${city.name}: sammenlign m²-pris mot resten av ${city.name}, se salgstid (${area.avgDaysToSell} dager, +${formatPctNo(
-        area.yoyGrowthPct
-      )} %) og beregn boligverdi.`,
+      `Se anslått kvadratmeterpris i ${area.name} i ${city.name} (${formatNok(area.housePriceM2)} per m²). Sammenlign med nærliggende områder og se priseksempler.`,
       156
     );
     const canonical = `${SITE_URL}/boligpris/${encodeURIComponent(
@@ -304,20 +299,11 @@ export function buildLocalPriceMetadata(
     };
   }
 
-  const avgHouse = Math.round(
-    city.neighborhoods.reduce((s, n) => s + n.housePriceM2, 0) /
-      city.neighborhoods.length
-  );
-  const title = trimMeta(
-    `Boligpriser ${city.name} 2026 — Pris per m² per bydel`,
-    60
-  );
-  const description = trimMeta(
-    `Sammenlign 2026-kvadratmeterpris, salgstid og prisvekst for alle ${city.neighborhoods.length} bydeler i ${city.name} (snitt ${formatNok(
-      avgHouse
-    )}/m²). Interaktiv priskalkulator + eksempler.`,
-    156
-  );
+  const market = marketFor(city.id);
+  const title = `Boligpriser i ${city.name} 2026 – kvadratmeterpris og salg`;
+  const description = market
+    ? `I ${city.name} var snittet ${formatNok(market.rows[0].price)} per m² i 3. kvartal 2026. Se SSB-tall etter boligtype og lokale anslag for ${city.neighborhoods.length} områder.`
+    : `Sammenlign kvadratmeterpris og anslått salgstid i ${city.neighborhoods.length} områder i ${city.name}.`;
   const canonical = `${SITE_URL}/boligpris/${encodeURIComponent(city.id)}`;
   return {
     title,
@@ -362,9 +348,9 @@ export function buildLocalPriceJsonLd(
     );
     const diffLabel =
       diffPct > 0
-        ? `${diffPct} % over snittet i ${city.name}`
+        ? `${diffPct} % over snittet av områdeanslagene i ${city.name}`
         : diffPct < 0
-        ? `${Math.abs(diffPct)} % under snittet i ${city.name}`
+        ? `${Math.abs(diffPct)} % under snittet av områdeanslagene i ${city.name}`
         : `på nivå med snittet i ${city.name}`;
 
     const breadcrumb = buildBreadcrumbJsonLd([
@@ -453,7 +439,7 @@ export function buildLocalPriceJsonLd(
   const webPage = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: `Boligpris i ${city.name} (2026) — Pris per m² etter bydel`,
+    name: `Boligpriser i ${city.name} 2026 – kvadratmeterpris og salg`,
     url: cityUrl,
     inLanguage: "nb",
     isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -475,10 +461,10 @@ export function buildLocalPriceJsonLd(
     mainEntity: [
       {
         "@type": "Question",
-        name: `Hva er gjennomsnittlig boligpris per m² i ${city.name} i 2026?`,
+        name: `Hva er snittet for områdene i ${city.name} i kalkulatoren?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Snittprisen for bolig i ${city.name} på tvers av ${city.neighborhoods.length} bydeler er ca. ${formatNok(
+          text: `Det uvektede snittet for ${city.neighborhoods.length} områdeanslag i ${city.name} er ca. ${formatNok(
             avgHouse
           )}/m² (BRA-i), fra ${formatNok(lowest.housePriceM2)}/m² i ${
             lowest.name
@@ -490,7 +476,7 @@ export function buildLocalPriceJsonLd(
         name: `Hvor lang tid tar et boligsalg i ${city.name}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Gjennomsnittlig salgstid i ${city.name} ligger rundt ${avgDays} dager, men varierer etter bydel, boligtype og prisnivå.`,
+          text: `Anslått salgstid i ${city.name} ligger rundt ${avgDays} dager, men varierer etter bydel, boligtype og prisnivå.`,
         },
       },
     ],
@@ -507,7 +493,10 @@ export function buildPropertyTaxMetadata(municipalityId: string): Metadata {
   let title: string;
   let description: string;
 
-  if (rule.hasResidentialTax) {
+  if (rule.id === "oslo") {
+    title = "Eiendomsskatt i Oslo 2026 og 2027 – satser og kalkulator";
+    description = "Regn ut eiendomsskatt for 2026 med 1,7 promille og inntil 4,9 mill. kr i bunnfradrag per boenhet. Oslo fjerner skatten på bolig og fritidsbolig i 2027.";
+  } else if (rule.hasResidentialTax) {
     if (rule.bunnfradragHome > 0) {
       const preferred = `Eiendomsskatt ${rule.name} 2026 — Kalkulator & bunnfradrag`;
       title =
@@ -537,15 +526,8 @@ export function buildPropertyTaxMetadata(municipalityId: string): Metadata {
       );
     }
   } else {
-    const preferred = `Eiendomsskatt ${rule.name} 2026 — Regler, fritak & kalkulator`;
-    title =
-      preferred.length <= 60
-        ? preferred
-        : trimMeta(`Eiendomsskatt ${rule.name} 2026 — Regler & fritak`, 60);
-    description = trimMeta(
-      `Sjekk gjeldende regler for eiendomsskatt i ${rule.name} (${rule.countyNo}) i 2026: bolig, fritidsbolig, kommunale avgifter og sammenligning mot nabokommuner.`,
-      156
-    );
+    title = `Eiendomsskatt i ${rule.name} 2026 – 0 kr for bolig`;
+    description = `${rule.name} har ingen eiendomsskatt på bolig i 2026. Se forskjellen på eiendomsskatt og kommunale gebyrer, og sammenlign med andre kommuner.`;
   }
 
   const canonical = `${SITE_URL}/verktoy/eiendomsskatt/${encodeURIComponent(
