@@ -160,27 +160,343 @@
         ],
         "text": "Forbered deg til befaringen",
         "url": "/guider/verdivurdering-og-e-takst"
+      },
+      {
+        "slug": "takst-drammen",
+        "question": "Hva koster en boligtakst i Drammen?",
+        "answer": "Certus Takst tar oppdrag i Drammen og oppgir en startpris på 7 000 kr for verditakst. Trenger du en teknisk gjennomgang før salg, bør du be om pris på en tilstandsrapport.",
+        "detail": "I prislisten som gjelder fra 1. januar 2027, oppgir N Takst & Eiendom 11 000 kr for tilstandsrapport på en leilighet på 51–100 m². Be leverandøren spesifisere hva som er inkludert, særlig ved ekstra boenhet eller ny befaring.",
+        "sources": [
+          [
+            "Certus Takst",
+            "https://www.ctas.no/verditakst"
+          ],
+          [
+            "N Takst & Eiendom",
+            "https://www.n-takst.no/"
+          ]
+        ],
+        "text": "Se boligpriser i Drammen",
+        "url": "/boligpris/drammen#boligtyper"
+      },
+      {
+        "slug": "boligtakst-pris",
+        "question": "Hva koster en boligtakst?",
+        "answer": "Prisen avhenger av hva du trenger dokumentert. EiendomsMegler 1 oppgir vanligvis 3 000–5 000 kr for e-takst. Certus Takst oppgir fra 7 000 kr for en verditakst fra takstperson.",
+        "detail": "Spør banken eller den som skal bruke dokumentet, hvilken rapport de godtar. Hvis du skal selge og ønsker en gjennomgang av teknisk tilstand, bør du hente inn en egen pris på tilstandsrapport.",
+        "sources": [
+          [
+            "EiendomsMegler 1",
+            "https://www.eiendomsmegler1.no/selge/hva-er-etakst"
+          ],
+          [
+            "Certus Takst",
+            "https://www.ctas.no/verditakst"
+          ],
+          [
+            "Forbrukerrådet",
+            "https://www.forbrukerradet.no/forside/bolig/kjop-og-salg-av-bolig/sjekkliste-takstmann/"
+          ]
+        ],
+        "text": "Sammenlign e-takst og verdivurdering",
+        "url": "/guider/verdivurdering-og-e-takst"
+      },
+      {
+        "slug": "hva-er-takst",
+        "question": "Hva er en takst?",
+        "answer": "En verditakst er en faglig vurdering av hva en eiendom kan være verdt på et bestemt tidspunkt. Den bygger blant annet på beliggenhet, areal, standard og markedet for lignende eiendommer. Den endelige salgsprisen avgjøres i handelen.",
+        "detail": "Trenger du en verdi til banken, spør om den godtar e-takst fra megler. Vil du vite hva som bør repareres eller undersøkes nærmere, be en bygningssakkyndig om en tilstandsrapport.",
+        "sources": [
+          [
+            "Certus Takst",
+            "https://www.ctas.no/verditakst"
+          ],
+          [
+            "Forbrukerrådet",
+            "https://www.forbrukerradet.no/forside/bolig/kjop-og-salg-av-bolig/sjekkliste-takstmann/"
+          ]
+        ],
+        "text": "Les om e-takst og verdivurdering",
+        "url": "/guider/verdivurdering-og-e-takst"
+      },
+      {
+        "slug": "prisstrategi-privatmegleren",
+        "question": "Hvordan hjelper PrivatMegleren med prisstrategien?",
+        "answer": "PrivatMegleren beskriver at megleren ser på tidligere salg i nærområdet, teknisk tilstand, beliggenhet og hvilke andre boliger som er til salgs. På befaringen kan du be om å få se hvilke sammenlignbare salg som har påvirket prisforslaget mest.",
+        "detail": "Be megleren forklare forskjellen hvis en lignende naboleilighet ble solgt billigere. Spør hva som skyldes standard eller etasje, og hva som skyldes endringer i markedet siden salget.",
+        "sources": [
+          [
+            "PrivatMegleren om befaring",
+            "https://privatmegleren.no/leveransebeskrivelse-selge-bolig/befaring"
+          ]
+        ],
+        "text": "Forbered spørsmål til befaringen",
+        "url": "/guider/verdivurdering-og-e-takst"
+      }
+    ]
+  },
+  {
+    "id": "priser",
+    "label": "Kjøpesum og boligpriser",
+    "items": [
+      {
+        "slug": "trondheim",
+        "question": "Hva er kvadratmeterprisen i Trondheim, og hvor lang tid tar det å selge?",
+        "answer": "I Trondheim var snittprisen 56 864 kr per m² for alle boligtyper i tredje kvartal 2026. Boligene som ble solgt i november 2026, lå ute i gjennomsnitt 57 dager.",
+        "detail": "SSBs tall bygger på 1 424 salg. Blokkleiligheter lå på 61 301 kr per m² og eneboliger på 39 614 kr per m². Bruk riktig boligtype når du sammenligner. Salgstiden gjelder en annen periode og sier ikke når kjøperen overtar.",
+        "sources": [
+          [
+            "SSB, tabell 14310",
+            "https://www.ssb.no/statbank/table/14310/"
+          ],
+          [
+            "EiendomsMegler 1 Midt-Norge",
+            "https://www.eiendomsmegler1.no/artikler/midt-norge/slik-er-boligmarkedet-i-trondheim-na"
+          ]
+        ],
+        "text": "Se tall for hver boligtype i Trondheim",
+        "url": "/boligpris/trondheim#boligtyper"
+      },
+      {
+        "slug": "tidligere-salgspris",
+        "question": "Hva kostet boligen da den ble solgt?",
+        "answer": "Søk opp adressen i Kartverkets Eiendomsregister. For en selveierbolig kan du finne den tinglyste overføringen og bestille en kopi av skjøtet. Kjøpesummen står i punkt 2.",
+        "detail": "Sjekk om kjøpet gjaldt hele eiendommen eller en andel. Ved gave eller overføring i familien kan kjøpesummen være lavere enn markedsverdien. Da er den et svakt sammenligningsgrunnlag for et nytt salg.",
+        "sources": [
+          [
+            "Kartverkets eiendomsregister",
+            "https://eiendomsregisteret.kartverket.no/om-bestilling"
+          ],
+          [
+            "Kartverket om skjøte",
+            "https://kartverket.no/eiendom/skjema/skjote"
+          ]
+        ],
+        "text": "Sammenlign med prisene i området",
+        "url": "/verktoy/pris-per-m2"
+      },
+      {
+        "slug": "leilighet-oslo",
+        "question": "Hvor mye koster en leilighet i Oslo?",
+        "answer": "SSB registrerte 4 570 salg av blokkleiligheter i Oslo i tredje kvartal 2026. Snittet var 101 568 kr per m². Med den prisen gir 50 m² et anslag på 5 078 400 kr.",
+        "detail": "Ved samme kvadratmeterpris tilsvarer ti ekstra kvadratmeter omtrent 1,02 millioner kr. Sammenlign salg i samme bydel og sjekk fellesgjeld, standard og etasje før du fastsetter et budsjett.",
+        "sources": [
+          [
+            "SSB, tabell 14310",
+            "https://www.ssb.no/statbank/table/14310/"
+          ]
+        ],
+        "text": "Se Oslo-tall etter boligtype",
+        "url": "/boligpris/oslo#boligtyper"
+      },
+      {
+        "slug": "hus-pris",
+        "question": "Hvor mye koster et hus?",
+        "answer": "Boligtypen har mye å si. I Bergen var snittet i tredje kvartal 2026 på 48 915 kr per m² for småhus og 45 982 kr per m² for eneboliger. For 120 m² gir det anslag på henholdsvis 5 869 800 og 5 517 840 kr.",
+        "detail": "Småhus og eneboliger kan ligge i ulike deler av byen. Bruk tallene som et første overslag, og sammenlign deretter hus med omtrent samme tomtestørrelse, byggeår og vedlikeholdsbehov i området du vurderer.",
+        "sources": [
+          [
+            "SSB, tabell 14310",
+            "https://www.ssb.no/statbank/table/14310/"
+          ]
+        ],
+        "text": "Se priser for boligtypene i Bergen",
+        "url": "/boligpris/bergen#boligtyper"
+      },
+      {
+        "slug": "leilighetspris",
+        "question": "Hvor mye koster en leilighet?",
+        "answer": "For en blokkleilighet på 60 m² gir SSBs snittpriser fra tredje kvartal 2026 et anslag på 3 678 060 kr i Trondheim og 4 404 360 kr i Bergen. Forskjellen er 726 300 kr for samme areal.",
+        "detail": "Skal du sammenligne to annonser, sjekk om det følger fellesgjeld med leiligheten. Bruk totalprisen på begge, og sammenlign hva som inngår i de månedlige felleskostnadene.",
+        "sources": [
+          [
+            "SSB, tabell 14310",
+            "https://www.ssb.no/statbank/table/14310/"
+          ],
+          [
+            "SpareBank 1 Østlandet",
+            "https://www.sparebank1.no/nb/ostlandet/privat/kundeservice/lan/hva-koster-det-a-kjope-bolig.html"
+          ]
+        ],
+        "text": "Sammenlign leilighetspriser i 21 kommuner",
+        "url": "/verktoy/pris-per-m2#sammenlign"
+      },
+      {
+        "slug": "enebolig-pris",
+        "question": "Hvor mye koster en enebolig?",
+        "answer": "En enebolig på 150 m² tilsvarer omtrent 5,06 millioner kr i Drammen og 6,73 millioner kr i Stavanger ved SSBs gjennomsnittspriser for tredje kvartal 2026.",
+        "detail": "Regnestykket bruker 33 704 kr per m² i Drammen og 44 834 kr per m² i Stavanger. Sjekk tilstandsrapporten for tak, drenering og våtrom. Legg inn egne anslag for nært forestående arbeid før du sammenligner kjøpskostnaden.",
+        "sources": [
+          [
+            "SSB, tabell 14310",
+            "https://www.ssb.no/statbank/table/14310/"
+          ],
+          [
+            "Forbrukerrådet",
+            "https://www.forbrukerradet.no/forside/bolig/kjop-og-salg-av-bolig/sjekkliste-takstmann/"
+          ]
+        ],
+        "text": "Finn kvadratmeterprisen der du vil kjøpe",
+        "url": "/verktoy/pris-per-m2"
+      },
+      {
+        "slug": "boligens-totalpris",
+        "question": "Hva koster boligen når fellesgjeld og omkostninger tas med?",
+        "answer": "Legg sammen kjøpesummen, din andel av eventuell fellesgjeld og omkostningene. Er kjøpesummen 3,2 millioner kr, fellesgjelden 400 000 kr og omkostningene 10 000 kr, blir totalen 3 610 000 kr.",
+        "detail": "Bruk budet du faktisk vurderer i stedet for prisantydningen. Sjekk hva som allerede er inkludert i annonsens totalpris, slik at du ikke teller fellesgjelden to ganger. Lag et eget månedsbudsjett for lån og felleskostnader.",
+        "sources": [
+          [
+            "SpareBank 1 Østlandet",
+            "https://www.sparebank1.no/nb/ostlandet/privat/kundeservice/lan/hva-koster-det-a-kjope-bolig.html"
+          ]
+        ],
+        "text": "Beregn dokumentavgift og gebyrer",
+        "url": "/verktoy/dokumentavgift"
+      }
+    ]
+  },
+  {
+    "id": "utkjop",
+    "label": "Utkjøp og samlivsbrudd",
+    "items": [
+      {
+        "slug": "utkjope-samboer",
+        "question": "Hvordan kjøper jeg samboeren min ut av boligen?",
+        "answer": "Avtal markedsverdien, sjekk eierbrøken og finn ut hvor mye gjeld hver av dere skal dekke. Eier dere halvparten hver av en bolig verdt 5 millioner kr og deler lånet på 3 millioner likt, er utgangspunktet 1 million kr til den som flytter.",
+        "detail": "Avklar med banken om du kan overta lånet og finansiere utbetalingen. Ved samlivsbrudd kan dere søke fritak for dokumentavgift på felles bolig hvis dere har hatt felles folkeregistrert adresse i minst to år eller har, har hatt eller venter felles barn.",
+        "sources": [
+          [
+            "Kartverket om samlivsbrudd",
+            "https://www.kartverket.no/eiendom/overfore-eiendom/samlivsbrudd-samboere"
+          ],
+          [
+            "DNB om felles bolig",
+            "https://www.dnb.no/okonomisk-radgiver/hjem/kjope-bolig/kjope-bolig-sammen"
+          ]
+        ],
+        "text": "Regn på utkjøpet",
+        "url": "/verktoy/kjope-ut-samboer"
+      },
+      {
+        "slug": "utkjope-ektefelle",
+        "question": "Hvordan kjøper jeg ut ektefellen min ved skilsmisse?",
+        "answer": "Bli enige om en verdi og en dato for verdsettelsen. Finn frem lånesaldo, eierandeler og eventuell ektepakt. Hvor mye du skal betale, avhenger av det samlede skifteoppgjøret. Halvparten av boligverdien er ikke nødvendigvis riktig beløp.",
+        "detail": "Avklar finansieringen med banken før overføringen. Ved separasjon eller skilsmisse er overføring av fast eiendom ved skifte av felleseie fritatt for dokumentavgift. Fritaket gjelder ikke særeie. Få juridisk hjelp ved uenighet om fordelingen.",
+        "sources": [
+          [
+            "DNB om deling av bolig",
+            "https://www.dnb.no/dnbnyheter/no/bolig/slik-deler-dere-boligen-ved-skilsmisse"
+          ],
+          [
+            "Kartverket om fritak",
+            "https://www.kartverket.no/eiendom/dokumentavgift-og-gebyr/fritak-for-dokumentavgift"
+          ]
+        ],
+        "text": "Slik dokumenterer dere boligverdien",
+        "url": "/guider/verdivurdering-og-e-takst"
+      },
+      {
+        "slug": "utkjope-medeier",
+        "question": "Hvordan kjøper jeg en medeier ut av en bolig?",
+        "answer": "Finn verdien av andelen du skal overta. Trekk fra den delen av medeierens gjeld som du overtar etter avtale med banken. Sjekk sameieavtalen for særskilte vilkår og avklar om dere har andre krav mot hverandre.",
+        "detail": "Hvis boligen er verdt 4 millioner kr, er en eierandel på 30 % verdt 1,2 millioner kr. Overtar du samtidig 500 000 kr i gjeld for medeieren, blir kontantbeløpet 700 000 kr før eventuelle kostnader og andre justeringer.",
+        "sources": [
+          [
+            "DNB om felles bolig",
+            "https://www.dnb.no/okonomisk-radgiver/hjem/kjope-bolig/kjope-bolig-sammen"
+          ],
+          [
+            "Kartverket om skjøte",
+            "https://kartverket.no/eiendom/skjema/skjote"
+          ]
+        ],
+        "text": "Sjekk dokumentavgift ved delvis overføring",
+        "url": "/verktoy/dokumentavgift"
+      }
+    ]
+  },
+  {
+    "id": "tinglysing",
+    "label": "Tinglysing og dokumentavgift",
+    "items": [
+      {
+        "slug": "tinglysingsgebyr",
+        "question": "Hva er et tinglysingsgebyr?",
+        "answer": "Tinglysingsgebyret er det du betaler Kartverket for å registrere et dokument i grunnboken. Et skjøte viser hvem som får eiendommen, mens et pantedokument registrerer bankens sikkerhet for lånet.",
+        "detail": "Selv om du har fritak for dokumentavgift, kan du fortsatt måtte betale tinglysingsgebyr. Se etter egne linjer for skjøte og pant i oppstillingen over omkostninger.",
+        "sources": [
+          [
+            "Kartverket om tinglysingsgebyr",
+            "https://www.kartverket.no/eiendom/dokumentavgift-og-gebyr/tinglysingsgebyr"
+          ],
+          [
+            "Kartverket om dokumentavgift",
+            "https://kartverket.no/eiendom/dokumentavgift-og-gebyr/dokumentavgift-ved-overforing-av-fast-eigedom"
+          ]
+        ],
+        "text": "Beregn omkostninger ved kjøp",
+        "url": "/verktoy/dokumentavgift"
+      },
+      {
+        "slug": "dokumentavgift-bolig",
+        "question": "Hvor mye er dokumentavgiften på bolig?",
+        "answer": "Hovedregelen er 2,5 % av markedsverdien på den delen av fast eiendom som overføres ved tinglysing. Kjøper du en brukt selveierbolig til markedsverdi på 4 millioner kr, blir avgiften normalt 100 000 kr.",
+        "detail": "Overtar du bare halvparten av den samme eiendommen, er avgiften normalt 50 000 kr hvis du ikke har fritak. Overføring av en borettslagsandel utløser ingen dokumentavgift. Tinglysingsgebyr kan komme i tillegg.",
+        "sources": [
+          [
+            "Kartverket om dokumentavgift",
+            "https://kartverket.no/eiendom/dokumentavgift-og-gebyr/dokumentavgift-ved-overforing-av-fast-eigedom"
+          ],
+          [
+            "Kartverket om borettslag",
+            "https://www.kartverket.no/eiendom/borettslag"
+          ],
+          [
+            "Kartverket om fritak",
+            "https://www.kartverket.no/eiendom/dokumentavgift-og-gebyr/fritak-for-dokumentavgift"
+          ]
+        ],
+        "text": "Regn ut din dokumentavgift",
+        "url": "/verktoy/dokumentavgift"
+      },
+      {
+        "slug": "betale-dokumentavgift",
+        "question": "Hvordan betaler jeg dokumentavgiften?",
+        "answer": "Kartverket sender faktura til den som står som innsender av dokumentene til tinglysing. Er det megleren som sender inn skjøtet, bør du sjekke oppgjørsoppstillingen for å se hvordan avgiften er dekket.",
+        "detail": "Sender du inn skjøtet selv, kommer fakturaen etter tinglysing. Betalingsfristen er 14 dager. Kontroller innsenderopplysningene og bruk betalingsinformasjonen på fakturaen.",
+        "sources": [
+          [
+            "Kartverket om faktura",
+            "https://www.kartverket.no/eiendom/dokumentavgift-og-gebyr/innsendaren-far-fakturaen"
+          ]
+        ],
+        "text": "Beregn beløpet før overtakelse",
+        "url": "/verktoy/dokumentavgift"
+      },
+      {
+        "slug": "tinglysing-pris",
+        "question": "Hva koster tinglysing?",
+        "answer": "I 2026 koster det 545 kr å tinglyse et skjøte og 545 kr å tinglyse et vanlig pantedokument. Skal du registrere begge, blir gebyrene til sammen 1 090 kr.",
+        "detail": "Ved overføring av en borettslagsandel er gebyret også 545 kr i 2026. Dokumentavgift og bankens egne gebyrer er egne kostnadsposter. Sjekk satsene hos Kartverket hvis dokumentene tinglyses i et nytt år.",
+        "sources": [
+          [
+            "Kartverket om tinglysingsgebyr",
+            "https://www.kartverket.no/eiendom/dokumentavgift-og-gebyr/tinglysingsgebyr"
+          ],
+          [
+            "Kartverket om borettslag",
+            "https://www.kartverket.no/eiendom/borettslag"
+          ]
+        ],
+        "text": "Beregn omkostningene",
+        "url": "/verktoy/dokumentavgift"
       }
     ]
   },
   {
     "id": "okonomi",
-    "label": "Skatt, lån og utleie",
+    "label": "Salgsskatt, arv, lån og utleie",
     "items": [
-      {
-        "slug": "eiendomsskatt",
-        "question": "Hvordan beregner jeg eiendomsskatt på boligen?",
-        "answer": "Finn eiendomsskattegrunnlaget på skatteseddelen. Trekk fra eventuelt bunnfradrag og gang det som står igjen med kommunens promillesats delt på 1 000. Hvis fradraget dekker hele grunnlaget, blir skatten null.",
-        "detail": "I Oslo i 2026 gir en beregnet boligverdi på 8,5 millioner kroner et grunnlag på 5,95 millioner etter 30 % reduksjon. Med ett bunnfradrag på 4,9 millioner blir skatten 1 050 000 × 0,0017 = 1 785 kr. Unngå å trekke fra reduksjonen to ganger.",
-        "sources": [
-          [
-            "Oslo kommune",
-            "https://www.oslo.kommune.no/skatt-og-naring/eiendomsskatt-og-avgift/eiendomsskatt/hvor-mye-skal-du-betale-i-eiendomsskatt/"
-          ]
-        ],
-        "text": "Beregn eiendomsskatt i din kommune",
-        "url": "/verktoy/eiendomsskatt"
-      },
       {
         "slug": "ubebodd-bolig",
         "question": "Må jeg betale skatt ved salg av en bolig som har stått ubebodd?",
@@ -244,31 +560,179 @@
         ],
         "text": "Sammenlign utleie med salg",
         "url": "/verktoy/leie-ut-eller-selge"
+      },
+      {
+        "slug": "skattefritt-salg",
+        "question": "Hvordan kan jeg selge boligen skattefritt?",
+        "answer": "Gevinst ved salg av egen bolig er normalt skattefri når du har eid boligen i mer enn ett år og brukt den som egen bolig i minst 12 av de siste 24 månedene før bindende salg. Sjekk begge vilkårene før du godtar et bud.",
+        "detail": "Har du eid og bodd i boligen i nøyaktig ett år, kan botidskravet være oppfylt mens eiertiden fortsatt er for kort. Ved delvis utleie, arv eller brukshindring må du undersøke hvilke særregler som gjelder.",
+        "sources": [
+          [
+            "Skatteetaten",
+            "https://www.skatteetaten.no/ordbok/skatt-pa-gevinst-ved-realisasjon-av-fast-eiendom/"
+          ],
+          [
+            "Skatte-ABC",
+            "https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/b-15-bolig--realisasjon/B-15.015/B-15.025/"
+          ]
+        ],
+        "text": "Les om skatt ved boligsalg",
+        "url": "/guider/skatt-ved-salg-av-bolig"
+      },
+      {
+        "slug": "hva-er-mellomfinansiering",
+        "question": "Hva er mellomfinansiering?",
+        "answer": "Mellomfinansiering er et kortvarig lån som lar deg bruke egenkapitalen i den gamle boligen før du har fått pengene fra salget. Lånet innfris normalt når salgsoppgjøret kommer.",
+        "detail": "Overtar du ny bolig 1. mai og får oppgjør for den gamle 1. juli, må du dekke et mellomrom på rundt to måneder. Be banken også beregne hva en ekstra måned med lån og utgifter på to boliger vil koste.",
+        "sources": [
+          [
+            "DNB",
+            "https://www.dnb.no/lan/boliglan/mellomfinansiering"
+          ]
+        ],
+        "text": "Regn på mellomfinansiering",
+        "url": "/verktoy/mellomfinansiering"
+      }
+    ]
+  },
+  {
+    "id": "skatt",
+    "label": "Eiendomsskatt i kommunene",
+    "items": [
+      {
+        "slug": "eiendomsskatt",
+        "question": "Hvordan beregner jeg eiendomsskatt på boligen?",
+        "answer": "Finn eiendomsskattegrunnlaget på skatteseddelen. Trekk fra eventuelt bunnfradrag og gang det som står igjen med kommunens promillesats delt på 1 000. Hvis fradraget dekker hele grunnlaget, blir skatten null.",
+        "detail": "I Oslo i 2026 gir en beregnet boligverdi på 8,5 millioner kroner et grunnlag på 5,95 millioner etter 30 % reduksjon. Med ett bunnfradrag på 4,9 millioner blir skatten 1 050 000 × 0,0017 = 1 785 kr. Unngå å trekke fra reduksjonen to ganger.",
+        "sources": [
+          [
+            "Oslo kommune",
+            "https://www.oslo.kommune.no/skatt-og-naring/eiendomsskatt-og-avgift/eiendomsskatt/hvor-mye-skal-du-betale-i-eiendomsskatt/"
+          ]
+        ],
+        "text": "Beregn eiendomsskatt i din kommune",
+        "url": "/verktoy/eiendomsskatt"
+      },
+      {
+        "slug": "eiendomsskatt-drammen",
+        "question": "Er det eiendomsskatt i Drammen?",
+        "answer": "Nei. Drammen har ingen eiendomsskatt i 2026, ifølge Statistisk sentralbyrå. En bolig til 4 millioner kr og en bolig til 8 millioner kr har derfor samme eiendomsskatt i Drammen dette året, 0 kr.",
+        "detail": "Når du legger inn boligkostnader i budsjettet, bør du likevel sjekke kommunale gebyrer i salgsoppgaven. Be om siste års fakturaer hvis det er uklart hvilke utgifter som følger boligen.",
+        "sources": [
+          [
+            "SSB om kommuner uten eiendomsskatt",
+            "https://www.ssb.no/offentlig-sektor/kommunale-finanser/artikler/kommuner-uten-eiendomsskatt"
+          ]
+        ],
+        "text": "Se 2026-beregningen for Drammen",
+        "url": "/verktoy/eiendomsskatt/drammen"
+      },
+      {
+        "slug": "eiendomsskatt-oslo",
+        "question": "Er det eiendomsskatt i Oslo, og hvor høy er den?",
+        "answer": "Oslo har eiendomsskatt på bolig i 2026. For én selvstendig boenhet med fullt bunnfradrag er satsen 1,7 promille av den delen av skattegrunnlaget som overstiger 4,9 millioner kr. I 2027 skriver Oslo ikke ut eiendomsskatt på bolig eller fritidsbolig.",
+        "detail": "En beregnet markedsverdi på 8 millioner kr gir i 2026 et grunnlag på 5,6 millioner etter reduksjonen på 30 %. Etter bunnfradraget står 700 000 kr igjen. Årsskatten blir 700 000 × 0,0017 = 1 190 kr.",
+        "sources": [
+          [
+            "Oslo kommune",
+            "https://www.oslo.kommune.no/skatt-og-naring/eiendomsskatt-og-avgift/eiendomsskatt/hvor-mye-skal-du-betale-i-eiendomsskatt/"
+          ],
+          [
+            "Oslo kommune om 2027",
+            "https://www.oslo.kommune.no/skatt-og-naring/eiendomsskatt-og-avgift/eiendomsskatt/om-eiendomsskatt-i-oslo"
+          ]
+        ],
+        "text": "Beregn eiendomsskatt for Oslo i 2026",
+        "url": "/verktoy/eiendomsskatt/oslo"
+      },
+      {
+        "slug": "eiendomsskatt-tonsberg",
+        "question": "Er det eiendomsskatt i Tønsberg?",
+        "answer": "Nei. Tønsberg står på SSBs liste over kommuner uten eiendomsskatt i 2026. Du kan likevel få faktura fra kommunen for vann, avløp og andre tjenester.",
+        "detail": "På kommunens Min side kan du se fakturaene dine. Sammenlign samme periode når du sjekker kostnader. Et beløp for en hel termin kan dekke flere måneder.",
+        "sources": [
+          [
+            "SSB om kommuner uten eiendomsskatt",
+            "https://www.ssb.no/offentlig-sektor/kommunale-finanser/artikler/kommuner-uten-eiendomsskatt"
+          ],
+          [
+            "Tønsberg kommune",
+            "https://www.tonsberg.kommune.no/aktuelt/na-sender-vi-ut-faktura-for-kommunale-gebyrer.45325.aspx"
+          ]
+        ],
+        "text": "Se 2026-reglene for Tønsberg",
+        "url": "/verktoy/eiendomsskatt/tonsberg"
+      },
+      {
+        "slug": "eiendomsskatt-baerum",
+        "question": "Er det eiendomsskatt i Bærum?",
+        "answer": "Nei. Bærum krever ikke eiendomsskatt i 2026. Hvis arealet på boligen står på en kommunal faktura, kan det være brukt til å beregne vann- og avløpsgebyrer.",
+        "detail": "Bærum skiller mellom målt og stipulert forbruk. Ved stipulert forbruk er registrert bruksareal viktig. Sjekk derfor arealet på fakturaen hvis gebyret virker uventet høyt.",
+        "sources": [
+          [
+            "SSB om kommuner uten eiendomsskatt",
+            "https://www.ssb.no/offentlig-sektor/kommunale-finanser/artikler/kommuner-uten-eiendomsskatt"
+          ],
+          [
+            "Bærum kommune",
+            "https://www.baerum.kommune.no/tjenester/vann-og-avlop/priser-og-beregninger/ny-beregningsmetode-for-vann--og-avlopsgebyrer/"
+          ]
+        ],
+        "text": "Se 2026-reglene for Bærum",
+        "url": "/verktoy/eiendomsskatt/baerum"
+      },
+      {
+        "slug": "eiendomsskatt-stavanger",
+        "question": "Hvor høy er eiendomsskatten i Stavanger?",
+        "answer": "I Stavanger er satsen 1 promille for bolig og fritidseiendom i 2026. Kommunen har ikke bunnfradrag for boenheter. Det tilsvarer 1 000 kr i årlig skatt per million kroner i skattegrunnlag.",
+        "detail": "Hvis skatteseddelen viser et ferdig beregnet grunnlag på 3,5 millioner kr, er årsskatten 3 500 kr. Bruk grunnlaget direkte i dette regnestykket. I kalkulatoren legger du inn verdien før reduksjon.",
+        "sources": [
+          [
+            "Stavanger kommune",
+            "https://www.stavanger.kommune.no/naring-og-arbeidsliv/skatt-og-avgift/eiendomsskatt/eiendomsskatt/"
+          ]
+        ],
+        "text": "Beregn skatten i Stavanger",
+        "url": "/verktoy/eiendomsskatt/stavanger"
+      },
+      {
+        "slug": "finne-eiendomsskatt",
+        "question": "Hvor finner jeg eiendomsskatten min?",
+        "answer": "Se etter eiendomsskatteseddelen fra kommunen der boligen ligger. Der finner du grunnlaget, satsen og beregningen av årsskatten. I Oslo får du den normalt i digital postkasse eller på papir hvis du har reservert deg mot digital post.",
+        "detail": "Finner du bare en faktura, sjekk hvilken periode den dekker og om vann, avløp eller andre gebyrer står på samme regning. Kontakt kommunen med adresse og gårds- og bruksnummer hvis du mangler skatteseddelen.",
+        "sources": [
+          [
+            "Oslo kommune",
+            "https://www.oslo.kommune.no/skatt-og-naring/eiendomsskatt-og-avgift/eiendomsskatt/hvor-mye-skal-du-betale-i-eiendomsskatt/"
+          ]
+        ],
+        "text": "Sjekk beregningen for din kommune",
+        "url": "/verktoy/eiendomsskatt"
+      },
+      {
+        "slug": "kommuner-uten-eiendomsskatt",
+        "question": "Hvilke kommuner har ikke eiendomsskatt?",
+        "answer": "I 2026 har 28 av 357 kommuner ingen eiendomsskatt, ifølge SSB. Blant dem er Asker, Bærum, Drammen, Sandefjord og Tønsberg. For deg som eier bolig, er listen over kommuner uten skatt på bolig lengre.",
+        "detail": "SSB oppgir at 249 kommuner krever eiendomsskatt på bolig. Det betyr at 108 kommuner ikke gjør det. Forskjellen skyldes at en kommune kan skattlegge andre typer eiendom uten å skattlegge boliger.",
+        "sources": [
+          [
+            "SSB om kommuner uten eiendomsskatt",
+            "https://www.ssb.no/offentlig-sektor/kommunale-finanser/artikler/kommuner-uten-eiendomsskatt"
+          ],
+          [
+            "SSB om kommuner med eiendomsskatt",
+            "https://www.ssb.no/offentlig-sektor/kommunale-finanser/artikler/kommuner-med-eiendomsskatt"
+          ]
+        ],
+        "text": "Sammenlign kommunene i kalkulatoren",
+        "url": "/verktoy/eiendomsskatt"
       }
     ]
   },
   {
     "id": "marked",
-    "label": "Boligpriser, tomt og hytte",
+    "label": "Tomt, bygging og hytte",
     "items": [
-      {
-        "slug": "trondheim",
-        "question": "Hva er kvadratmeterprisen i Trondheim, og hvor lang tid tar det å selge?",
-        "answer": "I Trondheim var snittprisen 56 864 kr per m² for alle boligtyper i tredje kvartal 2026. Boligene som ble solgt i november 2026, lå ute i gjennomsnitt 57 dager.",
-        "detail": "SSBs tall bygger på 1 424 salg. Blokkleiligheter lå på 61 301 kr per m² og eneboliger på 39 614 kr per m². Bruk riktig boligtype når du sammenligner. Salgstiden gjelder en annen periode og sier ikke når kjøperen overtar.",
-        "sources": [
-          [
-            "SSB, tabell 14310",
-            "https://www.ssb.no/statbank/table/14310/"
-          ],
-          [
-            "EiendomsMegler 1 Midt-Norge",
-            "https://www.eiendomsmegler1.no/artikler/midt-norge/slik-er-boligmarkedet-i-trondheim-na"
-          ]
-        ],
-        "text": "Se tall for hver boligtype i Trondheim",
-        "url": "/boligpris/trondheim#boligtyper"
-      },
       {
         "slug": "fradeling",
         "question": "Hva koster det å skille ut en tomt?",
@@ -324,6 +788,70 @@
         ],
         "text": "Beregn de løpende hyttekostnadene",
         "url": "/verktoy/hyttekostnad"
+      },
+      {
+        "slug": "bebygd-areal",
+        "question": "Hva er bebygd areal (BYA)?",
+        "answer": "BYA angir hvor mye plass bebyggelsen tar på tomten, sett ovenfra. Du teller normalt husets fotavtrykk én gang selv om huset har flere etasjer. Garasje, nødvendig parkering og enkelte utstikk kan også telle med.",
+        "detail": "På en tomt på 500 m² gir en grense på 25 % BYA rom for 125 m². Hvis hus og garasje opptar henholdsvis 90 og 25 m², gjenstår 10 m² før du tar med andre tiltak. Sjekk hvilke regler som gjelder i planen for eiendommen.",
+        "sources": [
+          [
+            "Direktoratet for byggkvalitet",
+            "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/5/5-2"
+          ],
+          [
+            "Direktoratet for byggkvalitet",
+            "https://www.dibk.no/verktoy-og-veivisere/hvor-stort-kan-du-bygge"
+          ]
+        ],
+        "text": "",
+        "url": ""
+      },
+      {
+        "slug": "tomteverdi",
+        "question": "Hva er tomten min verdt?",
+        "answer": "Finn salgspriser for tomter i nærheten med omtrent samme byggemuligheter. To like store tomter kan ha ulik verdi hvis bare den ene har godkjent adkomst, tilkobling til vann og avløp eller mulighet for flere boliger.",
+        "detail": "Ta med plankart, reguleringsbestemmelser og kostnadsoverslag for grunnarbeid til en takstperson. Skal du dele en eiendom, bør du også undersøke hvordan delingen påvirker verdien på huset og tomten som blir igjen.",
+        "sources": [
+          [
+            "Direktoratet for byggkvalitet",
+            "https://www.dibk.no/verktoy-og-veivisere/hvor-stort-kan-du-bygge"
+          ],
+          [
+            "Certus Takst",
+            "https://www.ctas.no/verditakst"
+          ]
+        ],
+        "text": "",
+        "url": ""
+      },
+      {
+        "slug": "tomtepris",
+        "question": "Hva koster en tomt?",
+        "answer": "Brønnøy kommune oppgir for eksempel 440 000 kr for tomt 3 og 470 000 kr for tomt 1 på Kalvhaugen Terrasse, begge ekskl. mva. Disse lokale tilbudsprisene sier lite om tomteprisene andre steder.",
+        "detail": "Regn også på hva det koster å gjøre tomten byggeklar. En tomt som er 100 000 kr billigere, men krever 160 000 kr mer i sprengning og planering, blir 60 000 kr dyrere før byggestart.",
+        "sources": [
+          [
+            "Brønnøy kommune",
+            "https://www.bronnoy.kommune.no/tjenester/teknisk-bolig-og-eiendom/ledige-boligtomter/"
+          ]
+        ],
+        "text": "",
+        "url": ""
+      },
+      {
+        "slug": "hytteverdi",
+        "question": "Hva er hytta mi verdt?",
+        "answer": "Start med nylig solgte hytter i samme område. Velg hytter med tilsvarende adkomst, standard og tomteforhold. En hytte med helårsvei, innlagt vann og eiet tomt kan være vanskelig å sammenligne med en på festetomt uten vintervei.",
+        "detail": "Samle festeavtale, oversikt over veiavgifter og dokumentasjon på oppgraderinger. Be en megler med lokalkunnskap skille mellom hva kjøpere betaler for beliggenheten og hva de betaler for selve bygget.",
+        "sources": [
+          [
+            "EiendomsMegler 1",
+            "https://www.eiendomsmegler1.no/fritidseiendom"
+          ]
+        ],
+        "text": "Les guiden til hyttesalg",
+        "url": "/guider/selge-hytte-og-fritidsbolig"
       }
     ]
   }

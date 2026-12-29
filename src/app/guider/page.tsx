@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import groups from "@/data/housingQuestions.json";
 import { HousingQuestions } from "@/components/HousingQuestions";
 import {
   buildBreadcrumbJsonLd,
@@ -16,9 +17,10 @@ import {
 } from "@/components/Icons";
 import { ToolIcon } from "@/components/ToolIcon";
 
-const HUB_TITLE = "Boligsalg og boligverdi – 20 spørsmål og svar | VurderBoligen";
+const count = groups.reduce((sum, group) => sum + group.items.length, 0);
+const HUB_TITLE = `Boligsalg og boligverdi – ${count} spørsmål og svar | VurderBoligen`;
 const HUB_DESCRIPTION =
-  "Hva koster megler og e-takst? Finn 20 svar med priseksempler og kilder, og les seks guider om boligsalg, skatt, arv, oppussing og hytte.";
+  `Hva koster megler, takst og tinglysing? Finn ${count} svar med kilder og regneeksempler om boligpriser, utkjøp, eiendomsskatt og salg.`;
 const HUB_CANONICAL = `${SITE_URL}/guider`;
 
 export const metadata: Metadata = {
@@ -69,7 +71,7 @@ export default function GuidesHubPage() {
   const collectionPageJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Guider for boligselgere og 20 spørsmål om bolig og salg",
+    name: `Guider for boligselgere og ${count} spørsmål om bolig og salg`,
     description: HUB_DESCRIPTION,
     url: HUB_CANONICAL,
     inLanguage: "nb",
@@ -158,7 +160,7 @@ export default function GuidesHubPage() {
                 <span>{`Utforsk ${TOOL_CATALOG.length} gratis boligkalkulatorer`}</span>
               </Link>
               <a href="#sporsmal" className="inline-flex min-h-[48px] items-center gap-2 px-2 text-[#234A39] font-medium underline underline-offset-4">
-                Se 20 spørsmål og svar <span aria-hidden="true">↓</span>
+                Se {count} spørsmål og svar <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -240,7 +242,7 @@ export default function GuidesHubPage() {
           </div>
         </section>
 
-        <HousingQuestions />
+        <HousingQuestions groups={groups} count={count} />
 
         {/* Companion Calculators Section */}
         <section
