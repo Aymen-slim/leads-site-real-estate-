@@ -270,10 +270,11 @@ export function buildLocalPriceMetadata(
       " 2026 — Pris/m² & kalkulator",
       60
     );
-    const description = trimMeta(
-      `Se anslått kvadratmeterpris i ${area.name} i ${city.name} (${formatNok(area.housePriceM2)} per m²). Sammenlign med nærliggende områder og se priseksempler.`,
-      156
-    );
+    const priceIntro = `Se anslått kvadratmeterpris i ${area.name} i ${city.name} (${formatNok(area.housePriceM2)} per m²).`;
+    const detailed = `${priceIntro} Sammenlign med nærliggende områder og se priseksempler.`;
+    const description = detailed.length <= 156
+      ? detailed
+      : `${priceIntro} Se priseksempler og sammenlign nabolag.`;
     const canonical = `${SITE_URL}/boligpris/${encodeURIComponent(
       city.id
     )}/${encodeURIComponent(area.id)}`;

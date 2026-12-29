@@ -640,16 +640,16 @@ export function MunicipalityTaxSeoBrief({
   );
   const valuationLabel =
     rule.valuationMethod === "skatteetaten"
-      ? "Skatteetatens beregnede boligverdi (2 år tilbake i tid, dvs. 2024-grunnlag for 2026)"
+      ? "For de fleste boliger brukes Skatteetatens beregnede markedsverdi fra skattemeldingen for 2024. Sjekk skatteseddelen for å se om kommunen har satt en egen takst på din bolig."
       : rule.valuationMethod === "kommunal"
-      ? "Kommunal eiendomsskattetakst fastsatt av kommunens takstnemnd"
-      : "Ingen utskriving av eiendomsskatt på vanlig bolig eller fritidsbolig i 2026";
+      ? "Se etter kommunens takst på skatteseddelen. Bruk taksten før reduksjon og bunnfradrag i kalkulatoren for å sammenligne med beløpet du har fått."
+      : "Det er ingen eiendomsskatt på vanlig bolig i 2026. Kommunale gebyrer kan fortsatt stå på fakturaen.";
   const appealGuideText =
     rule.valuationMethod === "skatteetaten"
-      ? `${rule.name} bruker Skatteetatens formuesgrunnlag for boliger. Mener du boligverdien er satt for høyt, endrer du markedsverdien direkte hos Skatteetaten (skattemeldingen) dokumentert med fersk E-takst eller verdivurdering fra eiendomsmegler — da oppdateres eiendomsskatten automatisk.`
+      ? "Hvis skatteseddelen bygger på Skatteetatens boligverdi, sjekk areal, boligtype og byggeår i skattemeldingen for 2024. Gjelder feilen en kommunal takst eller et bunnfradrag, kontakt kommunen."
       : rule.valuationMethod === "kommunal"
-      ? `${rule.name} fastsetter egen kommunal takst. Etter eigedomsskattelova § 19 har du 6 ukers klagefrist fra skattelisten legges ut (normalt innen 1. mars hvert år). En skriftlig verdivurdering eller E-takst fra lokal megler er sterk dokumentasjon dersom taksten overstiger reell markedsverdi.`
-      : `Siden ${rule.name} ikke krever inn eiendomsskatt på bolig i 2026, betaler boligeiere kun kommunale gebyrer (vann, avløp, renovasjon og feiing). For fritidsbolig, næringseiendom eller eventuelle fremtidige budsjettvedtak publiseres offisiell oversikt hos ${rule.name} kommune.`;
+      ? "Sammenlign opplysningene på skatteseddelen med boligens areal og bruk. Ved feil kan du sende en begrunnet klage til kommunen. Sjekk fristen og hvilke vedlegg kommunen ber om."
+      : `Velg ${rule.name} og år 2026 i SSBs tabell for å kontrollere om kommunen skriver ut eiendomsskatt på boliger og fritidsboliger.`;
 
   return (
     <section
@@ -711,11 +711,8 @@ export function MunicipalityTaxSeoBrief({
                 I {rule.name} kommune ({rule.countyNo}) er eiendomsskatten på
                 bolig og fritidsbolig{" "}
                 <strong className="text-[#000000]">0 kr i 2026</strong>.
-                Kommunen krever ikke inn kommunal eiendomsskatt på vanlig
-                boligeiendom, uavhengig av markedsverdi. Ved salg av bolig i{" "}
-                {rule.name} gjelder likevel statlige regler for 22 %
-                gevinstskatt ved manglende botid samt kommunale gebyrer i
-                salgsoppgaven.
+                Boligens markedsverdi påvirker derfor ikke beløpet du skal
+                betale i eiendomsskatt på boligen dette året.
               </>
             )}
           </p>
@@ -813,10 +810,21 @@ export function MunicipalityTaxSeoBrief({
             </div>
             <div className="bg-[#F8FAF9] border border-[#DCE2CF] p-4 space-y-1.5">
               <h3 className="text-[14px] font-semibold uppercase tracking-wide text-[#5D726A]">
-                Klage på takst & offisiell kilde
+                {rule.hasResidentialTax ? "Slik sjekker du skatteseddelen" : "Slik sjekker du satsen"}
               </h3>
               <p className="text-[15px] text-[#292823] leading-relaxed">
                 {appealGuideText}
+                {rule.valuationMethod === "skatteetaten" && (
+                  <>
+                    {" "}
+                    <a
+                      className="underline underline-offset-4"
+                      href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/bolig-og-eiendeler/bolig-eiendom-tomt/eiendomsskatt/grunnlag-eiendomsskatt/"
+                    >
+                      Slik endrer du grunnlaget hos Skatteetaten.
+                    </a>
+                  </>
+                )}
               </p>
               <a
                 href={rule.officialUrl}
@@ -824,7 +832,9 @@ export function MunicipalityTaxSeoBrief({
                 rel="noopener noreferrer"
                 className="inline-block pt-1 text-[14px] font-semibold text-[#000000] underline decoration-[#5D726A] underline-offset-4 hover:text-[#5D726A]"
               >
-                Offisiell informasjon hos {rule.name} kommune ↗
+                {rule.hasResidentialTax
+                  ? `Eiendomsskatt hos ${rule.name} kommune ↗`
+                  : "Se eiendomsskatt i SSBs kommunetabell ↗"}
               </a>
             </div>
           </div>
