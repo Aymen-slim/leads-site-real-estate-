@@ -1,0 +1,330 @@
+[
+  {
+    "id": "salg",
+    "label": "Salg og megler",
+    "items": [
+      {
+        "slug": "meglerpris",
+        "question": "Hva koster det å selge bolig med megler?",
+        "answer": "Ved et salg på 5,5 millioner kroner blir 1,25 % provisjon 68 750 kr. I regneeksemplet vårt blir hele regningen 137 050 kr før eventuell boligselgerforsikring.",
+        "detail": "Forskjellen på 68 300 kr dekker blant annet tilrettelegging, markedsføring, visninger og oppgjør. Be to meglere regne på samme salgssum og samme antall visninger. Da ser du hvilket tilbud som koster minst totalt.",
+        "sources": [
+          [
+            "EiendomsMegler 1 Midt-Norge",
+            "https://www.eiendomsmegler1.no/midt-norge/priser"
+          ]
+        ],
+        "text": "Se alle postene i regneeksemplet",
+        "url": "/guider/hva-koster-eiendomsmegler"
+      },
+      {
+        "slug": "selge-privat",
+        "question": "Hva koster det å selge bolig privat?",
+        "answer": "Selger du selv, kan du fortsatt kjøpe hjelp til kontrakt og oppgjør. EiendomsMegler 1 Sør-Norge oppgir en startpris på 30 000 kr for et oppgjørsoppdrag.",
+        "detail": "Får du i tillegg tilbud på 15 000 kr for tilstandsrapport og 8 000 kr for foto og annonse, blir eksemplet 53 000 kr. Sjekk om innhenting av dokumenter og tinglysing er med i tilbudet.",
+        "sources": [
+          [
+            "EiendomsMegler 1 Sør-Norge",
+            "https://www.eiendomsmegler1.no/sor-norge/prisliste"
+          ],
+          [
+            "Forbrukerrådet",
+            "https://www.forbrukerradet.no/forside/bolig/kjop-og-salg-av-bolig/sjekkliste-selge-selv/"
+          ]
+        ],
+        "text": "Beregn hva du sitter igjen med",
+        "url": "/verktoy/netto-utbetalt"
+      },
+      {
+        "slug": "betale-megler",
+        "question": "Når betaler jeg megleren?",
+        "answer": "Meglerkostnadene kan trekkes fra salgssummen ved oppgjøret. Sjekk oppdragsavtalen før du signerer, særlig hvis det er lenge mellom budaksept og overtakelse.",
+        "detail": "EiendomsMegler 1 Nord-Norge er ett eksempel på en megler som legger ut for kostnader frem til oppgjøret. Be din megler oppgi hvilke utlegg som faktureres underveis, og hva du må betale hvis boligen ikke blir solgt.",
+        "sources": [
+          [
+            "EiendomsMegler 1 Nord-Norge",
+            "https://www.eiendomsmegler1.no/nord-norge/ingenutlegg"
+          ]
+        ],
+        "text": "Sammenlign meglerkostnader",
+        "url": "/verktoy/meglerkostnad"
+      },
+      {
+        "slug": "oppussing",
+        "question": "Er det verdt å pusse opp før salg?",
+        "answer": "Oppussing lønner seg økonomisk hvis prisøkningen dekker både arbeidet og det du bruker på å vente med salget. Start med synlige småskader, lys og slitte overflater.",
+        "detail": "Koster malingen 25 000 kr og én ekstra måned i boligen 8 000 kr, må salgsprisen stige med over 33 000 kr før du går i pluss. Be megleren vise til lignende salg med og uten oppussing.",
+        "sources": [
+          [
+            "EiendomsMegler 1",
+            "https://www.eiendomsmegler1.no/artikler/sor-norge/slik-oker-du-boligens-verdi-for-salg"
+          ]
+        ],
+        "text": "Vurder om du bør selge som den er",
+        "url": "/guider/selge-bolig-uten-a-pusse-opp"
+      },
+      {
+        "slug": "tomming-og-vask",
+        "question": "Hvor raskt kan en bolig tømmes og vaskes før salg?",
+        "answer": "Du trenger en bekreftet sluttdato fra firmaet som skal gjøre jobben. Send bilder av rom, loft og bod, og oppgi antall etasjer, heis, parkering og hva som skal kjøres bort.",
+        "detail": "Skal fotografen komme fredag, kan du be om tømming tirsdag og vask onsdag. Da har du torsdag til å sjekke resultatet. Avklar om du også trenger en egen flyttevask før overtakelsen.",
+        "sources": [
+          [
+            "Forbrukerrådets kjøpekontrakt",
+            "https://storage02.forbrukerradet.no/media/2022/01/kontrakt-kjop-fast-eiendom-bokmaal.pdf#page=12"
+          ]
+        ],
+        "text": "Se hva du kan gjøre før visningen",
+        "url": "/guider/selge-bolig-uten-a-pusse-opp"
+      }
+    ]
+  },
+  {
+    "id": "boligverdi",
+    "label": "Boligverdi og e-takst",
+    "items": [
+      {
+        "slug": "verdi",
+        "question": "Hva er boligen min verdt?",
+        "answer": "Start med hva lignende boliger i samme område faktisk er solgt for. Velg samme boligtype og omtrent samme størrelse. Multipliser en relevant kvadratmeterpris med boligens areal, målt på samme måte som i salgene.",
+        "detail": "For 70 m² til 60 000 kr per m² er første anslag 4,2 millioner kroner. Sammenlign deretter etasje, standard, uteplass og eventuell fellesgjeld. Et gjennomsnitt for hele kommunen kan skjule store forskjeller mellom gater.",
+        "sources": [
+          [
+            "SSB, tabell 14310",
+            "https://www.ssb.no/statbank/table/14310/"
+          ],
+          [
+            "EiendomsMegler 1",
+            "https://www.eiendomsmegler1.no/selge/hva-er-etakst"
+          ]
+        ],
+        "text": "Sjekk kvadratmeterprisen i ditt område",
+        "url": "/verktoy/pris-per-m2"
+      },
+      {
+        "slug": "pris-verdivurdering",
+        "question": "Hva koster en verdivurdering, og når er den gratis?",
+        "answer": "En megler kan tilby gratis verdivurdering når du vurderer å selge. Skal du bruke vurderingen i banken, bør du først spørre hvilken dokumentasjon banken trenger.",
+        "detail": "Be om skriftlig svar på to spørsmål før befaringen. Er besøket gratis også hvis jeg velger en annen megler? Hva koster det å få vurderingen som en e-takst?",
+        "sources": [
+          [
+            "EiendomsMegler 1",
+            "https://www.eiendomsmegler1.no/selge/hva-er-etakst"
+          ]
+        ],
+        "text": "Velg riktig type verdivurdering",
+        "url": "/guider/verdivurdering-og-e-takst"
+      },
+      {
+        "slug": "e-takst",
+        "question": "Hva er en e-takst?",
+        "answer": "En e-takst er meglerens dokumenterte vurdering av markedsverdien etter en befaring. Megleren ser blant annet på beliggenhet, standard og hva lignende boliger er solgt for.",
+        "detail": "Banken kan bruke e-taksten når den vurderer sikkerheten for et lån. Hvis du vil vite om badet har fuktskader eller taket trenger utbedring, trenger du en teknisk vurdering av boligen.",
+        "sources": [
+          [
+            "EiendomsMegler 1",
+            "https://www.eiendomsmegler1.no/selge/hva-er-etakst"
+          ]
+        ],
+        "text": "Les om befaring og dokumentasjon",
+        "url": "/guider/verdivurdering-og-e-takst"
+      },
+      {
+        "slug": "pris-e-takst",
+        "question": "Hva koster en e-takst?",
+        "answer": "EiendomsMegler 1 oppgir at en e-takst vanligvis koster 3 000–5 000 kr. Midt-Norge-kontoret oppgir en startpris på 3 500 kr. Prisen varierer mellom kontorer og oppdrag.",
+        "detail": "Be om en totalpris med befaring, reise og dokumentasjon. Skal du selge senere, kan du spørre om megleren trekker beløpet fra salgsoppdraget.",
+        "sources": [
+          [
+            "EiendomsMegler 1",
+            "https://www.eiendomsmegler1.no/selge/hva-er-etakst"
+          ],
+          [
+            "EiendomsMegler 1 Midt-Norge",
+            "https://www.eiendomsmegler1.no/midt-norge/priser"
+          ]
+        ],
+        "text": "Sjekk hva banken kan be om",
+        "url": "/guider/verdivurdering-og-e-takst"
+      },
+      {
+        "slug": "privatmegleren",
+        "question": "Hvordan bestiller og vurderer jeg en verdivurdering fra PrivatMegleren?",
+        "answer": "Kontakt det lokale kontoret, oppgi adressen og si om du skal selge eller bruke vurderingen i banken. Avtal pris og hva du får skriftlig før du bestiller befaring.",
+        "detail": "PrivatMegleren Syd beskriver hvordan du kan se sammenlignbare eiendommer. Be megleren forklare hvilke salg som veier tyngst og hva som skiller boligene. Sammenlign begrunnelsen med en annen meglers vurdering.",
+        "sources": [
+          [
+            "PrivatMegleren Syd",
+            "https://privatmegleren.no/syd/verdivurdering-selge-eiendom"
+          ]
+        ],
+        "text": "Forbered deg til befaringen",
+        "url": "/guider/verdivurdering-og-e-takst"
+      }
+    ]
+  },
+  {
+    "id": "okonomi",
+    "label": "Skatt, lån og utleie",
+    "items": [
+      {
+        "slug": "eiendomsskatt",
+        "question": "Hvordan beregner jeg eiendomsskatt på boligen?",
+        "answer": "Finn eiendomsskattegrunnlaget på skatteseddelen. Trekk fra eventuelt bunnfradrag og gang det som står igjen med kommunens promillesats delt på 1 000. Hvis fradraget dekker hele grunnlaget, blir skatten null.",
+        "detail": "I Oslo i 2026 gir en beregnet boligverdi på 8,5 millioner kroner et grunnlag på 5,95 millioner etter 30 % reduksjon. Med ett bunnfradrag på 4,9 millioner blir skatten 1 050 000 × 0,0017 = 1 785 kr. Unngå å trekke fra reduksjonen to ganger.",
+        "sources": [
+          [
+            "Oslo kommune",
+            "https://www.oslo.kommune.no/skatt-og-naring/eiendomsskatt-og-avgift/eiendomsskatt/hvor-mye-skal-du-betale-i-eiendomsskatt/"
+          ]
+        ],
+        "text": "Beregn eiendomsskatt i din kommune",
+        "url": "/verktoy/eiendomsskatt"
+      },
+      {
+        "slug": "ubebodd-bolig",
+        "question": "Må jeg betale skatt ved salg av en bolig som har stått ubebodd?",
+        "answer": "En periode med tom bolig gjør ikke automatisk gevinsten skattepliktig. Ved salg av egen bolig må du normalt ha eid den i mer enn ett år og bodd der i minst 12 av de siste 24 månedene før bindende salgsavtale.",
+        "detail": "Har du bodd i boligen i flere år og flyttet ut åtte måneder før du godtar et bindende bud, har du normalt 16 måneders botid i den siste toårsperioden. Sjekk datoene før du godtar bud. Særregler kan gjelde ved brukshindring.",
+        "sources": [
+          [
+            "Skatteetaten",
+            "https://www.skatteetaten.no/ordbok/skatt-pa-gevinst-ved-realisasjon-av-fast-eiendom/"
+          ],
+          [
+            "Skatte-ABC",
+            "https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/b-15-bolig--realisasjon/B-15.015/B-15.025/"
+          ]
+        ],
+        "text": "Les om eiertid og botid",
+        "url": "/guider/skatt-ved-salg-av-bolig"
+      },
+      {
+        "slug": "uskifte",
+        "question": "Kan jeg selge huset når jeg sitter i uskiftet bo?",
+        "answer": "Som gjenlevende ektefelle kan du som hovedregel selge en bolig i uskifteboet til markedspris. Salgssummen inngår fortsatt i uskifteboet. Sjekk om testament, avtale eller andre eierandeler begrenser hva du kan selge.",
+        "detail": "Skal et barn få kjøpe billig, kan rabatten være en gave. En gave som står i misforhold til boets formue, krever arvingenes samtykke. Få en uavhengig verdivurdering og avklar rettighetene før du forplikter deg.",
+        "sources": [
+          [
+            "Lovforarbeidene til arveloven §§ 22–23",
+            "https://www.regjeringen.no/no/dokumenter/prop.-107-l-20172018/id2604951/?ch=42"
+          ],
+          [
+            "Kartverket",
+            "https://kartverket.no/eiendom/skifte/overforing-ved-arv-skifte-og-uskifte"
+          ]
+        ],
+        "text": "Les om salg av arvet bolig",
+        "url": "/guider/selge-arvet-bolig-og-dodsbo"
+      },
+      {
+        "slug": "mellomfinansiering",
+        "question": "Hva koster mellomfinansiering?",
+        "answer": "Et mellomlån på én million kroner i 60 dager med 7 % nominell årsrente gir omtrent 11 507 kr i renter før gebyrer. Renten er et regneeksempel. Bruk bankens tilbud for å finne din kostnad.",
+        "detail": "Regn ut lånebeløp × årsrente × antall dager / 365. I eksemplet koster 30 ekstra dager rundt 5 753 kr. Legg til etableringsgebyr og ta med utgiftene på begge boligene i budsjettet.",
+        "sources": [
+          [
+            "DNB",
+            "https://www.dnb.no/lan/boliglan/mellomfinansiering"
+          ]
+        ],
+        "text": "Prøv en lengre eller kortere låneperiode",
+        "url": "/verktoy/mellomfinansiering"
+      },
+      {
+        "slug": "utleiemegler",
+        "question": "Hvor mye koster en utleiemegler?",
+        "answer": "Med 16 000 kr i månedsleie og én visning blir prisen 24 700 kr i Utleiemeglerens pakke «Utleie». Da håndterer du selv leieforholdet etter innflytting.",
+        "detail": "Oppstarten koster 125 % av én månedsleie, altså 20 000 kr. I tillegg kommer 3 500 kr for annonsering og tilrettelegging og 1 200 kr per visning. Skal megleren også følge opp leietakeren, be om totalprisen for et helt år.",
+        "sources": [
+          [
+            "Utleiemegleren",
+            "https://www.utleiemegleren.no/no/bli-utleier-hos-oss/utleie"
+          ]
+        ],
+        "text": "Sammenlign utleie med salg",
+        "url": "/verktoy/leie-ut-eller-selge"
+      }
+    ]
+  },
+  {
+    "id": "marked",
+    "label": "Boligpriser, tomt og hytte",
+    "items": [
+      {
+        "slug": "trondheim",
+        "question": "Hva er kvadratmeterprisen i Trondheim, og hvor lang tid tar det å selge?",
+        "answer": "I Trondheim var snittprisen 56 864 kr per m² for alle boligtyper i tredje kvartal 2026. Boligene som ble solgt i november 2026, lå ute i gjennomsnitt 57 dager.",
+        "detail": "SSBs tall bygger på 1 424 salg. Blokkleiligheter lå på 61 301 kr per m² og eneboliger på 39 614 kr per m². Bruk riktig boligtype når du sammenligner. Salgstiden gjelder en annen periode og sier ikke når kjøperen overtar.",
+        "sources": [
+          [
+            "SSB, tabell 14310",
+            "https://www.ssb.no/statbank/table/14310/"
+          ],
+          [
+            "EiendomsMegler 1 Midt-Norge",
+            "https://www.eiendomsmegler1.no/artikler/midt-norge/slik-er-boligmarkedet-i-trondheim-na"
+          ]
+        ],
+        "text": "Se tall for hver boligtype i Trondheim",
+        "url": "/boligpris/trondheim#boligtyper"
+      },
+      {
+        "slug": "fradeling",
+        "question": "Hva koster det å skille ut en tomt?",
+        "answer": "Kommunen tar gebyr for å behandle delingen. Oppmåling, tinglysing og eventuell dispensasjon kan komme i tillegg. Sandnes oppgir for eksempel 8 280 kr for behandling av en søknad om fradeling av tomt eller tilleggsareal etter plan- og bygningsloven.",
+        "detail": "Be kommunen om et samlet overslag for gårds- og bruksnummeret ditt. Spør hvilke grenser som må måles på nytt, og om delingen krever en egen vurdering etter reguleringsplanen.",
+        "sources": [
+          [
+            "Sandnes kommune",
+            "https://www.sandnes.kommune.no/artikkel/deletomt"
+          ]
+        ],
+        "text": "",
+        "url": ""
+      },
+      {
+        "slug": "tomtestorrelse",
+        "question": "Hvor stor må tomten være for å bygge en enebolig?",
+        "answer": "Finn reguleringsplanen for adressen. Den kan fastsette både minste tomtestørrelse og hvor stor del av tomten du kan bygge på. Sjekk også byggegrenser, parkering og krav til uteareal.",
+        "detail": "Ved 25 % tillatt bebygd areal (BYA) gir en tomt på 600 m² plass til 150 m² BYA. Hvis parkering teller med 36 m², gjenstår 114 m² til huset og andre tiltak som teller med. Kommunen må vurdere den konkrete plasseringen.",
+        "sources": [
+          [
+            "Direktoratet for byggkvalitet",
+            "https://www.dibk.no/verktoy-og-veivisere/hvor-stort-kan-du-bygge"
+          ]
+        ],
+        "text": "",
+        "url": ""
+      },
+      {
+        "slug": "hyttepris",
+        "question": "Hva koster det å kjøpe hytte?",
+        "answer": "I andre kvartal 2026 var gjennomsnittlig kjøpesum for fritidsboliger i fritt salg i Norge 2 785 000 kr, ifølge SSB. Én av fire ble solgt for én million kroner eller mindre.",
+        "detail": "Se på salg i området du vurderer. Helårsvei, vann, avløp og festetomt kan påvirke både kjøpesummen og årsbudsjettet. Be om faktiske utgifter til strøm, brøyting og avgifter fra siste år.",
+        "sources": [
+          [
+            "SSB, 2. kvartal 2026",
+            "https://www.ssb.no/bygg-bolig-og-eiendom/eiendom/statistikk/eiendomsomsetning/artikler/nedgang-i-boligomsetningen-20260827"
+          ]
+        ],
+        "text": "Beregn hva hytta koster i året",
+        "url": "/verktoy/hyttekostnad"
+      },
+      {
+        "slug": "bygge-hytte",
+        "question": "Hva koster det å bygge hytte når tomt og grunnarbeid er med?",
+        "answer": "Et regneeksempel er 3,8 millioner kroner for en hytte til 2,6 millioner, en tomt til 700 000 kr og 500 000 kr i grunnarbeid, fundament og tilkoblinger. Dette er et tenkt budsjett.",
+        "detail": "Be leverandøren merke hver post som inkludert eller utenfor tilbudet. Selv en nøkkelferdig leveranse kan mangle grunnarbeid og fundament. Sjekk også transport, byggestrøm, byggesaksgebyr og kostnaden ved å føre vei, vann og strøm frem til hytta.",
+        "sources": [
+          [
+            "Saltdalshytta",
+            "https://saltdalshytta.no/teknisk/ferdigstillelsesgrader/nokkelklar"
+          ]
+        ],
+        "text": "Beregn de løpende hyttekostnadene",
+        "url": "/verktoy/hyttekostnad"
+      }
+    ]
+  }
+]

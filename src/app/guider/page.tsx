@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HousingQuestions } from "@/components/HousingQuestions";
 import {
   buildBreadcrumbJsonLd,
   DEFAULT_OG_IMAGES,
@@ -15,9 +16,9 @@ import {
 } from "@/components/Icons";
 import { ToolIcon } from "@/components/ToolIcon";
 
-const HUB_TITLE = "Guider for boligselgere i Norge (2026) | VurderBoligen";
+const HUB_TITLE = "Boligsalg og boligverdi – 20 spørsmål og svar | VurderBoligen";
 const HUB_DESCRIPTION =
-  "Les 6 oppdaterte guider for boligselgere i Norge i 2026: E-takst, meglerkostnader, arvet bolig, gevinstskatt, oppussing og hyttesalg.";
+  "Hva koster megler og e-takst? Finn 20 svar med priseksempler og kilder, og les seks guider om boligsalg, skatt, arv, oppussing og hytte.";
 const HUB_CANONICAL = `${SITE_URL}/guider`;
 
 export const metadata: Metadata = {
@@ -68,7 +69,7 @@ export default function GuidesHubPage() {
   const collectionPageJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Guider for boligselgere i Norge (2026)",
+    name: "Guider for boligselgere og 20 spørsmål om bolig og salg",
     description: HUB_DESCRIPTION,
     url: HUB_CANONICAL,
     inLanguage: "nb",
@@ -135,9 +136,9 @@ export default function GuidesHubPage() {
                 Guider for boligselgere i Norge
               </h1>
               <p className="kr-body-lg">
-                Skal du selge bolig, dødsbo eller hytte? Her finner du oppdaterte
-                2026-tall, skatteregler og praktiske råd basert på gjeldende
-                norsk regelverk og markedsstatistikk.
+                Hva koster det å selge, og hvor mye sitter du igjen med?
+                Finn svar i seks guider eller gå rett til spørsmålene om
+                boligverdi, skatt, lån og salg.
               </p>
             </div>
 
@@ -156,6 +157,9 @@ export default function GuidesHubPage() {
               >
                 <span>{`Utforsk ${TOOL_CATALOG.length} gratis boligkalkulatorer`}</span>
               </Link>
+              <a href="#sporsmal" className="inline-flex min-h-[48px] items-center gap-2 px-2 text-[#234A39] font-medium underline underline-offset-4">
+                Se 20 spørsmål og svar <span aria-hidden="true">↓</span>
+              </a>
             </div>
           </div>
         </section>
@@ -235,6 +239,8 @@ export default function GuidesHubPage() {
             ))}
           </div>
         </section>
+
+        <HousingQuestions />
 
         {/* Companion Calculators Section */}
         <section
